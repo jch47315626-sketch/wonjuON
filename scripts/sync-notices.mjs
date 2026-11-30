@@ -9,17 +9,30 @@
  *   notices/{게시판번호-글번호}   앱의 Notice 와 같은 필드
  *   meta/notices                 { fetchedAt, count }
  * 45일이 지난 시청 소식은 지웁니다. 운영자가 직접 넣은 문서(source 가 다른 값)는 건드리지 않습니다.
+ * 같은 컬렉션에 당근 모임 글(scripts/sync-daangn.mjs, source='daangn')도 섞여 있습니다.
  */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 import { fetchWonjuNotices, SOURCE } from './wonju-notices.mjs';
 
 const KEEP_DAYS = 45;
+const NOTICES_FILE = new URL('../src/data/notices.json', import.meta.url);
 
+/** 앱 기본 데이터에 저장합니다. 당근 모임 글(source 가 다른 값)은 그대로 둡니다. */
 async function saveFile(items) {
-  const out = { fetchedAt: new Date().toISOString(), items };
-  await writeFile(new URL('../src/data/notices.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
-  console.log(`notices: ${items.length}건 → src/data/notices.json`);
+  let existing = { items: [] };
+  try {
+    existing = JSON.parse(await readFile(NOTICES_FILE, 'utf8'));
+  } catch {
+    // 파일이 없으면 새로 만듭니다
+  }
+  const others = (existing.items ?? []).filter((n) => n?.source !== SOURCE);
+  const merged = [...others, ...items].sort((a, b) => b.date.localeCompare(a.date));
+  await writeFile(
+    NOTICES_FILE,
+    JSON.stringify({ fetchedAt: new Date().toISOString(), items: merged }, null, 2) + '\n',
+  );
+  console.log(`notices: ${items.length}건 → src/data/notices.json (다른 출처 ${others.length}건 유지)`);
   for (const n of items) console.log(`- [${n.topic}] ${n.date} ${n.title}`);
 }
 

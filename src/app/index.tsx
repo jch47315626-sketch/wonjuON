@@ -58,16 +58,16 @@ export default function HomeScreen() {
         current.map((e) => <EventCard key={e.id} item={e} />)
       )}
 
-      <SectionHeader title="원주시청 소식" />
+      <SectionHeader title="원주 소식" />
       {notices.length === 0 ? (
-        <ThemedText themeColor="textSecondary">최근 2주 동안 올라온 시청 소식이 없어요.</ThemedText>
+        <ThemedText themeColor="textSecondary">최근 소식을 모으고 있어요.</ThemedText>
       ) : (
         shownNotices.map((n) => <NoticeCard key={n.id} item={n} />)
       )}
       {notices.length > 3 ? (
         <Pressable onPress={() => setShowAllNotices((v) => !v)} accessibilityRole="button">
           <ThemedText type="smallBold" themeColor="accentText" style={styles.more}>
-            {showAllNotices ? '접기' : `시청 소식 ${notices.length - 3}건 더 보기`}
+            {showAllNotices ? '접기' : `소식 ${notices.length - 3}건 더 보기`}
           </ThemedText>
         </Pressable>
       ) : null}
