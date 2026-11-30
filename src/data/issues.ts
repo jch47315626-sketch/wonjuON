@@ -1,4 +1,3 @@
-import type { PastelTone } from '@/constants/theme';
 import type { News, Notice } from '@/types';
 import { formatDay } from '@/utils/date';
 
@@ -6,19 +5,11 @@ import { formatDay } from '@/utils/date';
 export type Issue = {
   id: string;
   tag: string;
-  tone: PastelTone;
   title: string;
   /** 예: "강원일보 · 11월 22일" */
   meta: string;
   url: string;
   date: string;
-};
-
-const NOTICE_TONE: Record<Notice['topic'], PastelTone> = {
-  '생활·안전': 'peach',
-  '지원·혜택': 'butter',
-  '행사·문화': 'mint',
-  '모집·채용': 'lilac',
 };
 
 /**
@@ -29,7 +20,6 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNews: Issue[] = news.slice(0, 6).map((n) => ({
     id: `news-${n.id}`,
     tag: '뉴스',
-    tone: 'lilac',
     title: n.title,
     meta: `${n.press} · ${formatDay(n.date)}`,
     url: n.url,
@@ -38,7 +28,6 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNotices: Issue[] = notices.slice(0, 3).map((n) => ({
     id: `notice-${n.id}`,
     tag: n.topic,
-    tone: NOTICE_TONE[n.topic] ?? 'peach',
     title: n.title,
     meta: `원주시 ${n.board} · ${formatDay(n.date)}`,
     url: n.url,

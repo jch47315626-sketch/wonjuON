@@ -1,6 +1,7 @@
-import { EventCard } from '@/components/event-card';
-import { Screen } from '@/components/screen';
+import { EventRow } from '@/components/event-row';
+import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Spacing } from '@/constants/theme';
 import { useEvents } from '@/data/events';
 import { formatUpdatedAt, splitEvents } from '@/utils/date';
 
@@ -12,23 +13,32 @@ export default function EventsScreen() {
   const { events, fetchedAt } = useEvents();
   const { ongoing, upcoming, past } = splitEvents(events);
   const current = [...ongoing, ...upcoming];
+  const shownPast = past.slice(0, PAST_LIMIT);
 
   return (
-    <Screen title="행사" emoji="🎪" subtitle={`원주 축제·공연·행사 · ${formatUpdatedAt(fetchedAt)} 갱신`}>
-      <ThemedText type="smallBold">진행 중·예정</ThemedText>
+    <Screen title="행사" subtitle={`원주 축제·공연·행사 · ${formatUpdatedAt(fetchedAt)} 갱신`}>
+      <SectionGap />
+      <SectionTitle title="진행 중·예정" />
       {current.length === 0 ? (
-        <ThemedText themeColor="textSecondary">
+        <ThemedText
+          type="small"
+          themeColor="textSecondary"
+          style={{
+            paddingHorizontal: Spacing.three + Spacing.one,
+            paddingVertical: Spacing.three,
+          }}>
           지금 진행 중이거나 예정된 행사가 없어요. 새 행사가 등록되면 여기에 보여요.
         </ThemedText>
       ) : (
-        current.map((e) => <EventCard key={e.id} item={e} />)
+        current.map((e, n) => <EventRow key={e.id} item={e} last={n === current.length - 1} />)
       )}
 
-      {past.length > 0 ? (
+      {shownPast.length > 0 ? (
         <>
-          <ThemedText type="smallBold">지난 행사</ThemedText>
-          {past.slice(0, PAST_LIMIT).map((e) => (
-            <EventCard key={e.id} item={e} dimmed />
+          <SectionGap />
+          <SectionTitle title="지난 행사" />
+          {shownPast.map((e, n) => (
+            <EventRow key={e.id} item={e} dimmed last={n === shownPast.length - 1} />
           ))}
         </>
       ) : null}

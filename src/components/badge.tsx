@@ -1,15 +1,23 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing, type PastelTone } from '@/constants/theme';
-import { usePastels } from '@/hooks/use-theme';
+import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
-/** 동글동글한 파스텔 꼬리표 */
-export function Badge({ label, tone = 'peach' }: { label: string; tone?: PastelTone }) {
-  const c = usePastels()[tone];
+/** 작은 네모 꼬리표. accent 면 연한 초록, 아니면 연한 회색. */
+export function Badge({ label, accent }: { label: string; accent?: boolean }) {
+  const theme = useTheme();
   return (
-    <View style={[styles.badge, { backgroundColor: c.bg }]}>
-      <ThemedText type="smallBold" style={[styles.label, { color: c.fg }]}>
+    <View
+      style={[
+        styles.badge,
+        {
+          backgroundColor: accent ? theme.accentSoft : theme.backgroundElement,
+        },
+      ]}>
+      <ThemedText
+        type="smallBold"
+        style={[styles.label, { color: accent ? theme.accent : theme.textSecondary }]}>
         {label}
       </ThemedText>
     </View>
@@ -19,9 +27,9 @@ export function Badge({ label, tone = 'peach' }: { label: string; tone?: PastelT
 const styles = StyleSheet.create({
   badge: {
     alignSelf: 'flex-start',
-    paddingHorizontal: Spacing.two + Spacing.half,
-    paddingVertical: Spacing.half,
-    borderRadius: Radius.chip,
+    paddingHorizontal: Spacing.one + Spacing.half,
+    paddingVertical: 1,
+    borderRadius: 4,
   },
   label: {
     fontSize: 12,
