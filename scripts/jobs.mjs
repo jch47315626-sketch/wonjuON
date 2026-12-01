@@ -1,11 +1,9 @@
 /**
  * 원주 일자리 공고를 여러 곳에서 모읍니다. 한 곳이 실패해도 나머지는 계속 모아요.
  *
- * 1) 고용24(옛 워크넷) 채용정보 OpenAPI — 원주 민간 일자리 (정규직·계약직·알바)
- *    키: 고용24(work24.go.kr) 회원가입 → 오픈API 인증키 신청. 환경변수 WORK24_KEY
- * 2) 기획재정부 공공기관 채용정보(잡알리오) — 원주 혁신도시 공공기관 채용
- * 3) 한국노인인력개발원 노인일자리 구인정보 — 원주 노인일자리·사회활동
- *    2), 3) 키: 공공데이터포털(data.go.kr) 일반 인증키 하나(DATA_GO_KR_KEY 또는 TOURAPI_KEY),
+ * 1) 기획재정부 공공기관 채용정보(잡알리오) — 원주 혁신도시 공공기관 채용
+ * 2) 한국노인인력개발원 노인일자리 구인정보 — 원주 노인일자리·사회활동
+ *    1), 2) 키: 공공데이터포털(data.go.kr) 일반 인증키 하나(DATA_GO_KR_KEY 또는 TOURAPI_KEY),
  *    각 서비스 '활용신청'만 따로 하면 됩니다.
  *
  * 원주시청 채용 공고는 이미 시청 소식(notices) 으로 모으고 있어, 앱에서 함께 보여 줍니다.
@@ -106,79 +104,7 @@ export function kindOf(text = '', fallback = '정규직') {
   return fallback;
 }
 
-/* ───────────── 1) 고용24 채용정보 ───────────── */
-
-const WORK24_API = 'https://www.work24.go.kr/cm/openApi/call/wk/callOpenApiSvcInfo210L01.do';
-/** 고용24 지역 코드. 강원특별자치도 출범 뒤 51130, 그 전 42130 */
-const WORK24_REGIONS = ['51130', '42130'];
-
-/** 고용형태 코드 → 앱 분류 (10 정함 없음, 11 정함 없음·시간제, 20 정함 있음, 21 정함 있음·시간제, 4 파견) */
-const EMP_TP = { 10: '정규직', 11: '알바', 20: '계약직', 21: '알바', 4: '계약직' };
-
-export function parseWork24(xml) {
-  const title = tag(xml, 'title');
-  const company = tag(xml, 'company');
-  const id = tag(xml, 'wantedAuthNo');
-  if (!title || !id) return null;
-  const region = tag(xml, 'region');
-  const addr = `${tag(xml, 'basicAddr')} ${tag(xml, 'detailAddr')}`.trim();
-  if (!/원주/.test(`${region} ${addr}`)) return null;
-  const closeRaw = tag(xml, 'closeDt');
-  const salTp = tag(xml, 'salTpNm');
-  const sal = tag(xml, 'sal');
-  const byCode = EMP_TP[Number(tag(xml, 'empTpCd'))];
-  return {
-    id: `work24-${id}`,
-    title,
-    company,
-    kind: byCode === '알바' ? '알바' : kindOf(title, byCode ?? '정규직'),
-    dong: findDong(addr || region),
-    place: addr || region || undefined,
-    salary: sal ? `${salTp ? salTp + ' ' : ''}${sal}`.trim() : undefined,
-    career: tag(xml, 'career') || undefined,
-    education: tag(xml, 'minEdubg') || undefined,
-    regDate: toIsoDate(tag(xml, 'regDt')),
-    deadline: /채용시/.test(closeRaw) ? undefined : toIsoDate(closeRaw),
-    deadlineText: /채용시/.test(closeRaw) ? '채용 시까지' : undefined,
-    url: tag(xml, 'wantedMobileInfoUrl') || tag(xml, 'wantedInfoUrl') || 'https://www.work24.go.kr',
-    source: '고용24',
-  };
-}
-
-async function fetchWork24Region(key, region) {
-  const out = [];
-  for (let page = 1; page <= 10; page++) {
-    const url =
-      `${WORK24_API}?authKey=${encodeURIComponent(key)}&callTp=L&returnType=XML` +
-      `&startPage=${page}&display=100&region=${region}`;
-    const res = await fetch(url);
-    const xml = await res.text();
-    if (!res.ok || /<error>|<messageCd>/.test(xml)) {
-      throw new Error(
-        `고용24 오류 ${res.status} ${tag(xml, 'message') || tag(xml, 'error') || xml.slice(0, 200)}`,
-      );
-    }
-    const items = xml.match(/<wanted>[\s\S]*?<\/wanted>/g) ?? [];
-    for (const it of items) {
-      const j = parseWork24(it);
-      if (j) out.push(j);
-    }
-    const total = Number(tag(xml, 'total')) || 0;
-    if (items.length === 0 || page * 100 >= total) break;
-  }
-  return out;
-}
-
-export async function fetchWork24Jobs(key = process.env.WORK24_KEY) {
-  if (!key) throw new Error('WORK24_KEY 가 없어 고용24 는 건너뜁니다.');
-  for (const region of WORK24_REGIONS) {
-    const jobs = await fetchWork24Region(key, region);
-    if (jobs.length) return jobs;
-  }
-  return [];
-}
-
-/* ───────────── 2) 공공기관 채용정보 (잡알리오) ───────────── */
+/* ───────────── 1) 공공기관 채용정보 (잡알리오) ───────────── */
 
 const ALIO_API = 'https://apis.data.go.kr/1051000/recruitment/list';
 
@@ -212,7 +138,7 @@ export async function fetchAlioJobs(key) {
   for (let page = 1; page <= 10; page++) {
     const url =
       `${ALIO_API}?serviceKey=${key}&resultType=json&ongoingYn=Y` + `&numOfRows=100&pageNo=${page}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     const text = await res.text();
     let data;
     try {
@@ -233,7 +159,7 @@ export async function fetchAlioJobs(key) {
   return out;
 }
 
-/* ───────────── 3) 노인일자리 구인정보 ───────────── */
+/* ───────────── 2) 노인일자리 구인정보 ───────────── */
 
 const SENURI_API = 'https://apis.data.go.kr/B552474/SenuriService/getJobList';
 
@@ -261,7 +187,7 @@ export async function fetchSenuriJobs(key) {
   // 지역으로 거를 수 없어 전국 공고를 넘기며 원주만 골라요 (최대 8,000건)
   for (let page = 1; page <= 80; page++) {
     const url = `${SENURI_API}?serviceKey=${key}&pageNo=${page}&numOfRows=100`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     const xml = await res.text();
     const code = tag(xml, 'resultCode');
     if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {
@@ -289,7 +215,6 @@ export async function fetchSenuriJobs(key) {
 export async function fetchWonjuJobs(now = new Date()) {
   const dataKey = process.env.DATA_GO_KR_KEY || process.env.TOURAPI_KEY;
   const jobs = [
-    ['고용24', () => fetchWork24Jobs()],
     ['공공기관(잡알리오)', () => (dataKey ? fetchAlioJobs(dataKey) : noKey())],
     ['노인일자리', () => (dataKey ? fetchSenuriJobs(dataKey) : noKey())],
   ];

@@ -20,7 +20,6 @@ jobs:
       - run: npm ci
       - run: node scripts/sync-jobs.mjs
         env:
-          WORK24_KEY: ${{ secrets.WORK24_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
