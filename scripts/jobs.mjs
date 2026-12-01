@@ -104,6 +104,21 @@ export function kindOf(text = '', fallback = '정규직') {
   return fallback;
 }
 
+/**
+ * 공공데이터포털은 가끔 연결이 끊기거나 늦게 답해요. 20초 기다리고, 안 되면 3번까지 다시 해 봐요.
+ * (서버가 답한 오류는 그대로 돌려줘서 위에서 이유를 알려요)
+ */
+async function fetchRetry(url, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    } catch (e) {
+      if (i >= tries) throw new Error(`${e.cause?.code ?? e.name} (${tries}번 시도)`);
+      await new Promise((r) => setTimeout(r, 3000 * i));
+    }
+  }
+}
+
 /* ───────────── 1) 공공기관 채용정보 (잡알리오) ───────────── */
 
 const ALIO_API = 'https://apis.data.go.kr/1051000/recruitment/list';
@@ -138,7 +153,7 @@ export async function fetchAlioJobs(key) {
   for (let page = 1; page <= 10; page++) {
     const url =
       `${ALIO_API}?serviceKey=${key}&resultType=json&ongoingYn=Y` + `&numOfRows=100&pageNo=${page}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    const res = await fetchRetry(url);
     const text = await res.text();
     let data;
     try {
@@ -187,7 +202,17 @@ export async function fetchSenuriJobs(key) {
   // 지역으로 거를 수 없어 전국 공고를 넘기며 원주만 골라요 (최대 8,000건)
   for (let page = 1; page <= 80; page++) {
     const url = `${SENURI_API}?serviceKey=${key}&pageNo=${page}&numOfRows=100`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    let res;
+    try {
+      res = await fetchRetry(url);
+    } catch (e) {
+      // 앞 페이지에서 모은 게 있으면 그것만이라도 저장해요
+      if (out.length) {
+        console.warn(`노인일자리 ${page}쪽에서 멈춤: ${e.message}`);
+        break;
+      }
+      throw e;
+    }
     const xml = await res.text();
     const code = tag(xml, 'resultCode');
     if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {

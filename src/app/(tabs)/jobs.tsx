@@ -119,8 +119,8 @@ export default function JobsScreen() {
         </ThemedText>
       ) : null}
       <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
-        출처 공공기관 채용정보(잡알리오), 노인일자리 여기, 원주시청. 누르면 공고 원문이
-        열려요. 지원 전에 원문에서 조건과 마감일을 꼭 확인하세요.
+        출처 공공기관 채용정보(잡알리오), 노인일자리 여기, 원주시청. 누르면 공고 원문이 열려요. 지원
+        전에 원문에서 조건과 마감일을 꼭 확인하세요.
       </ThemedText>
     </Screen>
   );
