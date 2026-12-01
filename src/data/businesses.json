@@ -1,0 +1,92 @@
+{
+  "fetchedAt": "2026-12-01T00:00:00.000Z",
+  "items": [
+    {
+      "id": "sample-washer-1",
+      "name": "(예시) 반짝 세탁기청소",
+      "category": "청소·세탁",
+      "keywords": ["세탁기 청소", "드럼 세탁기", "통돌이 세탁기", "세탁기 분해 청소", "건조기 청소"],
+      "intro": "세탁기를 완전히 분해해서 곰팡이·물때까지 닦아 드려요.",
+      "dong": "단계동",
+      "address": "강원특별자치도 원주시 단계동 (예시 주소)",
+      "hours": "09:00~19:00",
+      "lat": 37.3445,
+      "lng": 127.93,
+      "reviewCount": 12,
+      "registeredAt": "2026-11-20",
+      "source": "업체 직접 등록",
+      "sample": true
+    },
+    {
+      "id": "sample-aircon-1",
+      "name": "(예시) 혁신 에어컨·세탁기 케어",
+      "category": "청소·세탁",
+      "keywords": ["에어컨 청소", "세탁기 청소", "시스템 에어컨", "벽걸이 에어컨"],
+      "intro": "에어컨과 세탁기를 함께 맡기면 출장비를 한 번만 받아요.",
+      "dong": "반곡동",
+      "address": "강원특별자치도 원주시 반곡동 (예시 주소)",
+      "lat": 37.324,
+      "lng": 127.985,
+      "reviewCount": 31,
+      "registeredAt": "2026-10-02",
+      "source": "업체 직접 등록",
+      "sample": true
+    },
+    {
+      "id": "sample-clean-1",
+      "name": "(예시) 무실 입주청소",
+      "category": "청소·세탁",
+      "keywords": ["입주 청소", "이사 청소", "곰팡이 제거", "줄눈 시공"],
+      "dong": "무실동",
+      "address": "강원특별자치도 원주시 무실동 (예시 주소)",
+      "lat": 37.331,
+      "lng": 127.93,
+      "reviewCount": 5,
+      "registeredAt": "2026-11-28",
+      "source": "업체 직접 등록",
+      "sample": true
+    },
+    {
+      "id": "sample-repair-1",
+      "name": "(예시) 명륜 열쇠·설비",
+      "category": "수리·설비",
+      "keywords": ["도어락 설치", "열쇠", "수도 누수", "변기 막힘", "보일러 수리"],
+      "intro": "도어락부터 막힌 변기까지 30분 안에 가요.",
+      "dong": "명륜동",
+      "address": "강원특별자치도 원주시 명륜동 (예시 주소)",
+      "lat": 37.34,
+      "lng": 127.95,
+      "reviewCount": 8,
+      "registeredAt": "2026-09-15",
+      "source": "업체 직접 등록",
+      "sample": true
+    },
+    {
+      "id": "sample-move-1",
+      "name": "(예시) 기업도시 용달",
+      "category": "이사·용달",
+      "keywords": ["1톤 용달", "원룸 이사", "소형 이사", "가구 옮기기"],
+      "dong": "지정면",
+      "address": "강원특별자치도 원주시 지정면 (예시 주소)",
+      "lat": 37.376,
+      "lng": 127.864,
+      "registeredAt": "2026-11-30",
+      "source": "업체 직접 등록",
+      "sample": true
+    },
+    {
+      "id": "sample-hair-1",
+      "name": "(예시) 단구 동네미용실",
+      "category": "미용·뷰티",
+      "keywords": ["커트", "펌", "염색", "두피 케어", "남자 커트"],
+      "dong": "단구동",
+      "address": "강원특별자치도 원주시 단구동 (예시 주소)",
+      "lat": 37.324,
+      "lng": 127.958,
+      "reviewCount": 20,
+      "registeredAt": "2026-08-01",
+      "source": "업체 직접 등록",
+      "sample": true
+    }
+  ]
+}

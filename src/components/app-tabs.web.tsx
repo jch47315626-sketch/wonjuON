@@ -23,6 +23,9 @@ export default function AppTabs() {
           <TabTrigger name="home" href="/" asChild>
             <TabButton emoji="🏠">홈</TabButton>
           </TabTrigger>
+          <TabTrigger name="search" href="/search" asChild>
+            <TabButton emoji="🔍">찾기</TabButton>
+          </TabTrigger>
           <TabTrigger name="restaurants" href="/restaurants" asChild>
             <TabButton emoji="🍜">맛집</TabButton>
           </TabTrigger>

@@ -98,3 +98,48 @@ export type News = {
   publishedAt: string;
   source: string;
 };
+
+/** 업종 (검색 화면의 업종 필터) */
+export const BUSINESS_CATEGORIES = [
+  '음식점',
+  '카페',
+  '청소·세탁',
+  '수리·설비',
+  '이사·용달',
+  '미용·뷰티',
+  '교육·학원',
+  '병원·약국',
+  '생활서비스',
+  '기타',
+] as const;
+export type BusinessCategory = (typeof BUSINESS_CATEGORIES)[number];
+
+/**
+ * 원주 업체 한 곳. 업체가 직접 등록한 서비스 키워드(예: "세탁기 청소")로 찾음.
+ * Firestore businesses 컬렉션. 맛집(restaurants)도 검색할 때 이 형태로 바꿔 함께 보여줌.
+ */
+export type Business = {
+  id: string;
+  name: string;
+  category: BusinessCategory;
+  /** 업체가 등록한 서비스·상품 키워드. 예: ["세탁기 청소", "드럼 세탁기", "에어컨 청소"] */
+  keywords: string[];
+  /** 한두 줄 소개 */
+  intro?: string;
+  /** 읍·면·동 (모르면 "원주시") */
+  dong: string;
+  address: string;
+  phone?: string;
+  hours?: string;
+  imageUrl?: string;
+  lat?: number;
+  lng?: number;
+  /** 리뷰 수 (리뷰 기능이 생기면 채움) */
+  reviewCount?: number;
+  /** 앱에 등록된 날 YYYY-MM-DD ("새로 생긴 곳" 정렬) */
+  registeredAt?: string;
+  /** 정보 출처 표시용. 예: "업체 직접 등록", "한국관광공사 TourAPI" */
+  source: string;
+  /** 화면 확인용 예시 업체 (개발 중에만 보임) */
+  sample?: boolean;
+};
