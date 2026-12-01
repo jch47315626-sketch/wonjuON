@@ -1,4 +1,4 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -10,15 +10,17 @@ import { QuickMenu } from '@/components/quick-menu';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { WonjuHero } from '@/components/wonju-hero';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { useEvents } from '@/data/events';
 import { pickIssues } from '@/data/issues';
 import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
+import { useTheme } from '@/hooks/use-theme';
 import { splitEvents } from '@/utils/date';
 
 export default function HomeScreen() {
+  const theme = useTheme();
   const { events } = useEvents();
   const { ongoing, upcoming } = splitEvents(events);
   const current = [...ongoing, ...upcoming].slice(0, 3);
@@ -32,6 +34,15 @@ export default function HomeScreen() {
 
   return (
     <Screen title="원주ON" hero={(top) => <WonjuHero topInset={top} />}>
+      <Pressable
+        onPress={() => router.push('/search')}
+        accessibilityRole="search"
+        accessibilityLabel="원주 업체 검색"
+        style={[styles.search, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
+        <ThemedText style={styles.searchIcon}>🔍</ThemedText>
+        <ThemedText themeColor="textSecondary">세탁기 청소, 도어락… 원주 업체 찾기</ThemedText>
+      </Pressable>
+
       <SectionHeader title="🔥 지금 원주 이슈" />
       {issues.length === 0 ? (
         <ThemedText themeColor="textSecondary">새 소식을 모으는 중이에요.</ThemedText>
@@ -93,6 +104,19 @@ function SectionHeader({ title, href }: { title: string; href?: '/events' | '/re
 }
 
 const styles = StyleSheet.create({
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    minHeight: 52,
+    borderRadius: Radius.chip,
+    borderWidth: 2,
+    marginTop: Spacing.three,
+  },
+  searchIcon: {
+    fontSize: 18,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

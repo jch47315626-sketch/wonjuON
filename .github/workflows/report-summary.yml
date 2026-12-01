@@ -1,0 +1,42 @@
+name: 업체 신고 매일 아침 정리
+
+# 매일 아침 7시(한국 시간)에 새 업체 신고를 업체별로 묶어 GitHub 이슈(라벨: 업체신고)로 남깁니다.
+# 새 신고가 없으면 아무것도 만들지 않습니다. 이슈를 만든 뒤에만 신고를 '확인함'으로 바꿔서, 보고가 빠지지 않게 합니다.
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 새 신고 모으기
+        run: node scripts/report-summary.mjs --ids-out=report-ids.txt > report.md
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: 신고가 있으면 이슈 만들기
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s report-ids.txt ]; then echo "새 신고 없음"; exit 0; fi
+          gh label create 업체신고 --color D93F0B --description "앱 업체 신고 매일 정리" 2>/dev/null || true
+          gh issue create --title "업체 신고 정리 $(TZ=Asia/Seoul date +%Y-%m-%d)" --label 업체신고 --body-file report.md
+          echo "created=1" >> "$GITHUB_OUTPUT"
+      - name: 보고한 신고를 '확인함'으로
+        if: steps.issue.outputs.created == '1'
+        run: node scripts/report-summary.mjs --mark-ids=report-ids.txt
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
