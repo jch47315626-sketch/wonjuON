@@ -8,6 +8,8 @@ export type Issue = {
   tag: string;
   /** 사진 대신 쓸 분류 그림 */
   cover: CoverKind;
+  /** 글에 붙은 사진 (당근 글에서 옴) */
+  imageUrl?: string;
   title: string;
   /** 예: "강원일보 · 11월 22일" */
   meta: string;
@@ -34,7 +36,9 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
     tag: n.topic,
     cover: n.topic,
     title: n.title,
-    meta: `원주시 ${n.board} · ${formatDay(n.date)}`,
+    imageUrl: n.imageUrl,
+    // 당근 모임 글은 board 가 '당근·생활정보' 처럼 출처를 담고 있음
+    meta: `${n.source === 'daangn' ? n.board : `원주시 ${n.board}`} · ${formatDay(n.date)}`,
     url: n.url,
     date: n.date,
   }));

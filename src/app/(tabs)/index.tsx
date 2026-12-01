@@ -17,6 +17,7 @@ import { pickIssues } from '@/data/issues';
 import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
+import { SearchBoxLink } from '@/components/search-box-link';
 import { useTheme } from '@/hooks/use-theme';
 import { splitEvents, todayIso } from '@/utils/date';
 
@@ -57,10 +58,11 @@ export default function HomeScreen() {
             {ongoing.length + upcoming.length > 0 ? (
               <Pill icon="ticket" label={`진행·예정 행사 ${ongoing.length + upcoming.length}개`} />
             ) : null}
-            {newToday > 0 ? <Pill icon="landmark" label={`오늘 시청 ${newToday}건`} /> : null}
+            {newToday > 0 ? <Pill icon="landmark" label={`오늘 새 소식 ${newToday}건`} /> : null}
           </View>
         </View>
       }>
+      <SearchBoxLink />
       <SectionGap />
       <SectionTitle title="지금 원주 이슈" />
       {issues.length === 0 ? (
@@ -70,6 +72,7 @@ export default function HomeScreen() {
           {issues.map((i) => (
             <PhotoCard
               key={i.id}
+              uri={i.imageUrl}
               cover={i.cover}
               tag={i.tag}
               title={i.title}
@@ -103,9 +106,9 @@ export default function HomeScreen() {
       )}
 
       <SectionGap />
-      <SectionTitle title="원주시청 소식" />
+      <SectionTitle title="원주 소식" />
       {notices.length === 0 ? (
-        <Empty text="최근 2주 동안 올라온 시청 소식이 없어요." />
+        <Empty text="최근 소식을 모으고 있어요." />
       ) : (
         <CardGrid>
           {shownNotices.map((x) => (
@@ -115,7 +118,7 @@ export default function HomeScreen() {
       )}
       {notices.length > 4 ? (
         <MoreButton
-          label={allNotices ? '접기' : `시청 소식 ${notices.length - 4}건 더보기`}
+          label={allNotices ? '접기' : `소식 ${notices.length - 4}건 더 보기`}
           onPress={() => setAllNotices((v) => !v)}
         />
       ) : null}

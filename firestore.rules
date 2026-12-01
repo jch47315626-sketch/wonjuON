@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// 앱은 행사·맛집·시청 소식·뉴스·실거래가를 읽기만 합니다. 쓰기는 수집 스크립트(서비스 계정, 규칙을 거치지 않음)만 합니다.
+// 앱은 행사·맛집·업체·시청 소식·뉴스·아파트 실거래가를 읽기만 합니다. 쓰기는 수집 스크립트(서비스 계정, 규칙을 거치지 않음)만 합니다.
+// 예외: 업체 등록 신청(business_requests)과 업체 신고(reports)는 앱에서 새로 쓰기만 할 수 있고, 읽기·고치기·지우기는 못 합니다.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /events/{eventId} {
@@ -10,6 +11,47 @@ service cloud.firestore {
     match /restaurants/{restaurantId} {
       allow read: if true;
       allow write: if false;
+    }
+    match /businesses/{businessId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /business_requests/{requestId} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['name', 'category', 'keywords', 'intro', 'dong', 'address', 'phone', 'status', 'createdAt'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+                    && request.resource.data.category is string
+                    && request.resource.data.category.size() <= 10
+                    && request.resource.data.keywords is list
+                    && request.resource.data.keywords.size() > 0 && request.resource.data.keywords.size() <= 10
+                    && request.resource.data.intro is string && request.resource.data.intro.size() <= 80
+                    && request.resource.data.dong is string && request.resource.data.dong.size() <= 10
+                    && request.resource.data.address is string
+                    && request.resource.data.address.size() > 0 && request.resource.data.address.size() <= 100
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 20
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.createdAt == request.time;
+    }
+    // 업체 신고. 사유는 정해진 4가지만, 글 길이 제한. 모아 보기는 scripts/report-summary.mjs (서비스 계정)
+    match /reports/{reportId} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['businessId', 'businessName', 'reason', 'reasonLabel', 'memo', 'query',
+                          'keywords', 'platform', 'status', 'createdAt'])
+                    && request.resource.data.businessId is string
+                    && request.resource.data.businessId.size() > 0 && request.resource.data.businessId.size() <= 100
+                    && request.resource.data.businessName is string && request.resource.data.businessName.size() <= 60
+                    && request.resource.data.reason in ['keyword_spam', 'wrong_info', 'closed', 'other']
+                    && request.resource.data.reasonLabel is string && request.resource.data.reasonLabel.size() <= 40
+                    && request.resource.data.memo is string && request.resource.data.memo.size() <= 200
+                    && request.resource.data.query is string && request.resource.data.query.size() <= 50
+                    && request.resource.data.keywords is list && request.resource.data.keywords.size() <= 20
+                    && request.resource.data.platform is string && request.resource.data.platform.size() <= 10
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.createdAt == request.time;
     }
     match /notices/{noticeId} {
       allow read: if true;

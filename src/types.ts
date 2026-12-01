@@ -56,13 +56,13 @@ export type EventItem = {
   sourceId?: string;
 };
 
-/** 원주시청 홈페이지 게시판에서 고른 주민 관심 소식. 자세한 내용은 url 의 원문을 봄. */
+/** 원주시청 홈페이지 게시판·당근 모임에서 고른 주민 관심 소식. 자세한 내용은 url 의 원문을 봄. */
 export type Notice = {
-  /** "게시판번호-글번호" */
+  /** "게시판번호-글번호", 당근 글은 "daangn-글주소" */
   id: string;
   title: string;
   topic: '생활·안전' | '지원·혜택' | '행사·문화' | '모집·채용';
-  /** 새소식, 보도자료, 공고, 채용·시험 */
+  /** 새소식, 보도자료, 공고, 채용·시험 / 당근·생활정보 */
   board: string;
   /** 올린 날 YYYY-MM-DD */
   date: string;
@@ -71,6 +71,8 @@ export type Notice = {
   tel?: string;
   /** 본문 앞부분 한두 문장 */
   summary?: string;
+  /** 글에 붙은 사진 (당근 글에서 옴) */
+  imageUrl?: string;
   /** 원문 주소 */
   url: string;
   source: string;
@@ -112,4 +114,51 @@ export type AptTrade = {
   /** 계약일 YYYY-MM-DD */
   date: string;
   buildYear?: number;
+  /** 정보 출처 표시용. 예: "국토교통부 실거래가" */
+  source?: string;
+};
+
+/** 업종 (검색 화면의 업종 필터) */
+export const BUSINESS_CATEGORIES = [
+  '음식점',
+  '카페',
+  '청소·세탁',
+  '수리·설비',
+  '이사·용달',
+  '미용·뷰티',
+  '교육·학원',
+  '병원·약국',
+  '생활서비스',
+  '기타',
+] as const;
+export type BusinessCategory = (typeof BUSINESS_CATEGORIES)[number];
+
+/**
+ * 원주 업체 한 곳. 업체가 직접 등록한 서비스 키워드(예: "세탁기 청소")로 찾음.
+ * Firestore businesses 컬렉션. 맛집(restaurants)도 검색할 때 이 형태로 바꿔 함께 보여줌.
+ */
+export type Business = {
+  id: string;
+  name: string;
+  category: BusinessCategory;
+  /** 업체가 등록한 서비스·상품 키워드. 예: ["세탁기 청소", "드럼 세탁기", "에어컨 청소"] */
+  keywords: string[];
+  /** 한두 줄 소개 */
+  intro?: string;
+  /** 읍·면·동 (모르면 "원주시") */
+  dong: string;
+  address: string;
+  phone?: string;
+  hours?: string;
+  imageUrl?: string;
+  lat?: number;
+  lng?: number;
+  /** 리뷰 수 (리뷰 기능이 생기면 채움) */
+  reviewCount?: number;
+  /** 앱에 등록된 날 YYYY-MM-DD ("새로 생긴 곳" 정렬) */
+  registeredAt?: string;
+  /** 정보 출처 표시용. 예: "업체 직접 등록", "한국관광공사 TourAPI" */
+  source: string;
+  /** 화면 확인용 예시 업체 (개발 중에만 보임) */
+  sample?: boolean;
 };

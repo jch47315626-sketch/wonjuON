@@ -22,6 +22,10 @@ export type DealNews = {
   kind: '시청' | '뉴스';
   title: string;
   meta: string;
+  /** 당근 모임 글에서 온 소식이면 'daangn' */
+  source?: string;
+  /** 글에 붙은 사진 (당근 글에서 옴) */
+  imageUrl?: string;
   url: string;
   date: string;
 };
@@ -37,7 +41,10 @@ export function pickDeals(notices: Notice[], news: News[]): DealNews[] {
       id: `notice-${n.id}`,
       kind: '시청',
       title: n.title,
-      meta: n.dept ?? `원주시 ${n.board}`,
+      // 당근 모임 글은 board 가 '당근·생활정보' 처럼 출처를 담고 있음
+      meta: n.source === 'daangn' ? n.board : (n.dept ?? `원주시 ${n.board}`),
+      source: n.source,
+      imageUrl: n.imageUrl,
       url: n.url,
       date: n.date,
     }));

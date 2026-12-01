@@ -34,8 +34,9 @@ export default function DealsScreen() {
           {deals.map((d) => (
             <PhotoCard
               key={d.id}
+              uri={d.imageUrl}
               cover={d.kind === '시청' ? '할인' : '뉴스'}
-              tag={d.kind === '시청' ? '원주시 소식' : '뉴스'}
+              tag={d.source === 'daangn' ? '당근' : d.kind === '시청' ? '원주시 소식' : '뉴스'}
               title={d.title}
               meta={`${d.meta} · ${formatDay(d.date)}`}
               titleLines={3}

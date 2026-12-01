@@ -19,11 +19,12 @@ import { useTheme } from '@/hooks/use-theme';
 type Tab = { name: string; href: string; label: string; icon: IconName };
 
 /**
- * 하단 탭 7개를 두 줄로 (한 줄에 4칸). 저장은 오른쪽 위 메뉴로 옮겼어요.
+ * 하단 탭 8개를 두 줄로 (한 줄에 4칸). 저장은 오른쪽 위 메뉴로 옮겼어요.
  * 휴대폰 기본 탭 바는 한 줄만 되고 5개까지라, 직접 그린 탭 바를 써요.
  */
 const TABS: Tab[] = [
   { name: 'index', href: '/', label: '홈', icon: 'house' },
+  { name: 'search', href: '/search', label: '찾기', icon: 'search' },
   { name: 'restaurants', href: '/restaurants', label: '맛집', icon: 'utensils' },
   { name: 'events', href: '/events', label: '행사', icon: 'calendar-days' },
   { name: 'deals', href: '/deals', label: '할인', icon: 'tag' },
