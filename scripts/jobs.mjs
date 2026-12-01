@@ -151,7 +151,7 @@ async function fetchWork24Region(key, region) {
     const url =
       `${WORK24_API}?authKey=${encodeURIComponent(key)}&callTp=L&returnType=XML` +
       `&startPage=${page}&display=100&region=${region}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     const xml = await res.text();
     if (!res.ok || /<error>|<messageCd>/.test(xml)) {
       throw new Error(
@@ -212,7 +212,7 @@ export async function fetchAlioJobs(key) {
   for (let page = 1; page <= 10; page++) {
     const url =
       `${ALIO_API}?serviceKey=${key}&resultType=json&ongoingYn=Y` + `&numOfRows=100&pageNo=${page}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     const text = await res.text();
     let data;
     try {
@@ -261,7 +261,7 @@ export async function fetchSenuriJobs(key) {
   // 지역으로 거를 수 없어 전국 공고를 넘기며 원주만 골라요 (최대 8,000건)
   for (let page = 1; page <= 80; page++) {
     const url = `${SENURI_API}?serviceKey=${key}&pageNo=${page}&numOfRows=100`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
     const xml = await res.text();
     const code = tag(xml, 'resultCode');
     if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {
