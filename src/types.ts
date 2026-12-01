@@ -162,3 +162,34 @@ export type Business = {
   /** 화면 확인용 예시 업체 (개발 중에만 보임) */
   sample?: boolean;
 };
+
+/** 원주 일자리 공고 하나. 고용24·공공기관 채용정보·노인일자리에서 모으고, 시청 채용 소식도 같은 모양으로 바꿔 보여 줌. */
+export type Job = {
+  /** "work24-…", "alio-…", "senuri-…", 시청 글은 "notice-…" */
+  id: string;
+  title: string;
+  /** 회사·기관 이름 */
+  company: string;
+  kind: JobKind;
+  /** 읍·면·동 (못 찾으면 없음) */
+  dong?: string;
+  /** 근무지 주소나 지역 */
+  place?: string;
+  /** 예: "월급 250만원 ~ 300만원" */
+  salary?: string;
+  /** 경력 조건 (신입, 경력, 관계없음) */
+  career?: string;
+  education?: string;
+  /** 공고 올린 날 YYYY-MM-DD */
+  regDate?: string;
+  /** 마감일 YYYY-MM-DD. 없으면 deadlineText(예: "채용 시까지") */
+  deadline?: string;
+  deadlineText?: string;
+  /** 원문 고용형태 (예: "정규직,무기계약직") */
+  employType?: string;
+  /** 공고 원문 주소 */
+  url: string;
+  source: string;
+};
+
+export type JobKind = '정규직' | '계약직' | '알바' | '공공·노인';

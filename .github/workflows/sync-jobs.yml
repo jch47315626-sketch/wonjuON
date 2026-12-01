@@ -1,0 +1,26 @@
+name: 원주 일자리 하루 2번 수집
+
+on:
+  schedule:
+    # 오전 7시, 오후 5시 (한국 시간) = 22:00, 08:00 UTC
+    - cron: '0 22 * * *'
+    - cron: '0 8 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-jobs.mjs
+        env:
+          WORK24_KEY: ${{ secrets.WORK24_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
