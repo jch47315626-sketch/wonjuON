@@ -96,3 +96,20 @@ export type News = {
   publishedAt: string;
   source: string;
 };
+
+/** 원주 아파트 매매 실거래 한 건 (국토교통부 실거래가 공개). */
+export type AptTrade = {
+  id: string;
+  /** 아파트 이름 */
+  apt: string;
+  /** 법정동 (예: 무실동) */
+  dong: string;
+  /** 전용면적 ㎡ */
+  area: number;
+  floor: number;
+  /** 거래 금액, 만원 단위 */
+  price: number;
+  /** 계약일 YYYY-MM-DD */
+  date: string;
+  buildYear?: number;
+};

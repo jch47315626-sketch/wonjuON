@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { MenuButton } from '@/components/menu-button';
 import { ThemedText } from '@/components/themed-text';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
@@ -21,8 +22,8 @@ type Props = {
 export function Screen({ title, subtitle, header, children }: Props) {
   const safe = useSafeAreaInsets();
   const theme = useTheme();
-  // 웹 미리보기는 탭 바가 화면 아래에 떠 있어서 그만큼 비워 둠
-  const bottom = Platform.OS === 'web' ? 88 : safe.bottom + BottomTabInset + Spacing.three;
+  // 탭 바가 화면 아래에 따로 자리를 차지해서 끝 여백만 조금 둠
+  const bottom = Spacing.five;
   const top = Platform.OS === 'web' ? Spacing.four : safe.top + Spacing.two;
 
   return (
@@ -32,12 +33,17 @@ export function Screen({ title, subtitle, header, children }: Props) {
       contentContainerStyle={[styles.content, { paddingTop: top, paddingBottom: bottom }]}>
       <View style={styles.inner}>
         <View style={styles.head}>
-          {header ?? <ThemedText type="subtitle">{title}</ThemedText>}
-          {subtitle ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {subtitle}
-            </ThemedText>
-          ) : null}
+          <View style={styles.headText}>
+            {header ?? <ThemedText type="subtitle">{title}</ThemedText>}
+            {subtitle ? (
+              <ThemedText type="small" themeColor="textSecondary">
+                {subtitle}
+              </ThemedText>
+            ) : null}
+          </View>
+          <View style={styles.menu}>
+            <MenuButton />
+          </View>
         </View>
         {children}
       </View>
@@ -72,9 +78,18 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
   },
   head: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     paddingHorizontal: Spacing.three + Spacing.one,
     paddingBottom: Spacing.three,
+  },
+  headText: {
+    flex: 1,
     gap: Spacing.half,
+  },
+  menu: {
+    paddingTop: Spacing.one,
+    paddingLeft: Spacing.three,
   },
   gap: {
     height: 8,

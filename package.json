@@ -48,7 +48,9 @@
     "fetch:notices": "node scripts/sync-notices.mjs --file",
     "sync:notices": "node --env-file-if-exists=.env.local scripts/sync-notices.mjs",
     "fetch:news": "node --env-file-if-exists=.env.local scripts/sync-news.mjs --file",
-    "sync:news": "node --env-file-if-exists=.env.local scripts/sync-news.mjs"
+    "sync:news": "node --env-file-if-exists=.env.local scripts/sync-news.mjs",
+    "fetch:apt": "node --env-file-if-exists=.env.local scripts/sync-apt-trades.mjs --file",
+    "sync:apt": "node --env-file-if-exists=.env.local scripts/sync-apt-trades.mjs"
   },
   "private": true,
   "engines": {
