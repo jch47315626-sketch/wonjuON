@@ -1,12 +1,14 @@
 import { Link } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { EventRow } from '@/components/event-row';
+import { CardGrid, CardRail } from '@/components/card-grid';
+import { EventCard } from '@/components/event-card';
 import { Icon } from '@/components/icon';
-import { IssueRow } from '@/components/issue-row';
-import { NoticeRow } from '@/components/notice-row';
-import { RestaurantRow } from '@/components/restaurant-row';
+import { NoticeCard } from '@/components/notice-card';
+import { PhotoCard } from '@/components/photo-card';
+import { RestaurantCard } from '@/components/restaurant-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -24,16 +26,14 @@ export default function HomeScreen() {
   const theme = useTheme();
   const { events } = useEvents();
   const { ongoing, upcoming } = splitEvents(events);
-  const current = [...ongoing, ...upcoming].slice(0, 3);
+  const current = [...ongoing, ...upcoming].slice(0, 6);
   const { restaurants: all } = useRestaurants();
-  const restaurants = pickOfTheDay(all, 3);
+  const restaurants = pickOfTheDay(all, 4);
   const { notices } = useNotices();
   const { news } = useNews();
   const issues = pickIssues(news, notices);
-  const [allIssues, setAllIssues] = useState(false);
-  const shownIssues = allIssues ? issues : issues.slice(0, 5);
   const [allNotices, setAllNotices] = useState(false);
-  const shownNotices = allNotices ? notices : notices.slice(0, 3);
+  const shownNotices = allNotices ? notices : notices.slice(0, 4);
 
   const now = new Date();
   const today = `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS[now.getDay()]}요일`;
@@ -66,29 +66,40 @@ export default function HomeScreen() {
       {issues.length === 0 ? (
         <Empty text="새 소식을 모으는 중이에요." />
       ) : (
-        shownIssues.map((i, n) => (
-          <IssueRow key={i.id} issue={i} rank={n + 1} last={n === shownIssues.length - 1} />
-        ))
+        <CardRail>
+          {issues.map((i) => (
+            <PhotoCard
+              key={i.id}
+              cover={i.cover}
+              tag={i.tag}
+              title={i.title}
+              meta={i.meta}
+              width={230}
+              onPress={() => WebBrowser.openBrowserAsync(i.url)}
+              accessibilityHint="원문을 엽니다"
+            />
+          ))}
+        </CardRail>
       )}
-      {issues.length > 5 ? (
-        <MoreButton
-          label={allIssues ? '접기' : '이슈 더보기'}
-          onPress={() => setAllIssues((v) => !v)}
-        />
-      ) : null}
 
       <SectionGap />
       <SectionTitle title="오늘의 원주 맛집" right={<MoreLink href="/restaurants" />} />
-      {restaurants.map((r, n) => (
-        <RestaurantRow key={r.id} item={r} last={n === restaurants.length - 1} />
-      ))}
+      <CardGrid>
+        {restaurants.map((r) => (
+          <RestaurantCard key={r.id} item={r} />
+        ))}
+      </CardGrid>
 
       <SectionGap />
       <SectionTitle title="진행 중·다가오는 행사" right={<MoreLink href="/events" />} />
       {current.length === 0 ? (
         <Empty text="지금은 예정된 행사가 없어요. 행사 탭에서 지난 행사를 볼 수 있어요." />
       ) : (
-        current.map((e, n) => <EventRow key={e.id} item={e} last={n === current.length - 1} />)
+        <CardRail>
+          {current.map((e) => (
+            <EventCard key={e.id} item={e} width={280} />
+          ))}
+        </CardRail>
       )}
 
       <SectionGap />
@@ -96,13 +107,15 @@ export default function HomeScreen() {
       {notices.length === 0 ? (
         <Empty text="최근 2주 동안 올라온 시청 소식이 없어요." />
       ) : (
-        shownNotices.map((x, n) => (
-          <NoticeRow key={x.id} item={x} last={n === shownNotices.length - 1} />
-        ))
+        <CardGrid>
+          {shownNotices.map((x) => (
+            <NoticeCard key={x.id} item={x} />
+          ))}
+        </CardGrid>
       )}
-      {notices.length > 3 ? (
+      {notices.length > 4 ? (
         <MoreButton
-          label={allNotices ? '접기' : `시청 소식 ${notices.length - 3}건 더보기`}
+          label={allNotices ? '접기' : `시청 소식 ${notices.length - 4}건 더보기`}
           onPress={() => setAllNotices((v) => !v)}
         />
       ) : null}

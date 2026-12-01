@@ -1,3 +1,4 @@
+import type { CoverKind } from '@/components/cover-art';
 import type { News, Notice } from '@/types';
 import { formatDay } from '@/utils/date';
 
@@ -5,6 +6,8 @@ import { formatDay } from '@/utils/date';
 export type Issue = {
   id: string;
   tag: string;
+  /** 사진 대신 쓸 분류 그림 */
+  cover: CoverKind;
   title: string;
   /** 예: "강원일보 · 11월 22일" */
   meta: string;
@@ -20,6 +23,7 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNews: Issue[] = news.slice(0, 6).map((n) => ({
     id: `news-${n.id}`,
     tag: '뉴스',
+    cover: '뉴스',
     title: n.title,
     meta: `${n.press} · ${formatDay(n.date)}`,
     url: n.url,
@@ -28,6 +32,7 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNotices: Issue[] = notices.slice(0, 3).map((n) => ({
     id: `notice-${n.id}`,
     tag: n.topic,
+    cover: n.topic,
     title: n.title,
     meta: `원주시 ${n.board} · ${formatDay(n.date)}`,
     url: n.url,

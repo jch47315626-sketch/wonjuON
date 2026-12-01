@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-import { NoticeRow } from '@/components/notice-row';
+import { CardGrid } from '@/components/card-grid';
+import { NoticeCard } from '@/components/notice-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -29,7 +30,11 @@ export function NoticeListScreen({ title, subtitle, topic, sectionTitle, empty }
           {empty}
         </ThemedText>
       ) : (
-        list.map((n, i) => <NoticeRow key={n.id} item={n} last={i === list.length - 1} />)
+        <CardGrid>
+          {list.map((n) => (
+            <NoticeCard key={n.id} item={n} />
+          ))}
+        </CardGrid>
       )}
     </Screen>
   );

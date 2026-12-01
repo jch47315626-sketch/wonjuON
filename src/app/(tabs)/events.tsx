@@ -1,4 +1,6 @@
-import { EventRow } from '@/components/event-row';
+import { StyleSheet, View } from 'react-native';
+
+import { EventCard } from '@/components/event-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -30,18 +32,32 @@ export default function EventsScreen() {
           지금 진행 중이거나 예정된 행사가 없어요. 새 행사가 등록되면 여기에 보여요.
         </ThemedText>
       ) : (
-        current.map((e, n) => <EventRow key={e.id} item={e} last={n === current.length - 1} />)
+        <View style={styles.column}>
+          {current.map((e) => (
+            <EventCard key={e.id} item={e} />
+          ))}
+        </View>
       )}
 
       {shownPast.length > 0 ? (
         <>
           <SectionGap />
           <SectionTitle title="지난 행사" />
-          {shownPast.map((e, n) => (
-            <EventRow key={e.id} item={e} dimmed last={n === shownPast.length - 1} />
-          ))}
+          <View style={styles.column}>
+            {shownPast.map((e) => (
+              <EventCard key={e.id} item={e} dimmed />
+            ))}
+          </View>
         </>
       ) : null}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  column: {
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingBottom: Spacing.three,
+    gap: Spacing.four,
+  },
+});

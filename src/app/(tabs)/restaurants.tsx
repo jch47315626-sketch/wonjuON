@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ChipRow } from '@/components/chip-row';
-import { RestaurantRow } from '@/components/restaurant-row';
+import { CardGrid } from '@/components/card-grid';
+import { RestaurantCard } from '@/components/restaurant-card';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -41,9 +42,11 @@ export default function RestaurantsScreen() {
       <ThemedText type="small" themeColor="textSecondary" style={styles.count}>
         {shown.length}곳
       </ThemedText>
-      {shown.map((r, n) => (
-        <RestaurantRow key={r.id} item={r} last={n === shown.length - 1} />
-      ))}
+      <CardGrid>
+        {shown.map((r) => (
+          <RestaurantCard key={r.id} item={r} />
+        ))}
+      </CardGrid>
     </Screen>
   );
 }
@@ -52,5 +55,6 @@ const styles = StyleSheet.create({
   count: {
     paddingHorizontal: Spacing.three + Spacing.one,
     paddingTop: Spacing.one,
+    paddingBottom: Spacing.three,
   },
 });
