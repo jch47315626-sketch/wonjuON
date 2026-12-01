@@ -56,13 +56,13 @@ export type EventItem = {
   sourceId?: string;
 };
 
-/** 원주시청 홈페이지 게시판에서 고른 주민 관심 소식. 자세한 내용은 url 의 원문을 봄. */
+/** 원주시청 홈페이지 게시판·당근 모임에서 고른 주민 관심 소식. 자세한 내용은 url 의 원문을 봄. */
 export type Notice = {
-  /** "게시판번호-글번호" */
+  /** "게시판번호-글번호", 당근 글은 "daangn-글주소" */
   id: string;
   title: string;
   topic: '생활·안전' | '지원·혜택' | '행사·문화' | '모집·채용';
-  /** 새소식, 보도자료, 공고, 채용·시험 */
+  /** 새소식, 보도자료, 공고, 채용·시험 / 당근·생활정보 */
   board: string;
   /** 올린 날 YYYY-MM-DD */
   date: string;
@@ -71,6 +71,8 @@ export type Notice = {
   tel?: string;
   /** 본문 앞부분 한두 문장 */
   summary?: string;
+  /** 글에 붙은 사진 (당근 글에서 옴) */
+  imageUrl?: string;
   /** 원문 주소 */
   url: string;
   source: string;

@@ -40,7 +40,8 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
     tag: n.topic,
     tone: NOTICE_TONE[n.topic] ?? 'peach',
     title: n.title,
-    meta: `원주시 ${n.board} · ${formatDay(n.date)}`,
+    // 당근 모임 글은 board 가 '당근·생활정보' 처럼 출처를 담고 있음
+    meta: `${n.source === 'daangn' ? n.board : `원주시 ${n.board}`} · ${formatDay(n.date)}`,
     url: n.url,
     date: n.date,
   }));
