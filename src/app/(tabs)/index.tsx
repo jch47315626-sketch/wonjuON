@@ -1,0 +1,225 @@
+import { Link } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { CardGrid, CardRail } from '@/components/card-grid';
+import { EventCard } from '@/components/event-card';
+import { Icon } from '@/components/icon';
+import { NoticeCard } from '@/components/notice-card';
+import { PhotoCard } from '@/components/photo-card';
+import { RestaurantCard } from '@/components/restaurant-card';
+import { Screen, SectionGap, SectionTitle } from '@/components/screen';
+import { ThemedText } from '@/components/themed-text';
+import { Spacing } from '@/constants/theme';
+import { useEvents } from '@/data/events';
+import { pickIssues } from '@/data/issues';
+import { useNews } from '@/data/news';
+import { useNotices } from '@/data/notices';
+import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
+import { SearchBoxLink } from '@/components/search-box-link';
+import { useTheme } from '@/hooks/use-theme';
+import { splitEvents, todayIso } from '@/utils/date';
+
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+export default function HomeScreen() {
+  const theme = useTheme();
+  const { events } = useEvents();
+  const { ongoing, upcoming } = splitEvents(events);
+  const current = [...ongoing, ...upcoming].slice(0, 6);
+  const { restaurants: all } = useRestaurants();
+  const restaurants = pickOfTheDay(all, 4);
+  const { notices } = useNotices();
+  const { news } = useNews();
+  const issues = pickIssues(news, notices);
+  const [allNotices, setAllNotices] = useState(false);
+  const shownNotices = allNotices ? notices : notices.slice(0, 4);
+
+  const now = new Date();
+  const today = `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS[now.getDay()]}요일`;
+  const newToday = notices.filter((n) => n.date === todayIso()).length;
+
+  return (
+    <Screen
+      title="원주ON"
+      header={
+        <View style={styles.header}>
+          <ThemedText type="logo" style={{ color: theme.accent }}>
+            원주ON
+          </ThemedText>
+          <ThemedText style={styles.greeting}>
+            {today},{'\n'}오늘 원주 소식을 모아 왔어요
+          </ThemedText>
+          <View style={styles.pills}>
+            {issues.length > 0 ? (
+              <Pill icon="megaphone" label={`최근 소식 ${issues.length}건`} />
+            ) : null}
+            {ongoing.length + upcoming.length > 0 ? (
+              <Pill icon="ticket" label={`진행·예정 행사 ${ongoing.length + upcoming.length}개`} />
+            ) : null}
+            {newToday > 0 ? <Pill icon="landmark" label={`오늘 새 소식 ${newToday}건`} /> : null}
+          </View>
+        </View>
+      }>
+      <SearchBoxLink />
+      <SectionGap />
+      <SectionTitle title="지금 원주 이슈" />
+      {issues.length === 0 ? (
+        <Empty text="새 소식을 모으는 중이에요." />
+      ) : (
+        <CardRail>
+          {issues.map((i) => (
+            <PhotoCard
+              key={i.id}
+              uri={i.imageUrl}
+              cover={i.cover}
+              tag={i.tag}
+              title={i.title}
+              meta={i.meta}
+              width={230}
+              onPress={() => WebBrowser.openBrowserAsync(i.url)}
+              accessibilityHint="원문을 엽니다"
+            />
+          ))}
+        </CardRail>
+      )}
+
+      <SectionGap />
+      <SectionTitle title="오늘의 원주 맛집" right={<MoreLink href="/restaurants" />} />
+      <CardGrid>
+        {restaurants.map((r) => (
+          <RestaurantCard key={r.id} item={r} />
+        ))}
+      </CardGrid>
+
+      <SectionGap />
+      <SectionTitle title="진행 중·다가오는 행사" right={<MoreLink href="/events" />} />
+      {current.length === 0 ? (
+        <Empty text="지금은 예정된 행사가 없어요. 행사 탭에서 지난 행사를 볼 수 있어요." />
+      ) : (
+        <CardRail>
+          {current.map((e) => (
+            <EventCard key={e.id} item={e} width={280} />
+          ))}
+        </CardRail>
+      )}
+
+      <SectionGap />
+      <SectionTitle title="원주 소식" />
+      {notices.length === 0 ? (
+        <Empty text="최근 소식을 모으고 있어요." />
+      ) : (
+        <CardGrid>
+          {shownNotices.map((x) => (
+            <NoticeCard key={x.id} item={x} />
+          ))}
+        </CardGrid>
+      )}
+      {notices.length > 4 ? (
+        <MoreButton
+          label={allNotices ? '접기' : `소식 ${notices.length - 4}건 더 보기`}
+          onPress={() => setAllNotices((v) => !v)}
+        />
+      ) : null}
+    </Screen>
+  );
+}
+
+function Pill({ icon, label }: { icon: 'megaphone' | 'ticket' | 'landmark'; label: string }) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.pill, { backgroundColor: theme.backgroundElement }]}>
+      <Icon name={icon} size={14} color={theme.textSecondary} strokeWidth={2} />
+      <ThemedText type="smallBold" themeColor="textSecondary" style={styles.pillText}>
+        {label}
+      </ThemedText>
+    </View>
+  );
+}
+
+function MoreLink({ href }: { href: '/events' | '/restaurants' }) {
+  const theme = useTheme();
+  return (
+    <Link href={href} asChild>
+      <Pressable accessibilityRole="link" hitSlop={10} style={styles.moreLink}>
+        <ThemedText type="small" themeColor="textSecondary">
+          더보기
+        </ThemedText>
+        <Icon name="chevron-right" size={16} color={theme.textSecondary} />
+      </Pressable>
+    </Link>
+  );
+}
+
+function MoreButton({ label, onPress }: { label: string; onPress: () => void }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [
+        styles.moreButton,
+        { borderColor: theme.border },
+        pressed && { backgroundColor: theme.backgroundElement },
+      ]}>
+      <ThemedText type="smallBold" themeColor="textSecondary">
+        {label}
+      </ThemedText>
+    </Pressable>
+  );
+}
+
+function Empty({ text }: { text: string }) {
+  return (
+    <ThemedText type="small" themeColor="textSecondary" style={styles.empty}>
+      {text}
+    </ThemedText>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    gap: Spacing.two,
+  },
+  greeting: {
+    fontSize: 23,
+    lineHeight: 32,
+    fontWeight: 700,
+    marginTop: Spacing.two,
+  },
+  pills: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+    marginTop: Spacing.one,
+  },
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    borderRadius: 999,
+    paddingHorizontal: Spacing.two + 3,
+    paddingVertical: 6,
+  },
+  pillText: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  moreLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  moreButton: {
+    marginHorizontal: Spacing.three + Spacing.one,
+    marginBottom: Spacing.three,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: Spacing.two + 2,
+    alignItems: 'center',
+  },
+  empty: {
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingVertical: Spacing.three,
+  },
+});

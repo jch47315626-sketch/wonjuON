@@ -1,16 +1,16 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
-import AppTabs from '@/components/app-tabs';
 import { appFontFiles } from '@/constants/fonts';
 
 // 글꼴을 다 불러올 때까지 시작 화면을 유지
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
+/** 맨 바깥 틀: 탭 묶음 위에 '저장한 곳' 같은 화면을 쌓아 올림 */
+export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [fontsLoaded, fontError] = useFonts(appFontFiles);
 
@@ -23,7 +23,10 @@ export default function TabLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AppTabs />
+      <Stack screenOptions={{ headerBackTitle: '뒤로' }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="saved" options={{ title: '저장한 곳' }} />
+      </Stack>
     </ThemeProvider>
   );
 }

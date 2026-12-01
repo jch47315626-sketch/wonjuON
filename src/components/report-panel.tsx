@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { AppFont } from '@/constants/fonts';
 import { Radius, Spacing } from '@/constants/theme';
 import { REPORT_REASONS, submitReport, type ReportReason } from '@/data/reports';
 import { useTheme } from '@/hooks/use-theme';
@@ -78,7 +77,7 @@ export function ReportPanel({
         style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
       />
       {state === 'error' ? (
-        <ThemedText type="small" themeColor="accentText">
+        <ThemedText type="small" themeColor="accent">
           보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.
         </ThemedText>
       ) : null}
@@ -104,6 +103,8 @@ export function ReportPanel({
 
 const styles = StyleSheet.create({
   panel: {
+    marginHorizontal: Spacing.three + Spacing.one,
+    marginBottom: Spacing.three,
     padding: Spacing.three,
     gap: Spacing.two,
   },
@@ -121,11 +122,10 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 2,
-    borderRadius: Radius.icon,
+    borderRadius: Radius.thumb,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     fontSize: 15,
-    fontFamily: AppFont.regular,
     ...Platform.select({ web: { outlineWidth: 0 } }),
   },
   buttons: {

@@ -1,4 +1,4 @@
-import type { PastelTone } from '@/constants/theme';
+import type { CoverKind } from '@/components/cover-art';
 import type { News, Notice } from '@/types';
 import { formatDay } from '@/utils/date';
 
@@ -6,19 +6,15 @@ import { formatDay } from '@/utils/date';
 export type Issue = {
   id: string;
   tag: string;
-  tone: PastelTone;
+  /** 사진 대신 쓸 분류 그림 */
+  cover: CoverKind;
+  /** 글에 붙은 사진 (당근 글에서 옴) */
+  imageUrl?: string;
   title: string;
   /** 예: "강원일보 · 11월 22일" */
   meta: string;
   url: string;
   date: string;
-};
-
-const NOTICE_TONE: Record<Notice['topic'], PastelTone> = {
-  '생활·안전': 'peach',
-  '지원·혜택': 'butter',
-  '행사·문화': 'mint',
-  '모집·채용': 'lilac',
 };
 
 /**
@@ -29,7 +25,7 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNews: Issue[] = news.slice(0, 6).map((n) => ({
     id: `news-${n.id}`,
     tag: '뉴스',
-    tone: 'lilac',
+    cover: '뉴스',
     title: n.title,
     meta: `${n.press} · ${formatDay(n.date)}`,
     url: n.url,
@@ -38,8 +34,9 @@ export function pickIssues(news: News[], notices: Notice[], limit = 8): Issue[] 
   const fromNotices: Issue[] = notices.slice(0, 3).map((n) => ({
     id: `notice-${n.id}`,
     tag: n.topic,
-    tone: NOTICE_TONE[n.topic] ?? 'peach',
+    cover: n.topic,
     title: n.title,
+    imageUrl: n.imageUrl,
     // 당근 모임 글은 board 가 '당근·생활정보' 처럼 출처를 담고 있음
     meta: `${n.source === 'daangn' ? n.board : `원주시 ${n.board}`} · ${formatDay(n.date)}`,
     url: n.url,

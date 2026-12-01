@@ -52,6 +52,8 @@
     "sync:daangn": "node --env-file-if-exists=.env.local scripts/sync-daangn.mjs",
     "fetch:news": "node --env-file-if-exists=.env.local scripts/sync-news.mjs --file",
     "sync:news": "node --env-file-if-exists=.env.local scripts/sync-news.mjs",
+    "fetch:apt": "node --env-file-if-exists=.env.local scripts/sync-apt-trades.mjs --file",
+    "sync:apt": "node --env-file-if-exists=.env.local scripts/sync-apt-trades.mjs",
     "report:summary": "node --env-file-if-exists=.env.local scripts/report-summary.mjs"
   },
   "private": true,

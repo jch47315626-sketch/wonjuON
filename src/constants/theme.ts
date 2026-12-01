@@ -8,63 +8,44 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 /**
- * 원주ON 색 (B안 · 출렁다리 피치): 크림 바탕, 복숭아색 강조, 따뜻한 갈색 글자.
- * backgroundElement 는 카드(흰색), backgroundSelected 는 고른 것·연한 강조 바탕.
+ * 원주ON 색: 흰 바탕에 원주 초록 하나만 포인트로 써요 (깔끔한 생활 앱 느낌).
+ * backgroundElement 는 회색 칸·구분 띠, backgroundSelected 는 눌렀을 때 바탕.
  */
 export const Colors = {
   light: {
-    text: '#4A2C22',
-    background: '#FFF8F1',
-    backgroundElement: '#FFFFFF',
-    backgroundSelected: '#FFE1D6',
-    textSecondary: '#937063',
-    /** 복숭아색 강조 (고른 버튼, 점) */
-    accent: '#FF8C6B',
-    /** 강조색 위나 옆에 쓰는 진한 글자색 */
-    accentText: '#D2542F',
-    /** 카드 테두리 */
-    border: '#F6E1D3',
-    /** 하단 탭 바 */
-    tabBar: '#4A2C22',
-    tabInactive: '#D9BDB0',
+    text: '#212124',
+    background: '#FFFFFF',
+    backgroundElement: '#F2F3F6',
+    backgroundSelected: '#E9EBEE',
+    textSecondary: '#868B94',
+    /** 원주 초록 (로고, 순위 숫자, 고른 탭) */
+    accent: '#0E9F6E',
+    /** 연한 초록 바탕 (꼬리표) */
+    accentSoft: '#E7F6EF',
+    /** 목록 사이 얇은 줄 */
+    border: '#EAEBEE',
+    /** 고른 필터 버튼 바탕 */
+    chipSelected: '#212124',
+    tabInactive: '#B0B3BA',
   },
   dark: {
-    text: '#FFEDE3',
-    background: '#1E1512',
-    backgroundElement: '#2A1E1A',
-    backgroundSelected: '#4A2C22',
-    textSecondary: '#C9A99B',
-    accent: '#FF8C6B',
-    accentText: '#FFB199',
-    border: '#3B2B25',
-    tabBar: '#2A1E1A',
-    tabInactive: '#9C7E72',
+    text: '#F3F4F5',
+    background: '#17171A',
+    backgroundElement: '#232427',
+    backgroundSelected: '#2E2F33',
+    textSecondary: '#9DA2AB',
+    accent: '#2BC48A',
+    accentSoft: '#173A2D',
+    border: '#2C2D31',
+    chipSelected: '#F3F4F5',
+    tabInactive: '#6B6F77',
   },
 } as const;
-
-/** 꼬리표·아이콘 바탕에 쓰는 파스텔 색 묶음 (bg 바탕, fg 글자) */
-export const Pastels = {
-  light: {
-    peach: { bg: '#FFE1D6', fg: '#D2542F' },
-    butter: { bg: '#FFF1C2', fg: '#A57900' },
-    mint: { bg: '#DDF2EC', fg: '#2E8B73' },
-    lilac: { bg: '#EDE3FF', fg: '#6B4FC4' },
-  },
-  dark: {
-    peach: { bg: '#5A3326', fg: '#FFB199' },
-    butter: { bg: '#4F4020', fg: '#F2D27A' },
-    mint: { bg: '#1F433A', fg: '#8FDCC4' },
-    lilac: { bg: '#3A3156', fg: '#C8B8FF' },
-  },
-} as const;
-
-export type PastelTone = keyof typeof Pastels.light;
 
 /** 둥근 정도 */
 export const Radius = {
-  card: 24,
+  thumb: 10,
   chip: 999,
-  icon: 16,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

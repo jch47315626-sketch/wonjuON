@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
@@ -10,11 +10,15 @@ type Props<T extends string> = {
   onChange: (v: T) => void;
 };
 
-/** 가로로 넘기는 필터 버튼 줄. 고른 버튼은 복숭아색으로 채움. */
+/** 가로로 넘기는 필터 버튼 줄. 고른 버튼은 검정으로 채움. */
 export function ChipRow<T extends string>({ options, value, onChange }: Props<T>) {
   const theme = useTheme();
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.row}
+      style={styles.scroll}>
       {options.map((o) => {
         const selected = o === value;
         return (
@@ -22,20 +26,21 @@ export function ChipRow<T extends string>({ options, value, onChange }: Props<T>
             key={o}
             onPress={() => onChange(o)}
             accessibilityRole="button"
-            accessibilityState={{ selected }}>
-            <View
-              style={[
-                styles.chip,
-                selected
-                  ? { backgroundColor: theme.accent, borderColor: theme.accent }
-                  : { backgroundColor: theme.backgroundElement, borderColor: theme.border },
-              ]}>
-              <ThemedText
-                type={selected ? 'smallBold' : 'small'}
-                style={selected ? styles.selectedText : undefined}>
-                {o}
-              </ThemedText>
-            </View>
+            accessibilityState={{ selected }}
+            style={[
+              styles.chip,
+              selected
+                ? {
+                    backgroundColor: theme.chipSelected,
+                    borderColor: theme.chipSelected,
+                  }
+                : { borderColor: theme.border },
+            ]}>
+            <ThemedText
+              type={selected ? 'smallBold' : 'small'}
+              style={selected ? { color: theme.background } : undefined}>
+              {o}
+            </ThemedText>
           </Pressable>
         );
       })}
@@ -44,16 +49,18 @@ export function ChipRow<T extends string>({ options, value, onChange }: Props<T>
 }
 
 const styles = StyleSheet.create({
+  scroll: {
+    flexGrow: 0,
+  },
   row: {
     gap: Spacing.two,
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingBottom: Spacing.two,
   },
   chip: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.three - 2,
+    paddingVertical: Spacing.two - 1,
     borderRadius: Radius.chip,
-    borderWidth: 2,
-  },
-  selectedText: {
-    color: '#FFFFFF',
+    borderWidth: 1,
   },
 });

@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
-import { Card } from '@/components/card';
 import { ChipRow } from '@/components/chip-row';
 import { ThemedText } from '@/components/themed-text';
-import { AppFont } from '@/constants/fonts';
 import { Radius, Spacing } from '@/constants/theme';
 import { submitBusinessRequest } from '@/data/businesses';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,6 +22,7 @@ export function splitKeywords(text: string): string[] {
 /** 사장님이 가게와 서비스 키워드를 적어 등록을 신청하는 칸. 운영자가 확인한 뒤 검색에 나옴. */
 export function BusinessRegisterForm() {
   const theme = useTheme();
+  const panel = [styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }];
   const [name, setName] = useState('');
   const [category, setCategory] = useState<BusinessCategory>('생활서비스');
   const [keywordText, setKeywordText] = useState('');
@@ -58,12 +57,12 @@ export function BusinessRegisterForm() {
 
   if (state === 'done') {
     return (
-      <Card style={styles.card}>
+      <View style={panel}>
         <ThemedText type="smallBold">신청이 접수됐어요 🙌</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           확인을 마치면 검색에 나와요. 보통 1~2일 걸려요.
         </ThemedText>
-      </Card>
+      </View>
     );
   }
 
@@ -76,7 +75,7 @@ export function BusinessRegisterForm() {
   );
 
   return (
-    <Card style={styles.card}>
+    <View style={panel}>
       <ThemedText type="smallBold">가게 이름</ThemedText>
       {input({ value: name, onChangeText: setName, placeholder: '예: 반짝 세탁기청소', maxLength: 40 })}
 
@@ -107,7 +106,7 @@ export function BusinessRegisterForm() {
       {input({ value: phone, onChangeText: setPhone, placeholder: '033-000-0000', keyboardType: 'phone-pad', maxLength: 20 })}
 
       {state === 'error' ? (
-        <ThemedText type="small" themeColor="accentText">
+        <ThemedText type="small" themeColor="accent">
           보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.
         </ThemedText>
       ) : null}
@@ -124,22 +123,25 @@ export function BusinessRegisterForm() {
       <ThemedText type="small" themeColor="textSecondary">
         등록은 무료예요. 돈을 내고 위에 올라가는 자리는 없어요.
       </ThemedText>
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
+    marginHorizontal: Spacing.three + Spacing.one,
+    marginBottom: Spacing.three,
     padding: Spacing.three,
     gap: Spacing.two,
+    borderWidth: 1,
+    borderRadius: Radius.thumb,
   },
   input: {
     borderWidth: 2,
-    borderRadius: Radius.icon,
+    borderRadius: Radius.thumb,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two + Spacing.half,
     fontSize: 16,
-    fontFamily: AppFont.regular,
   },
   button: {
     marginTop: Spacing.two,

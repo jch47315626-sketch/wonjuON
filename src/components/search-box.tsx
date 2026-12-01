@@ -1,7 +1,6 @@
 import { Platform, Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { AppFont } from '@/constants/fonts';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -50,7 +49,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    fontFamily: AppFont.regular,
     paddingVertical: Spacing.two + Spacing.half,
     // 웹에서 글 입력칸에 생기는 검은 테두리 없앰 (바깥 둥근 칸이 테두리 역할)
     ...Platform.select({ web: { outlineWidth: 0 } }),

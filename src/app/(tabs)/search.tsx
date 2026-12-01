@@ -65,7 +65,7 @@ export default function SearchScreen() {
         : null;
 
   return (
-    <Screen title="업체 찾기" emoji="🔍" subtitle="필요한 서비스를 검색하면 그 일을 하는 원주 업체가 나와요">
+    <Screen title="업체 찾기" subtitle="필요한 서비스를 검색하면 그 일을 하는 원주 업체가 나와요">
       <SearchBox
         value={query}
         onChangeText={(v) => {
@@ -120,7 +120,7 @@ export default function SearchScreen() {
           onPress={ask}
           accessibilityRole="button"
           style={[styles.locate, { backgroundColor: theme.backgroundSelected }]}>
-          <ThemedText type="small" themeColor="accentText">
+          <ThemedText type="small" themeColor="accent">
             {status === 'asking'
               ? '위치를 확인하는 중…'
               : status === 'denied'
@@ -154,7 +154,7 @@ export default function SearchScreen() {
       )}
       {shown.length > limit ? (
         <Pressable onPress={() => setLimit((n) => n + PAGE)} accessibilityRole="button">
-          <ThemedText type="smallBold" themeColor="accentText" style={styles.center}>
+          <ThemedText type="smallBold" themeColor="accent" style={styles.center}>
             {shown.length - limit}곳 더 보기
           </ThemedText>
         </Pressable>
@@ -168,7 +168,7 @@ export default function SearchScreen() {
         onPress={() => setShowForm((v) => !v)}
         accessibilityRole="button"
         style={[styles.ownerButton, { borderColor: theme.accent }]}>
-        <ThemedText type="smallBold" themeColor="accentText">
+        <ThemedText type="smallBold" themeColor="accent">
           {showForm ? '접기' : '🏪 사장님이세요? 우리 가게 등록하기'}
         </ThemedText>
       </Pressable>
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   },
   locate: {
     padding: Spacing.three,
-    borderRadius: Radius.icon,
+    borderRadius: Radius.thumb,
   },
   empty: {
     textAlign: 'center',

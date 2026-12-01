@@ -1,10 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { ChipRow } from '@/components/chip-row';
+import { CardGrid } from '@/components/card-grid';
 import { RestaurantCard } from '@/components/restaurant-card';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Spacing } from '@/constants/theme';
 import { useRestaurants } from '@/data/restaurants';
 import type { Restaurant } from '@/types';
 import { formatUpdatedAt } from '@/utils/date';
@@ -32,14 +35,26 @@ export default function RestaurantsScreen() {
   const shown = filter === '전체' ? restaurants : restaurants.filter((r) => r.category === filter);
 
   return (
-    <Screen title="맛집" emoji="🍜" subtitle={`원주 음식점 ${restaurants.length}곳 · ${formatUpdatedAt(fetchedAt)} 갱신`}>
+    <Screen
+      title="맛집"
+      subtitle={`원주 음식점 ${restaurants.length}곳 · ${formatUpdatedAt(fetchedAt)} 갱신`}>
       <ChipRow options={options} value={filter} onChange={setFilter} />
-      <ThemedText type="small" themeColor="textSecondary">
+      <ThemedText type="small" themeColor="textSecondary" style={styles.count}>
         {shown.length}곳
       </ThemedText>
-      {shown.map((r) => (
-        <RestaurantCard key={r.id} item={r} />
-      ))}
+      <CardGrid>
+        {shown.map((r) => (
+          <RestaurantCard key={r.id} item={r} />
+        ))}
+      </CardGrid>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  count: {
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingTop: Spacing.one,
+    paddingBottom: Spacing.three,
+  },
+});
