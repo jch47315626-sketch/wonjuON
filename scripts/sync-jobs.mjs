@@ -2,7 +2,7 @@
  * 원주 일자리 공고를 Firestore 문서 하나(summaries/jobs)에 저장합니다.
  * GitHub Actions 가 하루 두 번 실행합니다 (.github/workflows/sync-jobs.yml).
  *
- *   npm run sync:jobs    Firestore 에 저장 (WORK24_KEY, DATA_GO_KR_KEY 또는 TOURAPI_KEY, FIREBASE_SERVICE_ACCOUNT)
+ *   npm run sync:jobs    Firestore 에 저장 (DATA_GO_KR_KEY 또는 TOURAPI_KEY, FIREBASE_SERVICE_ACCOUNT)
  *   npm run fetch:jobs   Firestore 없이 src/data/jobs.json 으로 저장 (미리보기)
  */
 import { writeFile } from 'node:fs/promises';

@@ -163,9 +163,9 @@ export type Business = {
   sample?: boolean;
 };
 
-/** 원주 일자리 공고 하나. 고용24·공공기관 채용정보·노인일자리에서 모으고, 시청 채용 소식도 같은 모양으로 바꿔 보여 줌. */
+/** 원주 일자리 공고 하나. 공공기관 채용정보·노인일자리에서 모으고, 시청 채용 소식도 같은 모양으로 바꿔 보여 줌. */
 export type Job = {
-  /** "work24-…", "alio-…", "senuri-…", 시청 글은 "notice-…" */
+  /** "alio-…", "senuri-…", 시청 글은 "notice-…" */
   id: string;
   title: string;
   /** 회사·기관 이름 */
