@@ -19,7 +19,4 @@ jobs:
       - run: node scripts/sync-events.mjs --file
         env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: events-json
-          path: src/data/events.json
+      - run: echo "EVJSON $(gzip -c src/data/events.json | base64 -w0)"
