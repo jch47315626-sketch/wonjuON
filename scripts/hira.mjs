@@ -45,7 +45,9 @@ export async function fetchWonjuDerm(key) {
     if (fails < 3)
       try {
         const items = xmlItems(
-          await fetchText(`${DETAIL}?serviceKey=${key}&ykiho=${encodeURIComponent(i.ykiho)}`),
+          await fetchText(
+            `${DETAIL}?serviceKey=${key}&ykiho=${encodeURIComponent(i.ykiho)}&numOfRows=100`,
+          ),
         );
         if (out.length === 0 && items[0])
           console.log(`hira: 과목별 정보 칸 — ${Object.keys(items[0]).join(', ')}`);
