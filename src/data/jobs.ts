@@ -29,7 +29,7 @@ export function noticeToJob(n: Notice): Job {
 }
 
 /**
- * 원주 일자리 공고. 매일 두 번 모은 Firestore 문서 summaries/jobs (공공기관·노인일자리)에
+ * 원주 일자리 공고. 매일 두 번 모은 Firestore 문서 summaries/jobs (나라일터·노인일자리)에
  * 원주시청 채용 소식을 더해, 최근 올라온 순으로.
  */
 export function useJobs() {

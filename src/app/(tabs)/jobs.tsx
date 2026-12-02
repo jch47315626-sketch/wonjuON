@@ -15,7 +15,7 @@ const ALL_DONGS = '모든 동네';
 /** 한 번에 그리는 공고 수 (더보기로 늘림) */
 const PAGE = 30;
 
-/** 일자리 탭: 원주 채용 공고 (공공기관·노인일자리·원주시청) */
+/** 일자리 탭: 원주 채용 공고 (나라일터·노인일자리·원주시청) */
 export default function JobsScreen() {
   const theme = useTheme();
   const { jobs, fetchedAt } = useJobs();
@@ -98,7 +98,7 @@ export default function JobsScreen() {
       {shown.length === 0 ? (
         <ThemedText type="small" themeColor="textSecondary" style={styles.empty}>
           {jobs.length === 0
-            ? '원주 일자리 공고를 모으는 중이에요. 공공기관·노인일자리·원주시청 공고가 하루 두 번 채워져요.'
+            ? '원주 일자리 공고를 모으는 중이에요. 나라일터·노인일자리·원주시청 공고가 하루 두 번 채워져요.'
             : soonOnly
               ? '3일 안에 마감되는 공고가 없어요.'
               : '조건에 맞는 공고가 없어요. 분류나 동네를 바꿔 보세요.'}
@@ -119,8 +119,8 @@ export default function JobsScreen() {
         </ThemedText>
       ) : null}
       <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
-        출처 공공기관 채용정보(잡알리오), 노인일자리 여기, 원주시청. 누르면 공고 원문이 열려요. 지원
-        전에 원문에서 조건과 마감일을 꼭 확인하세요.
+        출처 나라일터, 노인일자리 여기, 원주시청. 누르면 공고 원문이 열려요. 지원 전에 원문에서
+        조건과 마감일을 꼭 확인하세요.
       </ThemedText>
     </Screen>
   );
