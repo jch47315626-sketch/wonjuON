@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>원주ON 개인정보처리방침</title>
+<meta name="description" content="원주ON(원주 생활정보 앱) 개인정보처리방침" />
+<style>
+  :root { --accent:#0E9F6E; --accent-soft:#E7F6EF; --text:#212124; --sub:#868B94; --line:#EAEBEE; --bg:#FFFFFF; --box:#F2F3F6; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; line-height:1.7; font-size:16px; -webkit-text-size-adjust:100%; }
+  header { background:var(--accent-soft); border-bottom:1px solid var(--line); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header .wrap { padding-top:36px; padding-bottom:28px; }
+  .logo { display:inline-block; color:var(--accent); font-weight:800; font-size:26px; letter-spacing:-0.5px; margin:0; }
+  h1 { font-size:24px; line-height:1.35; margin:14px 0 6px; letter-spacing:-0.4px; }
+  .meta { color:var(--sub); font-size:14px; margin:0; }
+  main { padding:8px 0 64px; }
+  section { padding:22px 0 6px; border-bottom:1px solid var(--line); }
+  section:last-of-type { border-bottom:0; }
+  h2 { font-size:18px; margin:0 0 10px; letter-spacing:-0.3px; }
+  h3 { font-size:15px; margin:16px 0 6px; color:var(--text); }
+  p { margin:0 0 10px; }
+  ul { margin:0 0 12px; padding-left:20px; }
+  li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:14.5px; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--box); font-weight:700; width:34%; }
+  .note { background:var(--box); border-radius:12px; padding:14px 16px; font-size:14.5px; color:#40444B; }
+  .accent { color:var(--accent); font-weight:700; }
+  a { color:var(--accent); }
+  footer { color:var(--sub); font-size:13px; padding:20px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="logo">원주ON</p>
+    <h1>개인정보처리방침</h1>
+    <p class="meta">앱 이름: 원주ON (app.wonjuon.app) · 시행일: 2026년 12월 2일</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>1. 한눈에 보기</h2>
+    <p>원주ON(이하 "앱")은 원주 시청 소식, 행사·맛집, 업체 검색, 할인·혜택, 일자리, 부동산 실거래가 같은 원주 생활 정보를 모아 보여 주는 앱입니다. 앱은 <span class="accent">회원가입과 로그인이 없고, 광고나 이용자 추적 도구를 쓰지 않습니다.</span></p>
+    <ul>
+      <li>소식을 읽고 업체를 검색하는 데는 아무 정보도 입력하지 않습니다.</li>
+      <li>정보를 보내는 곳은 두 곳뿐입니다. <b>사장님이 가게 등록을 신청할 때</b>와 <b>이용자가 업체 정보를 신고할 때</b>입니다.</li>
+      <li><b>위치 정보는 휴대폰 안에서만</b> 가까운 업체를 계산하는 데 쓰고, 서버로 보내거나 저장하지 않습니다.</li>
+      <li>모은 정보를 다른 회사나 사람에게 팔거나 제공하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 수집하는 개인정보 항목과 방법</h2>
+
+    <h3>가. 업체 등록 신청 (사장님이 직접 입력)</h3>
+    <p>업체 찾기 화면의 "사장님이세요? 우리 가게 등록하기"에서 등록을 신청하면 아래 정보가 저장됩니다.</p>
+    <table>
+      <tr><th>항목</th><td>업체 이름, 업종(분류), 서비스 키워드, 한 줄 소개, 동네, 주소, 전화번호</td></tr>
+      <tr><th>수집 방법</th><td>이용자가 앱 화면에 직접 입력하고 "보내기"를 누를 때</td></tr>
+      <tr><th>저장 위치</th><td>Google Firebase Firestore의 <code>business_requests</code> 컬렉션</td></tr>
+    </table>
+
+    <h3>나. 업체 정보 신고</h3>
+    <p>업체 카드의 신고 기능으로 잘못된 정보나 부적절한 업체를 알리면 아래 정보가 저장됩니다.</p>
+    <table>
+      <tr><th>항목</th><td>신고한 업체의 ID와 이름, 신고 사유, 신고 내용(직접 쓴 메모), 신고할 때 검색하던 검색어, 그 업체의 키워드 목록, 앱 운영체제(Android/iOS), 신고 시각</td></tr>
+      <tr><th>수집 방법</th><td>이용자가 앱 화면에서 신고 사유를 고르고 "신고하기"를 누를 때</td></tr>
+      <tr><th>저장 위치</th><td>Google Firebase Firestore의 <code>reports</code> 컬렉션</td></tr>
+    </table>
+    <p class="note">신고 내용에 이름·연락처 같은 개인정보를 직접 적지 않도록 부탁드립니다. 신고 처리를 위해 꼭 필요한 내용만 적어 주세요.</p>
+
+    <h3>다. 위치 정보</h3>
+    <p>업체 찾기에서 "내 위치" 버튼을 눌렀을 때만, 그때 한 번 위치를 확인합니다. 위치는 <b>휴대폰 안에서 가까운 업체를 정렬하는 데만</b> 쓰이며, 앱 서버로 전송하거나 저장하지 않습니다. 위치 권한을 허용하지 않아도 업체 검색과 다른 기능은 모두 이용할 수 있습니다(가까운 순 대신 기본 순서로 보입니다).</p>
+
+    <h3>라. 그 밖에 자동으로 수집하는 정보</h3>
+    <p>앱은 이용자를 식별하는 정보(이름, 이메일, 전화번호, 기기 광고 ID 등)를 자동으로 모으지 않습니다. 다만 데이터를 주고받는 과정에서 Google Firebase(Google LLC)의 서버 접속 기록이 서비스 운영·보안을 위해 일시적으로 남을 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 개인정보의 이용 목적</h2>
+    <ul>
+      <li><b>업체 등록 신청 정보</b>: 신청 내용을 확인한 뒤 업체 검색 목록에 게시할지 정하는 데 씁니다.</li>
+      <li><b>신고 정보</b>: 잘못된 정보를 고치거나 부적절한 업체를 정리하고, 반복되는 문제를 확인하는 데 씁니다.</li>
+      <li><b>위치 정보</b>: 가까운 업체를 먼저 보여 주는 정렬에만 씁니다.</li>
+    </ul>
+    <p>위 목적 외에는 쓰지 않으며, 목적이 바뀌면 미리 알리고 동의를 받습니다.</p>
+  </section>
+
+  <section>
+    <h2>4. 보유 기간과 파기</h2>
+    <table>
+      <tr><th>업체 등록 신청 정보</th><td>검토가 끝난 뒤 3개월 이내 파기. 게시된 업체 정보는 사장님이 삭제를 요청하면 지체 없이 파기합니다.</td></tr>
+      <tr><th>신고 정보</th><td>신고 처리 목적을 달성한 날부터 1년 이내 파기.</td></tr>
+      <tr><th>위치 정보</th><td>서버에 저장하지 않으므로 파기할 대상이 없습니다(앱을 닫으면 사라짐).</td></tr>
+    </table>
+    <p>보유 기간이 지나거나 목적이 달성되면 해당 정보를 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 개인정보의 제3자 제공</h2>
+    <p>앱은 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 서비스 운영을 위해 아래처럼 처리를 맡기고 있습니다.</p>
+    <table>
+      <tr><th>맡긴 곳</th><td>Google LLC (Firebase Firestore — 데이터 저장)</td></tr>
+      <tr><th>맡긴 내용</th><td>2항의 정보를 저장하고 보관하는 일</td></tr>
+      <tr><th>보관 국가</th><td>미국 등 Google이 데이터 센터를 두는 국가</td></tr>
+    </table>
+    <p>법령에 따라 수사기관이 적법한 절차로 요구하는 경우를 제외하고는 어떤 경우에도 임의로 제공하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 전송 구간의 암호화</h2>
+    <p>앱과 서버 사이의 모든 통신은 <b>HTTPS(TLS)로 암호화</b>됩니다. 저장된 정보는 Firestore 접근 규칙으로 보호되어, 앱에서는 등록 신청과 신고를 <b>새로 추가하는 것만</b> 가능하고 다른 사람의 신청·신고 내용을 읽거나 고치거나 지울 수 없습니다. 업체·소식 같은 공개 정보는 누구나 읽을 수 있지만 쓰기는 수집 프로그램만 할 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>7. 이용자의 권리와 행사 방법</h2>
+    <p>이용자는 언제든지 자신이 보낸 정보의 열람·정정·삭제를 요청할 수 있습니다. 아래 문의처로 앱 이름, 요청 내용(업체 등록 신청 또는 신고), 확인에 필요한 정보(업체 이름, 신청·신고한 대략의 날짜 등)를 적어 보내 주시면 본인 확인 뒤 지체 없이 처리해 드립니다.</p>
+    <ul>
+      <li>위치 권한은 휴대폰 설정에서 언제든 끌 수 있습니다.</li>
+      <li>신고·등록 신청에 개인정보가 포함되어 삭제를 원하시면 같은 문의처로 알려 주세요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 아동의 정보가 수집된 사실을 알게 되면 지체 없이 삭제합니다.</p>
+  </section>
+
+  <section>
+    <h2>9. 개인정보 보호를 위한 노력</h2>
+    <ul>
+      <li>꼭 필요한 항목만 받고, 입력 길이를 제한해 저장합니다.</li>
+      <li>서버 접근 권한은 운영자 한 명에게만 있으며, 2단계 인증을 사용합니다.</li>
+      <li>정기적으로 저장된 신고·등록 신청을 확인하고 보관 기간이 지난 자료를 정리합니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>10. 개인정보처리방침의 변경</h2>
+    <p>이 방침이 바뀌면 시행 7일 전부터 이 페이지에 바뀐 내용과 시행일을 알립니다. 이용자에게 불리한 중요한 변경은 30일 전에 알립니다.</p>
+  </section>
+
+  <section>
+    <h2>11. 문의처</h2>
+    <table>
+      <tr><th>앱</th><td>원주ON (패키지명 app.wonjuon.app)</td></tr>
+      <tr><th>운영</th><td>원주ON 운영자 (개인 개발)</td></tr>
+      <tr><th>이메일</th><td><a href="mailto:jch47315626@gmail.com">jch47315626@gmail.com</a></td></tr>
+    </table>
+    <p>개인정보와 관련한 문의, 열람·삭제 요청은 위 이메일로 보내 주세요. 확인하는 대로 답변드리겠습니다.</p>
+  </section>
+
+  <footer>
+    공고일: 2026년 12월 2일 · 시행일: 2026년 12월 2일
+  </footer>
+</main>
+</body>
+</html>
