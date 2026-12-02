@@ -13,7 +13,7 @@ import {
 import { ChipRow } from '@/components/chip-row';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
-import { ALBA_DONGS, checkAlba, MIN_WAGE, submitAlbaPost } from '@/data/alba';
+import { ALBA_DONGS, checkAlba, checkBiz, MIN_WAGE, submitAlbaPost } from '@/data/alba';
 import { useTheme } from '@/hooks/use-theme';
 import { ALBA_PAY_TYPES, type AlbaPayType } from '@/types';
 import { addDaysIso, formatDay } from '@/utils/date';
@@ -50,6 +50,9 @@ export default function AlbaNewScreen() {
   const [deadlineDays, setDeadlineDays] = useState<number>(14);
   const [phone, setPhone] = useState('');
   const [intro, setIntro] = useState('');
+  const [bizNo, setBizNo] = useState('');
+  const [owner, setOwner] = useState('');
+  const [startDate, setStartDate] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<'edit' | 'sending' | 'done'>('edit');
 
@@ -69,12 +72,13 @@ export default function AlbaNewScreen() {
   };
 
   async function send() {
-    const problem = checkAlba(input);
+    const biz = { bizNo, owner, startDate };
+    const problem = checkBiz(biz) ?? checkAlba(input);
     setError(problem);
     if (problem) return;
     setState('sending');
     try {
-      await submitAlbaPost(input);
+      await submitAlbaPost(input, biz);
       setState('done');
     } catch (e) {
       console.warn('알바 공고를 올리지 못했어요.', e);
@@ -99,9 +103,10 @@ export default function AlbaNewScreen() {
     return (
       <View style={[styles.fill, styles.done, { backgroundColor: theme.background }]}>
         <Stack.Screen options={{ title: '알바 올리기' }} />
-        <ThemedText style={styles.doneTitle}>알바 공고를 올렸어요</ThemedText>
+        <ThemedText style={styles.doneTitle}>사업자 확인 중이에요</ThemedText>
         <ThemedText themeColor="textSecondary" style={styles.center}>
-          {formatDay(deadline)}까지 동네 알바 목록에 보여요.{'\n'}전화로 연락이 올 거예요.
+          국세청에서 사업자등록증을 확인하면{'\n'}보통 1시간 안에 동네 알바 목록에 올라가요.{'\n'}
+          {formatDay(deadline)}까지 보여요.
         </ThemedText>
         <Pressable
           onPress={() => router.replace('/alba')}
@@ -120,6 +125,32 @@ export default function AlbaNewScreen() {
       <Stack.Screen options={{ title: '알바 올리기' }} />
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.inner}>
+          <View style={[styles.bizBox, { backgroundColor: theme.backgroundElement }]}>
+            <ThemedText style={styles.bizTitle}>사업자 확인</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              사업자등록증에 적힌 대로 적어 주세요. 국세청에서 영업 중인 가게인지 확인한 뒤에만
+              공고가 올라가요. 이 정보는 다른 사람에게 보이지 않고, 확인이 끝나면 지워요.
+            </ThemedText>
+            <Label text="사업자등록번호" />
+            {field({
+              value: formatBizNo(bizNo),
+              onChangeText: (t) => setBizNo(t.replace(/[^0-9]/g, '').slice(0, 10)),
+              placeholder: '000-00-00000',
+              keyboardType: 'number-pad',
+              maxLength: 12,
+            })}
+            <Label text="대표자 이름" />
+            {field({ value: owner, onChangeText: setOwner, placeholder: '홍길동', maxLength: 20 })}
+            <Label text="개업일" />
+            {field({
+              value: startDate,
+              onChangeText: (t) => setStartDate(t.replace(/[^0-9]/g, '').slice(0, 8)),
+              placeholder: '예: 20200315 (숫자 8자리)',
+              keyboardType: 'number-pad',
+              maxLength: 8,
+            })}
+          </View>
+
           <Label text="어떤 일인가요?" />
           {field({
             value: title,
@@ -275,12 +306,20 @@ export default function AlbaNewScreen() {
             </ThemedText>
           </Pressable>
           <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
-            올리는 건 무료예요. 거짓 공고는 신고가 쌓이면 내려가요.
+            올리는 건 무료예요. 사업자 확인을 통과한 가게만 올라가고, 거짓 공고는 신고가 쌓이면
+            내려가요.
           </ThemedText>
         </View>
       </ScrollView>
     </View>
   );
+}
+
+/** "1234567890" → "123-45-67890" */
+function formatBizNo(d: string): string {
+  if (d.length <= 3) return d;
+  if (d.length <= 5) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}`;
 }
 
 function Label({ text }: { text: string }) {
@@ -301,6 +340,15 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     padding: Spacing.three + Spacing.one,
     gap: Spacing.two,
+  },
+  bizBox: {
+    padding: Spacing.three,
+    borderRadius: Radius.thumb,
+    gap: Spacing.two,
+  },
+  bizTitle: {
+    fontSize: 17,
+    fontWeight: 700,
   },
   label: {
     marginTop: Spacing.three,

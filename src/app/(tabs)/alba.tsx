@@ -32,7 +32,7 @@ export default function AlbaScreen() {
 
   return (
     <View style={styles.fill}>
-      <Screen title="동네 알바" subtitle="원주 사장님이 직접 올린 알바예요">
+      <Screen title="동네 알바" subtitle="사업자 확인을 마친 원주 가게가 올린 알바예요">
         {dongs.length > 2 ? <ChipRow options={dongs} value={dong} onChange={setDong} /> : null}
         <SectionGap />
         {shown.length === 0 ? (

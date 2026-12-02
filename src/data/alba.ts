@@ -1,10 +1,11 @@
 import {
-  addDoc,
   collection,
+  doc,
   getDocs,
   query,
   serverTimestamp,
   where,
+  writeBatch,
   type Timestamp,
 } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
@@ -76,11 +77,48 @@ export function checkAlba(p: AlbaInput, today: string = todayIso()): string | nu
   return null;
 }
 
-/** 알바 공고 올리기. 올리면 바로 목록에 나와요. */
-export async function submitAlbaPost(p: AlbaInput): Promise<void> {
+/** 사업자등록증에 적힌 정보. 국세청 진위확인에만 쓰고, 확인이 끝나면 지워요. */
+export type BizInput = {
+  /** 사업자등록번호 숫자 10자리 */
+  bizNo: string;
+  /** 대표자 성명 */
+  owner: string;
+  /** 개업연월일 YYYYMMDD */
+  startDate: string;
+};
+
+/** 사업자등록번호 끝자리 검증 (국세청 규칙). "123-45-67890" 처럼 하이픈이 있어도 돼요 */
+export function isValidBizNo(raw: string): boolean {
+  const d = raw.replace(/[^0-9]/g, '');
+  if (d.length !== 10) return false;
+  const n = d.split('').map(Number);
+  const w = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+  let sum = w.reduce((acc, x, i) => acc + x * n[i], 0);
+  sum += Math.floor((n[8] * 5) / 10);
+  return (10 - (sum % 10)) % 10 === n[9];
+}
+
+/** 사업자 정보에서 고칠 점. 없으면 null */
+export function checkBiz(b: BizInput, today: string = todayIso()): string | null {
+  if (!isValidBizNo(b.bizNo)) return '사업자등록번호 10자리를 다시 확인해 주세요.';
+  if (!b.owner.trim()) return '대표자 이름을 적어 주세요.';
+  const s = b.startDate.replace(/[^0-9]/g, '');
+  if (s.length !== 8 || s > today.replace(/-/g, '') || s < '19000101')
+    return '개업일을 8자리 숫자로 적어 주세요. 예: 20200315';
+  return null;
+}
+
+/**
+ * 알바 공고 올리기. 처음엔 '확인 중'(pending)으로 저장되고,
+ * 한 시간마다 도는 확인 작업(scripts/verify-alba.mjs)이 국세청 진위확인을 통과하면 목록에 올려요.
+ * 사업자 정보는 공고와 따로(alba_biz) 저장해서 다른 사람에게 보이지 않아요.
+ */
+export async function submitAlbaPost(p: AlbaInput, biz: BizInput): Promise<void> {
   const db = getDb();
   if (!db) throw new Error('Firebase 설정이 없어요.');
-  await addDoc(collection(db, 'alba_posts'), {
+  const post = doc(collection(db, 'alba_posts'));
+  const batch = writeBatch(db);
+  batch.set(post, {
     title: p.title.trim().slice(0, 40),
     store: p.store.trim().slice(0, 30),
     dong: p.dong.trim().slice(0, 10),
@@ -91,9 +129,16 @@ export async function submitAlbaPost(p: AlbaInput): Promise<void> {
     deadline: p.deadline,
     phone: p.phone.replace(/\s/g, '').slice(0, 20),
     intro: p.intro.trim().slice(0, 300),
-    status: 'open',
+    status: 'pending',
     createdAt: serverTimestamp(),
   });
+  batch.set(doc(db, 'alba_biz', post.id), {
+    bizNo: biz.bizNo.replace(/[^0-9]/g, ''),
+    owner: biz.owner.trim().slice(0, 20),
+    startDate: biz.startDate.replace(/[^0-9]/g, ''),
+    createdAt: serverTimestamp(),
+  });
+  await batch.commit();
 }
 
 /** 12000 → "12,000원" */
