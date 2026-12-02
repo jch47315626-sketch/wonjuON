@@ -193,3 +193,34 @@ export type Job = {
 };
 
 export type JobKind = '정규직' | '계약직' | '알바' | '공공·노인';
+
+/** 동네 가게 사장님이 직접 올린 알바 공고 (Firestore alba_posts). 올리면 바로 보이고, 신고가 쌓이면 내려감. */
+export type AlbaPost = {
+  id: string;
+  /** 예: "주말 카페 홀서빙" */
+  title: string;
+  /** 가게 이름 */
+  store: string;
+  /** 읍·면·동 */
+  dong: string;
+  payType: AlbaPayType;
+  /** 원 */
+  pay: number;
+  /** 예: "토, 일" 또는 "월~금" */
+  days: string;
+  /** 예: "10:00~16:00" */
+  hours: string;
+  /** 모집 마감 YYYY-MM-DD */
+  deadline: string;
+  /** 연락할 전화번호 */
+  phone: string;
+  /** 하는 일·우대 사항 */
+  intro: string;
+  /** 올린 시각 ISO (화면용으로 바꿔 둠) */
+  createdAt?: string;
+  /** 개발 중 화면 확인용 예시 */
+  sample?: boolean;
+};
+
+export const ALBA_PAY_TYPES = ['시급', '일급', '월급', '건당'] as const;
+export type AlbaPayType = (typeof ALBA_PAY_TYPES)[number];
