@@ -37,8 +37,10 @@ export async function fetchJson(url) {
 
 /** <item> … </item> 을 하나씩 잘라 { 태그: 값 } 으로 */
 export function xmlItems(xml) {
-  return (xml.match(/<item>[\s\S]*?<\/item>/g) ?? []).map((item) => {
+  return (xml.match(/<item>[\s\S]*?<\/item>/g) ?? []).map((whole) => {
     const out = {};
+    // 바깥 <item> 을 벗겨야 안쪽 태그를 하나씩 읽어요
+    const item = whole.slice('<item>'.length, -'</item>'.length);
     for (const m of item.matchAll(/<(\w+)>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/\1>/g))
       out[m[1]] = decode(m[2].trim());
     return out;
