@@ -9,7 +9,7 @@ import { appFontFiles } from '@/constants/fonts';
 // 글꼴을 다 불러올 때까지 시작 화면을 유지
 SplashScreen.preventAutoHideAsync();
 
-/** 맨 바깥 틀: 탭 묶음 위에 '저장한 곳' 같은 화면을 쌓아 올림 */
+/** 맨 바깥 틀: 탭 묶음 위에 '저장한 곳'·맛집·행사 같은 화면을 쌓아 올림 */
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [fontsLoaded, fontError] = useFonts(appFontFiles);
@@ -26,6 +26,10 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerBackTitle: '뒤로' }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="saved" options={{ title: '저장한 곳' }} />
+        {/* 전체 탭·홈 바로가기에서 여는 화면: 제목과 뒤로 버튼은 화면 안(Screen)에서 그려요 */}
+        {['restaurants', 'events', 'deals', 'realestate', 'support'].map((name) => (
+          <Stack.Screen key={name} name={name} options={{ headerShown: false }} />
+        ))}
       </Stack>
     </ThemeProvider>
   );

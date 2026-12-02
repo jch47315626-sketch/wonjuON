@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useRouter, useSegments } from 'expo-router';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { MenuButton } from '@/components/menu-button';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -18,10 +20,13 @@ type Props = {
 /**
  * 탭 화면 공통 틀: 안전 영역, 하단 탭 여백, 제목.
  * 화면 양옆 여백은 없고, 안의 Section·ListRow 가 각자 여백을 가져요 (구분 띠를 끝까지 채우려고).
+ * 하단 탭이 아닌 화면(전체 탭에서 연 맛집·행사 등)은 제목 왼쪽에 뒤로 버튼이 생겨요.
  */
 export function Screen({ title, subtitle, header, children }: Props) {
   const safe = useSafeAreaInsets();
   const theme = useTheme();
+  const router = useRouter();
+  const inTabs = useSegments()[0] === '(tabs)';
   // 탭 바가 화면 아래에 따로 자리를 차지해서 끝 여백만 조금 둠
   const bottom = Spacing.five;
   const top = Platform.OS === 'web' ? Spacing.four : safe.top + Spacing.two;
@@ -33,6 +38,16 @@ export function Screen({ title, subtitle, header, children }: Props) {
       contentContainerStyle={[styles.content, { paddingTop: top, paddingBottom: bottom }]}>
       <View style={styles.inner}>
         <View style={styles.head}>
+          {inTabs ? null : (
+            <Pressable
+              onPress={() => (router.canGoBack() ? router.back() : router.replace('/more'))}
+              accessibilityRole="button"
+              accessibilityLabel="뒤로"
+              hitSlop={12}
+              style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
+              <Icon name="chevron-left" size={26} color={theme.text} />
+            </Pressable>
+          )}
           <View style={styles.headText}>
             {header ?? <ThemedText type="subtitle">{title}</ThemedText>}
             {subtitle ? (
@@ -86,6 +101,14 @@ const styles = StyleSheet.create({
   headText: {
     flex: 1,
     gap: Spacing.half,
+  },
+  back: {
+    paddingTop: 2,
+    marginLeft: -Spacing.two,
+    marginRight: Spacing.one,
+  },
+  pressed: {
+    opacity: 0.5,
   },
   menu: {
     paddingTop: Spacing.one,
