@@ -20,7 +20,46 @@ export type MedicalPlace = {
   lng?: number;
   /** 0=월 … 6=일, 7=공휴일. "0900-1830", 쉬는 날은 "" */
   hours: string[];
+  /** 진료과목 (병의원만). 예: ["내과", "가정의학과"] */
+  depts?: string[];
+  /** 피부과 전문의 수 (건강보험심사평가원). 정보가 없으면 undefined */
+  dermSpecialists?: number;
 };
+
+/**
+ * 화면의 진료과목 고르기 순서. 치과·한의원은 병원 종류(type)로 골라요.
+ * 수집 쪽 과목 이름(scripts/medical.mjs DEPTS)과 같아야 해요.
+ */
+export const DEPT_CHOICES = [
+  '전체',
+  '내과',
+  '소아청소년과',
+  '이비인후과',
+  '피부과',
+  '정형외과',
+  '외과',
+  '산부인과',
+  '안과',
+  '가정의학과',
+  '비뇨의학과',
+  '신경과',
+  '정신건강의학과',
+  '재활의학과',
+  '마취통증의학과',
+  '신경외과',
+  '성형외과',
+  '치과',
+  '한의원',
+] as const;
+export type DeptChoice = (typeof DEPT_CHOICES)[number];
+
+/** 이 병원이 고른 과목을 보는지 */
+export function hasDept(p: MedicalPlace, d: DeptChoice): boolean {
+  if (d === '전체') return true;
+  if (d === '치과') return /치과/.test(p.type ?? '');
+  if (d === '한의원') return /한방|한의/.test(p.type ?? '');
+  return !!p.depts?.includes(d);
+}
 
 type Medical = {
   fetchedAt: string;

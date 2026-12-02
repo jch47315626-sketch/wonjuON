@@ -5,7 +5,8 @@
  *  - 국립중앙의료원_전국 병·의원 찾기 서비스
  *  - 국립중앙의료원_전국 응급의료기관 정보 조회 서비스
  */
-import { fetchText, GANGWON_NAMES, xmlItems } from './public-data.mjs';
+import { attachDerm, fetchWonjuDerm } from './hira.mjs';
+import { fetchText, GANGWON_NAMES, requireDataKey, xmlItems } from './public-data.mjs';
 
 const BASE = 'https://apis.data.go.kr/B552657';
 const ENDPOINTS = {
@@ -46,12 +47,12 @@ function toPlace(i, kind) {
   };
 }
 
-async function fetchList(url, kind) {
+async function fetchList(url, kind, extra = '') {
   for (const q0 of GANGWON_NAMES) {
     const all = [];
     for (let page = 1; page <= 5; page++) {
       const xml = await fetchText(
-        `${url}?serviceKey=${process.env.DATA_GO_KR_KEY || process.env.TOURAPI_KEY}&Q0=${encodeURIComponent(q0)}&Q1=${encodeURIComponent('원주시')}&pageNo=${page}&numOfRows=500`,
+        `${url}?serviceKey=${process.env.DATA_GO_KR_KEY || process.env.TOURAPI_KEY}&Q0=${encodeURIComponent(q0)}&Q1=${encodeURIComponent('원주시')}&pageNo=${page}&numOfRows=500${extra}`,
       );
       const items = xmlItems(xml);
       all.push(...items);
@@ -67,6 +68,53 @@ async function fetchList(url, kind) {
   return [];
 }
 
+/**
+ * 진료과목 (국립중앙의료원 병·의원 찾기 QD 코드). 과목마다 한 번씩 물어 병원에 과목 이름을 붙여요.
+ * 치과·한의원은 병원 종류(dutyDivNam)로 고를 수 있어 여기 없어요.
+ */
+export const DEPTS = [
+  ['내과', 'D001'],
+  ['소아청소년과', 'D002'],
+  ['신경과', 'D003'],
+  ['정신건강의학과', 'D004'],
+  ['피부과', 'D005'],
+  ['외과', 'D006'],
+  ['정형외과', 'D008'],
+  ['신경외과', 'D009'],
+  ['성형외과', 'D010'],
+  ['산부인과', 'D011'],
+  ['안과', 'D012'],
+  ['이비인후과', 'D013'],
+  ['비뇨의학과', 'D014'],
+  ['재활의학과', 'D016'],
+  ['마취통증의학과', 'D017'],
+  ['가정의학과', 'D022'],
+];
+
+/** clinics 에 depts(진료과목 이름 목록)를 붙여요. 한 과목이 실패하거나 이상하면 그 과목만 건너뛰어요. */
+async function addDepartments(clinics) {
+  const byId = new Map(clinics.map((c) => [c.id, c]));
+  for (const c of clinics) c.depts = [];
+  let ok = 0;
+  for (const [name, code] of DEPTS) {
+    try {
+      const list = await fetchList(ENDPOINTS.clinics, `과목 ${name}`, `&QD=${code}`);
+      // 과목 조건이 안 먹으면 전체가 돌아와요 → 그 과목은 믿지 않아요
+      if (list.length >= clinics.length * 0.9) {
+        console.warn(
+          `과목 ${name}: ${list.length}곳 = 거의 전체라 건너뜀 (코드 ${code} 확인 필요)`,
+        );
+        continue;
+      }
+      for (const p of list) byId.get(p.id)?.depts.push(name);
+      ok++;
+    } catch (e) {
+      console.warn(`과목 ${name} 실패: ${e.message}`);
+    }
+  }
+  console.log(`진료과목: ${ok}/${DEPTS.length}개 과목 붙임`);
+}
+
 export async function fetchWonjuMedical() {
   const out = { pharmacies: [], clinics: [], ers: [] };
   const failed = [];
@@ -77,9 +125,18 @@ export async function fetchWonjuMedical() {
   ]) {
     try {
       out[name] = await fetchList(ENDPOINTS[name], kind);
+      if (name === 'clinics' && out.clinics.length) await addDepartments(out.clinics);
     } catch (e) {
       failed.push(name);
       console.error(`${name} 실패: ${e.message}`);
+    }
+  }
+  // 피부과 전문의 수 (심평원). 활용신청 전이거나 실패해도 나머지는 그대로 저장해요.
+  if (out.clinics.length) {
+    try {
+      attachDerm(out.clinics, await fetchWonjuDerm(requireDataKey()));
+    } catch (e) {
+      console.warn(`피부과 전문의(심평원) 실패: ${e.message}`);
     }
   }
   return { out, failed };
