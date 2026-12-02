@@ -9,7 +9,7 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,6 +18,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/sync-data.mjs
+        env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # TourAPI + 원주시청 문화행사 달력 + 원주문화재단 → summaries/events (앱 행사 화면이 읽음)
+      - run: node scripts/sync-events.mjs
         env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

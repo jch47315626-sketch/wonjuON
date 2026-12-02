@@ -1,10 +1,15 @@
 import type { EventItem } from '@/types';
 
 import bundled from './events.json';
-import { useCollection } from './use-collection';
+import { useSummaryDoc } from './summary-doc';
 
-/** 원주 행사 목록 (TourAPI 수집, Firestore events 컬렉션) */
+type EventsDoc = { fetchedAt: string; items: EventItem[] };
+
+/**
+ * 원주 행사 목록. 매일 새벽 TourAPI·원주시청 문화행사 달력·원주문화재단에서 모아
+ * 겹치는 행사를 합친 Firestore 문서 summaries/events 하나를 읽어요.
+ */
 export function useEvents() {
-  const { items, fetchedAt, origin } = useCollection<EventItem>('events', bundled);
-  return { events: items, fetchedAt, origin };
+  const doc = useSummaryDoc<EventsDoc>('events', bundled as EventsDoc);
+  return { events: doc.items, fetchedAt: doc.fetchedAt, origin: doc === bundled ? 'bundled' : 'live' };
 }

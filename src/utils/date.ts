@@ -29,13 +29,13 @@ export function formatUpdatedAt(isoDateTime: string): string {
 
 /**
  * 행사를 진행 중 / 예정 / 지난 행사로 나눔.
- * 진행 중·예정은 시작일 순, 지난 행사는 최근에 끝난 순.
+ * 진행 중은 곧 끝나는 순(몇 달짜리 행사가 맨 위를 차지하지 않게), 예정은 시작일 순, 지난 행사는 최근에 끝난 순.
  * (YYYY-MM-DD 는 문자열 비교로 날짜 비교가 됨)
  */
 export function splitEvents(list: EventItem[], today: string = todayIso()) {
   const ongoing = list
     .filter((e) => e.startDate <= today && today <= e.endDate)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+    .sort((a, b) => a.endDate.localeCompare(b.endDate) || a.startDate.localeCompare(b.startDate));
   const upcoming = list
     .filter((e) => e.startDate > today)
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
