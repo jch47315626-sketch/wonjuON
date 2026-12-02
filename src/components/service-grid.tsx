@@ -13,7 +13,7 @@ export type Service = { href: Href; label: string; icon: IconName };
 export const SERVICES: Service[] = [
   { href: '/restaurants', label: '맛집', icon: 'utensils' },
   { href: '/events', label: '행사', icon: 'calendar-days' },
-  { href: '/alba', label: '알바', icon: 'clock' },
+  { href: '/alba', label: '알바', icon: 'coffee' },
   { href: '/jobs', label: '일자리', icon: 'briefcase' },
   { href: '/deals', label: '할인', icon: 'tag' },
   { href: '/realestate', label: '부동산', icon: 'building-2' },

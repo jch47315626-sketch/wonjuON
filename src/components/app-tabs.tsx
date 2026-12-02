@@ -25,7 +25,7 @@ type Tab = { name: string; href: string; label: string; icon: IconName };
  */
 const TABS: Tab[] = [
   { name: 'index', href: '/', label: '홈', icon: 'house' },
-  { name: 'alba', href: '/alba', label: '알바', icon: 'clock' },
+  { name: 'alba', href: '/alba', label: '알바', icon: 'coffee' },
   { name: 'jobs', href: '/jobs', label: '일자리', icon: 'briefcase' },
   { name: 'search', href: '/search', label: '업체찾기', icon: 'search' },
   { name: 'more', href: '/more', label: '전체', icon: 'layout-grid' },
