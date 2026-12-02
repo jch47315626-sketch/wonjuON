@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { SaveButton, shareText } from '@/components/action-buttons';
 import { Icon } from '@/components/icon';
 import { ReportPanel } from '@/components/report-panel';
 import { ThemedText } from '@/components/themed-text';
@@ -77,6 +78,28 @@ export default function AlbaDetailScreen() {
             </ThemedText>
           </View>
 
+          <View style={styles.actions}>
+            <SaveButton entry={{ kind: 'alba', id: post.id, item: post }} />
+            <Pressable
+              onPress={() =>
+                shareText([
+                  `[알바] ${post.store} · ${post.title}`,
+                  `${formatPay(post)} · ${post.days} ${post.hours}`,
+                  `${post.dong} · 마감 ${formatDay(post.deadline)}`,
+                  `전화 ${post.phone}`,
+                ])
+              }
+              accessibilityRole="button"
+              style={({ pressed }) => [
+                styles.shareBtn,
+                { borderColor: theme.border },
+                pressed && { backgroundColor: theme.backgroundElement },
+              ]}>
+              <Icon name="share-2" size={20} color={theme.text} />
+              <ThemedText type="smallBold">보내기</ThemedText>
+            </Pressable>
+          </View>
+
           <Pressable
             onPress={() => setReporting((v) => !v)}
             accessibilityRole="button"
@@ -128,6 +151,20 @@ export default function AlbaDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  actions: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+    marginTop: Spacing.two,
+  },
+  shareBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 52,
+    paddingHorizontal: Spacing.three,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
   fill: {
     flex: 1,
   },

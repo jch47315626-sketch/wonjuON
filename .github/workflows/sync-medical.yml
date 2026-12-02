@@ -1,0 +1,24 @@
+name: 원주 약국·병원·응급실 목록 매일 수집
+
+on:
+  schedule:
+    # 매일 새벽 5시 (한국 시간) = 20:00 UTC
+    - cron: '0 20 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-medical.mjs
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

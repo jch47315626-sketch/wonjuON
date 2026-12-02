@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-buttons';
 import { Badge } from '@/components/badge';
 import { Icon } from '@/components/icon';
 import { PhotoCard } from '@/components/photo-card';
@@ -94,6 +95,11 @@ function RestaurantSheet({
                   </ThemedText>
                 </View>
               ))}
+            <ActionBar
+              save={{ kind: 'restaurant', id: item.id, item }}
+              share={[item.name, where(item), item.address, item.phone && `전화 ${item.phone}`]}
+              phone={item.phone}
+            />
             <ThemedText type="small" themeColor="textSecondary" style={styles.source}>
               출처 {item.source}
               {item.imageUrl ? ' (사진 포함)' : ''}

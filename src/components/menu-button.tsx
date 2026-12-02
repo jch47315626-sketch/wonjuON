@@ -10,7 +10,7 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 const SOURCES =
-  '맛집·행사: 한국관광공사 TourAPI\n시청 소식: 원주시청 홈페이지\n뉴스: 네이버 뉴스 검색\n부동산: 국토교통부 아파트 매매 실거래가';
+  '맛집·행사: 한국관광공사 TourAPI\n시청 소식: 원주시청 홈페이지\n뉴스: 네이버 뉴스 검색\n부동산: 국토교통부 아파트 매매 실거래가\n날씨: 기상청 · 미세먼지: 에어코리아\n약국·병원: 국립중앙의료원';
 
 /** 화면 오른쪽 위 메뉴 버튼. 누르면 아래에서 메뉴가 올라와요 (저장한 곳, 정보 출처). */
 export function MenuButton() {
