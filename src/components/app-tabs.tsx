@@ -6,8 +6,9 @@ import {
   type TabListProps,
   type TabTriggerSlotProps,
 } from 'expo-router/ui';
-import { usePathname } from 'expo-router';
-import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+import { usePathname, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Modal, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
@@ -16,22 +17,40 @@ import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-type Tab = { name: string; href: string; label: string; icon: IconName };
+type Choice = { href: '/jobs' | '/alba'; label: string; desc: string; icon: IconName };
+type Tab = {
+  name: string;
+  href: string;
+  label: string;
+  icon: IconName;
+  /** 있으면 탭을 눌렀을 때 바로 넘어가지 않고 이 중에서 고르게 해요 */
+  choices?: Choice[];
+};
+
+/** '일자리' 탭 하나에 공공일자리와 알바를 묶어요. 누르면 둘 중 하나를 골라요. */
+const WORK_CHOICES: Choice[] = [
+  {
+    href: '/jobs',
+    label: '공공일자리',
+    desc: '공공기관·노인일자리·시청 채용',
+    icon: 'briefcase',
+  },
+  { href: '/alba', label: '알바', desc: '원주 사장님이 직접 올린 알바', icon: 'coffee' },
+];
 
 /**
- * 하단 탭 5개 한 줄 (깔끔한 생활 앱처럼). 자주 쓰는 것만 탭에 두고,
+ * 하단 탭 한 줄 (깔끔한 생활 앱처럼). 자주 쓰는 것만 탭에 두고,
  * 맛집·행사·할인·부동산·지원사업은 홈 바로가기와 '전체' 탭에서 열어요.
- * 알바(사장님이 올리는 동네 알바)와 일자리(공공기관·노인일자리·시청 채용)는 따로 봐요.
+ * 일자리와 알바는 '일자리' 탭 하나로 묶고, 누르면 둘 중 하나를 골라요.
  */
 const TABS: Tab[] = [
   { name: 'index', href: '/', label: '홈', icon: 'house' },
-  { name: 'alba', href: '/alba', label: '알바', icon: 'coffee' },
-  { name: 'jobs', href: '/jobs', label: '일자리', icon: 'briefcase' },
+  { name: 'work', href: '/jobs', label: '일자리', icon: 'briefcase', choices: WORK_CHOICES },
   { name: 'search', href: '/search', label: '업체찾기', icon: 'search' },
   { name: 'more', href: '/more', label: '전체', icon: 'layout-grid' },
 ];
-/** 한 줄에 5칸 */
-const CELL_WIDTH = '20%';
+/** 한 줄 칸 너비 (탭 수에 맞춰) */
+const CELL_WIDTH = `${100 / TABS.length}%` as const;
 
 export default function AppTabs() {
   return (
@@ -40,16 +59,101 @@ export default function AppTabs() {
       {/* TabList 는 Tabs 바로 아래, 트리거는 TabList 바로 아래에 있어야 지금 탭을 알아봐요 */}
       <TabList asChild>
         <TabBar>
-          {TABS.map((t) => (
-            <TabTrigger key={t.name} name={t.name} href={t.href as never} asChild>
-              <TabButton icon={t.icon} path={t.href}>
-                {t.label}
-              </TabButton>
-            </TabTrigger>
-          ))}
+          {TABS.flatMap((t) =>
+            t.choices
+              ? [
+                  // 고르는 탭: 화면마다 숨은 트리거를 두고(경로 등록용), 보이는 버튼은 고르는 창을 열어요
+                  ...t.choices.map((c) => (
+                    <TabTrigger key={c.href} name={c.href.slice(1)} href={c.href} asChild>
+                      <HiddenTrigger />
+                    </TabTrigger>
+                  )),
+                  <ChooserButton key={t.name} tab={t} choices={t.choices} />,
+                ]
+              : [
+                  <TabTrigger key={t.name} name={t.name} href={t.href as never} asChild>
+                    <TabButton icon={t.icon} path={t.href}>
+                      {t.label}
+                    </TabButton>
+                  </TabTrigger>,
+                ],
+          )}
         </TabBar>
       </TabList>
     </Tabs>
+  );
+}
+
+/** 탭 바에 보이지 않는 트리거 */
+function HiddenTrigger(_props: TabTriggerSlotProps) {
+  return <View style={styles.hidden} />;
+}
+
+/** 누르면 아래에서 '일자리 / 동네 알바' 고르는 창이 올라오는 탭 버튼 */
+function ChooserButton({ tab, choices }: { tab: Tab; choices: Choice[] }) {
+  const theme = useTheme();
+  const router = useRouter();
+  const safe = useSafeAreaInsets();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const focused = choices.some((c) => pathname.startsWith(c.href));
+  const color = focused ? theme.text : theme.tabInactive;
+  return (
+    <>
+      <Pressable
+        onPress={() => setOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel={`${tab.label}: 공공일자리 또는 알바 고르기`}
+        style={({ pressed }) => [styles.cell, pressed && styles.pressed]}>
+        <Icon name={tab.icon} size={22} color={color} strokeWidth={focused ? 2.1 : 1.7} />
+        <ThemedText type={focused ? 'smallBold' : 'small'} style={[styles.label, { color }]}>
+          {tab.label}
+        </ThemedText>
+      </Pressable>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <Pressable
+          style={styles.backdrop}
+          onPress={() => setOpen(false)}
+          accessibilityLabel="닫기"
+        />
+        <View
+          style={[
+            styles.sheet,
+            { backgroundColor: theme.background, paddingBottom: safe.bottom + Spacing.three },
+          ]}>
+          <View style={[styles.handle, { backgroundColor: theme.border }]} />
+          <ThemedText style={styles.sheetTitle}>무엇을 찾으세요?</ThemedText>
+          {choices.map((c) => {
+            const here = pathname.startsWith(c.href);
+            return (
+              <Pressable
+                key={c.href}
+                onPress={() => {
+                  setOpen(false);
+                  router.navigate(c.href);
+                }}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.choice,
+                  { borderColor: here ? theme.accent : theme.border },
+                  pressed && { backgroundColor: theme.backgroundElement },
+                ]}>
+                <View style={[styles.choiceIcon, { backgroundColor: theme.backgroundElement }]}>
+                  <Icon name={c.icon} size={24} color={theme.text} strokeWidth={1.8} />
+                </View>
+                <View style={styles.choiceText}>
+                  <ThemedText style={styles.choiceLabel}>{c.label}</ThemedText>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {c.desc}
+                  </ThemedText>
+                </View>
+                <Icon name="chevron-right" size={18} color={theme.textSecondary} />
+              </Pressable>
+            );
+          })}
+        </View>
+      </Modal>
+    </>
   );
 }
 
@@ -123,5 +227,53 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 11,
     lineHeight: 14,
+  },
+  hidden: {
+    display: 'none',
+  },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+  },
+  sheet: {
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingTop: Spacing.two,
+    paddingHorizontal: Spacing.three + Spacing.one,
+    gap: Spacing.two + 2,
+  },
+  handle: {
+    alignSelf: 'center',
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+  },
+  sheetTitle: {
+    fontSize: 18,
+    fontWeight: 700,
+    paddingVertical: Spacing.two,
+  },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    padding: Spacing.three,
+    borderRadius: 14,
+    borderWidth: 1,
+  },
+  choiceIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  choiceText: {
+    flex: 1,
+    gap: 2,
+  },
+  choiceLabel: {
+    fontSize: 16,
+    fontWeight: 700,
   },
 });

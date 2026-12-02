@@ -57,7 +57,7 @@ export default function JobsScreen() {
 
   return (
     <Screen
-      title="일자리"
+      title="공공일자리"
       subtitle={`원주 채용 공고 ${jobs.length.toLocaleString('ko-KR')}건 · ${formatUpdatedAt(fetchedAt)} 갱신`}>
       <ChipRow
         options={KINDS}
