@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T10:00:27.410Z",
+  "fetchedAt": "2026-12-02T10:25:48.178Z",
   "items": [
     {
       "id": "tour-2766000",
@@ -174,19 +174,6 @@
       "sourceId": "3282"
     },
     {
-      "id": "wcf-3318",
-      "title": "시야기교실 참여자 모집- 원주작가들의 시와문장을 읽어보는 재밌는 원주詩",
-      "category": "행사",
-      "startDate": "2026-06-13",
-      "endDate": "2026-09-26",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "overview": "접수 : 원주전통문화교욱원 홈페이지",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3318",
-      "source": "원주문화재단",
-      "sourceId": "3318"
-    },
-    {
       "id": "city-3486",
       "title": "어린이뮤지컬 멜로우TV <Run it up 팀 나빠>",
       "category": "공연",
@@ -220,31 +207,6 @@
       "sourceId": "3330"
     },
     {
-      "id": "wcf-3335",
-      "title": "강원영화학교 영서남부지역 극영화제작워크숍 7기",
-      "category": "행사",
-      "startDate": "2026-06-17",
-      "endDate": "2026-09-20",
-      "place": "원주",
-      "host": "강원독립영화협회",
-      "overview": "2026 강원영화학교 ] 영서 남부 _ 극영화제작 워크숍 수강생 모집 강원영화학교 극영화제작워크숍이 열립니다 .\n많은 신청바랍니다 !\n▪ 지원대상 : 영화를 배우고 싶은 강원도민\n( 영서 남부지역 : 원주 , 횡성 , 평창 , 영월 , 정선 , 태백 )\n▪ 강사 : 김현정 감독 / 강대희 감독 / 박송열 감독 / 문준현 감독\n▪ 교육기간 : 6 월 17 일 ( 수 ) 9 월 20 일 19:00 ~ 22:00 ( 매주 수 , 3 시간 , 총 16 차시\n▪ 교육장소 : 원주 명륜아지트 ( 남산로 9 번길 14-1. 1 층 )\n▪ 지원방법\n1) 수강신청서 구글폼 작성\nhttps://2026 강원극영화제작워크숍영서남부 .uzu.kr\n2) 단편영화 시나리오 또는 트리트먼트 제출 ( 우대사항 )\n▪ 지원기간 : 2025 년 5 월 21 일 ( 목 ) ~ 6 월 07 일 ( 일 ) 24:00\n▪ 지원기간 이후 개별 전화면접 진행을 통한 수강생 선발\n☎ 문의 : 010-6234-4127\n# 영화 …",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3335",
-      "source": "원주문화재단",
-      "sourceId": "3335"
-    },
-    {
-      "id": "wcf-3355",
-      "title": "제28회 새로운 변화, W아카데미",
-      "category": "행사",
-      "startDate": "2026-06-17",
-      "endDate": "2026-06-17",
-      "place": "원주",
-      "host": "원주시",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3355",
-      "source": "원주문화재단",
-      "sourceId": "3355"
-    },
-    {
       "id": "wcf-3376",
       "title": "[갤러리 원]정경훈 개인전",
       "category": "전시",
@@ -274,18 +236,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3364",
       "source": "원주문화재단",
       "sourceId": "3364"
-    },
-    {
-      "id": "wcf-3347",
-      "title": "2026년 여름의 시작 - 향교의 단오 참여자 모집",
-      "category": "행사",
-      "startDate": "2026-06-20",
-      "endDate": "2026-06-20",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3347",
-      "source": "원주문화재단",
-      "sourceId": "3347"
     },
     {
       "id": "wcf-3337",
@@ -495,31 +445,6 @@
       "sourceId": "3375"
     },
     {
-      "id": "wcf-3367",
-      "title": "'한땀한땀 너를 기다리는 시간' 7월 신청자 모집",
-      "category": "행사",
-      "startDate": "2026-07-01",
-      "endDate": "2026-07-31",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3367",
-      "source": "원주문화재단",
-      "sourceId": "3367"
-    },
-    {
-      "id": "wcf-3368",
-      "title": "가족 그림책과 식생활_그림책과 요리 쿡! 조리 쿡!",
-      "category": "행사",
-      "startDate": "2026-07-01",
-      "endDate": "2026-07-22",
-      "place": "원주",
-      "host": "원주시그림책센터 일상예술",
-      "overview": "다가오는 여름 방학!\n그림책과 요리해볼까요? ​\n이번 프로그램은\n그림책을 감상하고, 직접 요리하며\n읽는 즐거움과 만드는 재미를 함께 경험하는\n가족 참여형 프로그램입니다.\n그림책이 전하는 감흥이\n맛있는 요리가 되는\n특별한 시간을 가족과 함께해 보세요:)\n＊ 교육 일시: 2026.7.1.- 7.22. 매주 수요일 15:30 - 18:00 (총 4강)\n＊ 교육 장소: 원주시그림책센터 일상예술 2층 studio 202\n＊ 신청 기간: 2026.6.16.화 - 6.23.화 23:59\n＊ 대상: 2인 가족 6팀(초등학생 어린이 포함)\n＊ 수강료: 2만원\n＊ 준비물: 앞치마, 요리사 모자, 식칼(성인), 반찬통\n[신청 하기]\nhttps://forms.gle/3evxvGdWai32bDLs9\n[대기 신청 하기]\nhttps://forms.gle/kt8mcYCobeQm5Zhp6\n※신청 시 유의 사항※\n· 선착순 모집 원칙\n· ​ 대기자 접수 가능 수강 취소 발생 시, 순차적 안내\n· ​ 학기당 1인 최…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3368",
-      "source": "원주문화재단",
-      "sourceId": "3368"
-    },
-    {
       "id": "wcf-3386",
       "title": "틱·탁·톡(Tick·Tack·Tock) - 원주",
       "category": "공연",
@@ -620,18 +545,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3387",
       "source": "원주문화재단",
       "sourceId": "3387"
-    },
-    {
-      "id": "wcf-3379",
-      "title": "[강원씨네마실] 일부러 강연회 <원 배틀 애프터 어나더>",
-      "category": "행사",
-      "startDate": "2026-07-08",
-      "endDate": "2026-07-08",
-      "place": "원주",
-      "host": "커뮤니티 틈",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3379",
-      "source": "원주문화재단",
-      "sourceId": "3379"
     },
     {
       "id": "wcf-3381",
@@ -861,30 +774,6 @@
       "sourceId": "3398"
     },
     {
-      "id": "wcf-3394",
-      "title": "원주임산부를 위한 8월한땀태교수업",
-      "category": "행사",
-      "startDate": "2026-08-01",
-      "endDate": "2026-08-31",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3394",
-      "source": "원주문화재단",
-      "sourceId": "3394"
-    },
-    {
-      "id": "wcf-3393",
-      "title": "원주전통문화교육원 하반기 추가모집",
-      "category": "행사",
-      "startDate": "2026-08-01",
-      "endDate": "2026-12-19",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3393",
-      "source": "원주문화재단",
-      "sourceId": "3393"
-    },
-    {
       "id": "wcf-3406",
       "title": "그린 아트 랩 Green Art Lad",
       "category": "전시",
@@ -925,19 +814,6 @@
       "sourceId": "3413"
     },
     {
-      "id": "wcf-3395",
-      "title": "우리동네 공간도감",
-      "category": "행사",
-      "startDate": "2026-08-06",
-      "endDate": "2026-11-26",
-      "place": "원주",
-      "host": "강원특별자치도",
-      "overview": "사회적협동조합 그림책도시에서 열리는\n프로그램 소식을 전합니다!",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3395",
-      "source": "원주문화재단",
-      "sourceId": "3395"
-    },
-    {
       "id": "wcf-3402",
       "title": "봉천내사람들(만두전성시대) _ 나오라쇼 광장",
       "category": "공연",
@@ -952,18 +828,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3402",
       "source": "원주문화재단",
       "sourceId": "3402"
-    },
-    {
-      "id": "wcf-3400",
-      "title": "참여자모집 - 광복절 복주머니 종이접기",
-      "category": "행사",
-      "startDate": "2026-08-08",
-      "endDate": "2026-08-08",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3400",
-      "source": "원주문화재단",
-      "sourceId": "3400"
     },
     {
       "id": "wcf-3409",
@@ -1066,19 +930,6 @@
       "sourceId": "3429"
     },
     {
-      "id": "wcf-3428",
-      "title": "[강연] 사람과 동네를 연결하는 커뮤니티의 기술｜02년생 청년은 어떻게 동네를 바꿀까?",
-      "category": "행사",
-      "startDate": "2026-08-25",
-      "endDate": "2026-08-25",
-      "place": "원주",
-      "host": "원주시그림책센터 일상예술",
-      "overview": "사람과 동네를 연결하는 커뮤니티는 어떻게 만들어질까요?\n협동조합 청풍 나서경 이사장 초청 강연에 참가자를 모집합니다! 강화에서 사람과 공간, 지역의 이야기를 연결해 온 협동조합 청풍의 사례를 통해 지역의 콘텐츠를 발견하고, 사람을 만나고, 느슨하지만 오래가는 커뮤니티를 만들어가는 방법을 함께 이야기합니다. 우리 동네에는 어떤 사람과 공간, 이야기가 있을까요? 그리고 그것들을 어떻게 연결하면 우리만의 커뮤니티를 만들 수 있을까요? 동아리와 커뮤니티를 운영하고 있거나, 지역과 사람을 연결하는 활동에 관심 있는 분들의 많은 참여 바랍니다! [강연 안내] • 모집 대상 : 원주시민 및 동아리·커뮤니티에 관심 있는 누구나 • 모집 인원 : 30명 모집 ※인원 미달 시 행사 당일 현장 접수 가능 • 모집 기간 : 2026년 8월 23일（일） 18:00까지 • 신청 방법 : 카드뉴스 내 QR코드 혹은 구글폼 신청 - https://zrr.kr/jvnM4M • 일시 : 2026년 8월 25일（화）…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3428",
-      "source": "원주문화재단",
-      "sourceId": "3428"
-    },
-    {
       "id": "wcf-3444",
       "title": "[갤러리 원]유미숙 초대개인전",
       "category": "전시",
@@ -1091,19 +942,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3444",
       "source": "원주문화재단",
       "sourceId": "3444"
-    },
-    {
-      "id": "wcf-3412",
-      "title": "사람과 동네를 연결하는 커뮤니티_그림책 커뮤니티 워크숍 <그림책 모임의 기술> 오픈 특강",
-      "category": "행사",
-      "startDate": "2026-08-25",
-      "endDate": "2026-08-25",
-      "place": "원주",
-      "host": "원주시그림책센터 일상예술",
-      "overview": "\" 사람과 동네를 연결하는 커뮤니티는 어떻게 만들어질까요?\"\n『그림책 모임의 기술』 오픈 특강_\n협동조합 청풍 나서경 이사장 초청 강연\n참가자를 모집합니다❗️\n​\n강화도를 기반으로\n지역과 사람을 연결해 온 협동조합 청풍의 사례를 통해,\n그림책 동아리의 새로운 가능성과 지속 가능한 커뮤니티\n운영 방법을 함께 이야기합니다.☺️\n​\n＊ ​ 모집 대상: 원주 시민 및 동아리·커뮤니티에 관심 있는 누구나\n＊ ​ 모집 인원: 30명\n(✔️모집 인원 미달 시 행사 당일 현장 접수도 가능합니다.)\n＊ ​ 모집 기간: 2026년 8월 23일(일) 18:00까지\n＊ ​ 신청 방법: 하단 링크 통해 온라인 신청폼 제출\nhttps://forms.gle/EwzZDnAYnpesmHyh9\n＊ ​ 일시: 2026년 8월 25일(화) 19:00~21:00\n＊ ​ 장소: 원주시그림책센터 일상예술 2층 Studio 202호\n＊ ​ 주제: 사람과 동네를 연결하는 커뮤니티\n＊ ​ 강연자: 나서경 협동조합 청풍 이사장\n​…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3412",
-      "source": "원주문화재단",
-      "sourceId": "3412"
     },
     {
       "id": "tour-2843892",
@@ -1188,19 +1026,6 @@
       "sourceId": "3415"
     },
     {
-      "id": "wcf-3519",
-      "title": "[원주 부모교육] 우리 아이 교육, 어떻게 할까요?｜2026 행복육아 아카데미 3교시",
-      "category": "행사",
-      "startDate": "2026-09-01",
-      "endDate": "2026-10-17",
-      "place": "원주",
-      "host": "원주시",
-      "overview": "​\n[원주 부모교육] 우리 아이 교육, 어떻게 할까요?｜2026 행복육아 아카데미 3교시\n아이를 키우다 보면 교육에 관한 질문이 끊이지 않습니다.\n“우리 아이에게 맞는 교육은 무엇일까?”\n“좋다는 교육 정보는 많은데, 어떤 기준으로 선택해야 할까?”\n“아이가 배우고 성장하는 과정에 부모는 어떻게 함께하면 좋을까?”\n아이를 잘 키우고 싶은 마음은 같지만, 우리 가족에게 맞는 방향을 찾는 일은 쉽지 않지요. 주변의 이야기를 듣다가 마음이 조급해지기도 하고, 지금 잘하고 있는지 궁금해지기도 합니다.\n이런 고민을 함께 나누기 위해 2026 행복육아 아카데미 3교시, ‘아이 교육 공감 토크쇼’를 마련했습니다.\n오는 10월 17일 토요일 오후 4시, 태장공연장에서 원주시 부모님들을 만납니다.\n\"우리 아이 교육을 함께 이야기합니다\"\n이번 토크쇼의 주제는 “우리 아이 교육, 어떻게 할까요?”입니다.\n교육에 관심을 두고 있지만 무엇부터 생각해야 할지 막막한 부모님, 다양한 정보 속에서 우리 아이에게…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3519",
-      "source": "원주문화재단",
-      "sourceId": "3519"
-    },
-    {
       "id": "wcf-3492",
       "title": "[전시] 책의 틈 01 「유(流)의미 기록」 — 누군가의 시간에서 오늘의 우리에게로 + [강연] 기록 애호가의 기록법 (누가의기록소)",
       "category": "전시",
@@ -1229,18 +1054,6 @@
       "sourceId": "3433"
     },
     {
-      "id": "wcf-3418",
-      "title": "시민주권 반상회 「제1회 뜻모아」",
-      "category": "행사",
-      "startDate": "2026-09-01",
-      "endDate": "2026-09-01",
-      "place": "원주",
-      "host": "원주시",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3418",
-      "source": "원주문화재단",
-      "sourceId": "3418"
-    },
-    {
       "id": "wcf-3509",
       "title": "Pick & Roll: 오디세이 - THE ODYSSEY SPECIAL TALK",
       "category": "축제",
@@ -1255,18 +1068,6 @@
       "sourceId": "3509"
     },
     {
-      "id": "wcf-3414",
-      "title": "9월 한땀한땀 임산부태교특강",
-      "category": "행사",
-      "startDate": "2026-09-02",
-      "endDate": "2026-09-23",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3414",
-      "source": "원주문화재단",
-      "sourceId": "3414"
-    },
-    {
       "id": "wcf-3447",
       "title": "치악산 돌탑 이야기 <별들의 여행>",
       "category": "전시",
@@ -1278,18 +1079,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3447",
       "source": "원주문화재단",
       "sourceId": "3447"
-    },
-    {
-      "id": "wcf-3432",
-      "title": "'시가된 원주 붓끝의 쉼표' 참여자 모집",
-      "category": "행사",
-      "startDate": "2026-09-03",
-      "endDate": "2026-09-17",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3432",
-      "source": "원주문화재단",
-      "sourceId": "3432"
     },
     {
       "id": "city-3488",
@@ -1323,19 +1112,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3436",
       "source": "원주문화재단",
       "sourceId": "3436"
-    },
-    {
-      "id": "wcf-3416",
-      "title": "항일의병운동의 중심 원주",
-      "category": "행사",
-      "startDate": "2026-09-03",
-      "endDate": "2026-10-17",
-      "place": "원주",
-      "host": "무위당학교 사회적협동조합, 민족문제연구소 원주횡성지회",
-      "overview": "[28기 무위당학교]​\n1895년 명성황후 시해와 단발령에 반발하여 일어난 을미의병, 1905년 을사늑약을 거부하며 국권을 회복하기 위해 일어난 을사의병, 1907년 고종의 강제 퇴위와 대한제국 군대의 강제 해산을 계기로 일어난 정미의병.\n우리 역사에서 매우 중요한 항일운동이 여러 차례 있었습니다. 그 중 원주는 세 항일운동 모두 일어난 지역으로 우리 역사를 배울 뿐 아니라 원주의 저항정신을 함께 배우고자 합니다.​\n▶️ 일시 : 9.3. - 10. 17. 매주 목요일 19시\n▶️ 장소 : 무위당기념관\n(원주시 중앙로 83, 4층 / 줌 송출)\n(답사는 주말에 진행되며 장소 및 코스는 별도로 안내드립니다.)\n▶️ 수강료 : 10만원\n(개별 수강 시 1만원 / 답사 3만원)\n▶️입금 계좌 : 신협 / 131-020-587664\n(무위당학교 사회적협동조합)\n▶️ 신청 : https://bit.ly/항일의병운동의중심지원주​",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3416",
-      "source": "원주문화재단",
-      "sourceId": "3416"
     },
     {
       "id": "tour-4106106",
@@ -1455,19 +1231,6 @@
       "sourceId": "3478"
     },
     {
-      "id": "wcf-3411",
-      "title": "2026 강원문화재단 디딤돌 문화예술학교 - 원주 어른이들의 동네다움 수집 아트캠프 in 중앙동 골목 사이사이",
-      "category": "행사",
-      "startDate": "2026-09-08",
-      "endDate": "2026-11-27",
-      "place": "원주",
-      "host": "강원특별자치도, 강원문화재단",
-      "overview": "2026년 디딤돌 문화예술학교\n원주 어른이들의 동네다움 수집 아트캠프 in 중앙동 골목 사이사이\n모집대상 : 지루한 일상에서 벗어나 나만의 아지트가 필요한 ,\n동네 구석구석 영감을 수집하고 싶은 ,\n나의 작품으로 동네를 빛나게 밝히고 싶은 청년 및 지역 주민 (선착순 10명)\n주최 : 강원특별자치도, 강원문화재단\n주관 : 지팩트협동조합\n프로그램 내용:\n< 원주 어른이들의 주차장 아지트에서 펼쳐지는 동네다움 수집 아트캠프 >\n아스팔트 주차장 위에 세워진 원주 어른이들의 아지트는 지역 청년들과 지역주민 ( 중장년 / 어르신 ) 이\n짝을 이루어 자유로운 예술 활동을 펼치는 12 회차의 과정입니다 .\n청년의 신선한 시각과 어르신의 깊은 동네 서사가 만나 동네다움을 공동 수집하고 창작하며 ,\n진정한 세대 간의 연결과 사회적 교류를 경험합니 ​ 다 .\n1. 원주 어른이들의 주차장 아트캠프 (1~3 회차 ): 골목에 스며들기\n2. 동네다움으로 아트캠프 채우기 (4~10 회차 ): 중앙동 아상블라…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3411",
-      "source": "원주문화재단",
-      "sourceId": "3411"
-    },
-    {
       "id": "wcf-3451",
       "title": "원주장(場)을 담은 어반스토리 여행",
       "category": "전시",
@@ -1509,19 +1272,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3457",
       "source": "원주문화재단",
       "sourceId": "3457"
-    },
-    {
-      "id": "wcf-3441",
-      "title": "갑질하는 심리학 이야기",
-      "category": "행사",
-      "startDate": "2026-09-11",
-      "endDate": "2026-09-11",
-      "place": "원주",
-      "host": "민주노총 강원지역본부",
-      "overview": "- 민주노총 강원지역본부 교육위원회가 갑질하는 심리학 이야기 강연에 조합원들과 시민들을 초대합니다.\n- 노동인권 의식 고취, 직장 갑질 분석과 감정노동에 대한 이해 를 목적으로 강연을 준비했습니다.\n- 김태형 심리연구소 '함께'소장을 통해 날카롭고 명쾌한 해답을 찾아보시길 바랍니다.\n- 일시 : 2026년 9월 11일(금) 18:30\n- 장소 : 원주남산골 문화센터 신명관 프로그램실2 (원주시 명륜동 138)\n- 약속해요 : 최소 강연 시작 10분 전 입장\n- 문의 : 한정현(010-8863-3430)\n- 신청: https://forms.gle/F1hgABHQSH5MwRC18 또는 QR코드로 신청서 작성​",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3441",
-      "source": "원주문화재단",
-      "sourceId": "3441"
     },
     {
       "id": "wcf-3458",
@@ -1768,19 +1518,6 @@
       "sourceId": "3467"
     },
     {
-      "id": "wcf-3442",
-      "title": "원주시 '제29회 W아카데미'",
-      "category": "행사",
-      "startDate": "2026-09-16",
-      "endDate": "2026-09-16",
-      "place": "원주",
-      "host": "원주시",
-      "overview": "< 제29회 W아카데미 개요 >\n일 시: 2026. 9. 16.(수) 16:00~18:00\n장 소: 백운아트홀\n주 제: 어떻게 살아야 하는가?\n강 사: 강윤성 영화감독\n참석대상: 원주시민 누구나",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3442",
-      "source": "원주문화재단",
-      "sourceId": "3442"
-    },
-    {
       "id": "wcf-3472",
       "title": "중국 유학생과 한국 재학생 그리고 원주시민이 함께하는, 연세대학교 영화상영회 <안녕, 나의 소울메이트>",
       "category": "행사",
@@ -1807,18 +1544,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3474",
       "source": "원주문화재단",
       "sourceId": "3474"
-    },
-    {
-      "id": "wcf-3438",
-      "title": "초등가족 특별프로그램 「가을밤, 우리 가족 교감 요가」",
-      "category": "행사",
-      "startDate": "2026-09-17",
-      "endDate": "2026-09-18",
-      "place": "원주",
-      "host": "원주시 아동돌봄 원스톱통합지원센터",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3438",
-      "source": "원주문화재단",
-      "sourceId": "3438"
     },
     {
       "id": "tour-1402009",
@@ -1979,18 +1704,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3461",
       "source": "원주문화재단",
       "sourceId": "3461"
-    },
-    {
-      "id": "wcf-3465",
-      "title": "시조따라배우는 우리가곡- 화요가곡교실참여자모집",
-      "category": "행사",
-      "startDate": "2026-09-22",
-      "endDate": "2026-10-27",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3465",
-      "source": "원주문화재단",
-      "sourceId": "3465"
     },
     {
       "id": "wcf-3485",
@@ -2243,18 +1956,6 @@
       ]
     },
     {
-      "id": "wcf-3491",
-      "title": "2026년 다색판화로 표현하는 전통산수화",
-      "category": "행사",
-      "startDate": "2026-10-06",
-      "endDate": "2026-10-27",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3491",
-      "source": "원주문화재단",
-      "sourceId": "3491"
-    },
-    {
       "id": "wcf-3515",
       "title": "[Collective : D 체험형 전시] 사인사색",
       "category": "전시",
@@ -2297,18 +1998,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3471",
       "source": "원주문화재단",
       "sourceId": "3471"
-    },
-    {
-      "id": "wcf-3446",
-      "title": "임산부수강생모집 - 10월 한땀한땀 참여자모집",
-      "category": "행사",
-      "startDate": "2026-10-07",
-      "endDate": "2026-10-28",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3446",
-      "source": "원주문화재단",
-      "sourceId": "3446"
     },
     {
       "id": "wcf-3522",
@@ -2490,19 +2179,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3536",
       "source": "원주문화재단",
       "sourceId": "3536"
-    },
-    {
-      "id": "wcf-3532",
-      "title": "[원주시 주최] 우리 아이 교육, 어떻게 할까요?｜핵심교육 트렌트 발표 및 사연 토크",
-      "category": "행사",
-      "startDate": "2026-10-17",
-      "endDate": "2026-10-17",
-      "place": "원주",
-      "host": "원주시",
-      "overview": "[원주 부모교육] 우리 아이 교육, 어떻게 할까요?｜2026 행복육아 아카데미 3교시\n아이를 키우다 보면 교육에 관한 질문이 끊이지 않습니다.\n“우리 아이에게 맞는 교육은 무엇일까?”\n“좋다는 교육 정보는 많은데, 어떤 기준으로 선택해야 할까?”\n“아이가 배우고 성장하는 과정에 부모는 어떻게 함께하면 좋을까?”\n아이를 잘 키우고 싶은 마음은 같지만, 우리 가족에게 맞는 방향을 찾는 일은 쉽지 않지요. 주변의 이야기를 듣다가 마음이 조급해지기도 하고, 지금 잘하고 있는지 궁금해지기도 합니다.\n이런 고민을 함께 나누기 위해 2026 행복육아 아카데미 3교시, ‘아이 교육 공감 토크쇼’를 마련했습니다.\n오는 10월 17일 토요일 오후 4시, 태장공연장에서 원주시 부모님들을 만납니다.\n\"우리 아이 교육을 함께 이야기합니다\"\n이번 토크쇼의 주제는 “우리 아이 교육, 어떻게 할까요?”입니다.\n교육에 관심을 두고 있지만 무엇부터 생각해야 할지 막막한 부모님, 다양한 정보 속에서 우리 아이에게 맞…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3532",
-      "source": "원주문화재단",
-      "sourceId": "3532"
     },
     {
       "id": "wcf-3502",
@@ -3195,18 +2871,6 @@
       "sourceId": "3589"
     },
     {
-      "id": "wcf-3546",
-      "title": "풍류원데이- 오늘저녁 풍류한잔 참여자모집",
-      "category": "행사",
-      "startDate": "2026-11-02",
-      "endDate": "2026-11-24",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3546",
-      "source": "원주문화재단",
-      "sourceId": "3546"
-    },
-    {
       "id": "wcf-3573",
       "title": "황금빛 물결, 천년의 숨결: 반계리 은행나무 아트 오브제 프로젝트",
       "category": "전시",
@@ -3218,19 +2882,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3573",
       "source": "원주문화재단",
       "sourceId": "3573"
-    },
-    {
-      "id": "wcf-3550",
-      "title": "2026 음악이 있는 퇴근길 인문학",
-      "category": "행사",
-      "startDate": "2026-11-03",
-      "endDate": "2026-11-26",
-      "place": "원주",
-      "host": "원주문화재단",
-      "overview": "원주문화재단이 바쁜 일상을 사는 현대인들을 위한 특별한 인문학 프로그램을 선보입니다 . 미술부터 법의학 , 심리 , 음악까지 각 분야 전문가들로부터 듣는 ‘2026 음악이 있는 퇴근길 인문학 ’ 프로그램입니다 . 분야별 강의와 함께 첼로 , 대금 , 하모니카 , 피아노 등 특별한 연주도 감상할 수 있습니다 . 11 월 3 일 ( 화 ) 개강 , 11 월 26( 목 ) 일까지 정해진 화요일과 목요일 오후 7 시부터 2 시간씩 남산골문화센터와 치악예술관에서 진행합니다 .\n첫 번째 강좌는 ‘ 그림 읽어주는 시간 ’입니 다 . 서정욱 서정욱갤러리 대표가 시대를 대표하는 예술가들의 삶과 그림을 통해 내재 된 미적 감성을 일깨우고 삶의 여유를 되찾을 수 있도록 돕습니다 . 11 월 3 일 ( 화 ) 과 11 월 10 일 ( 화 ) 남산골문화센터 프로그램 2 실 .\n최근 사회적으로 부쩍 관심이 높아진 법의학 강좌도 준비했습니다 . 서정욱 전 과학수사연구원장이 법의학자로서 경험한 다양한 죽음을 통…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3550",
-      "source": "원주문화재단",
-      "sourceId": "3550"
     },
     {
       "id": "wcf-3580",
@@ -3355,18 +3006,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3566",
       "source": "원주문화재단",
       "sourceId": "3566"
-    },
-    {
-      "id": "wcf-3548",
-      "title": "전시연계특강-민화그리기",
-      "category": "전시",
-      "startDate": "2026-11-07",
-      "endDate": "2026-11-14",
-      "place": "원주",
-      "host": "원주전통문화교육원",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3548",
-      "source": "원주문화재단",
-      "sourceId": "3548"
     },
     {
       "id": "wcf-3606",
@@ -3704,20 +3343,6 @@
       "alsoFrom": [
         "원주문화재단"
       ]
-    },
-    {
-      "id": "wcf-3617",
-      "title": "2026 한지아카데미 수강생 작품전",
-      "category": "전시",
-      "startDate": "2026-11-20",
-      "endDate": "2026-11-29",
-      "place": "원주한지테마파크 기획전시실2",
-      "host": "(사)한지문화재단",
-      "tel": "(사)한지문화재단 문화사업팀 033-734-4738",
-      "overview": "2026 한지아카데미 수강생 작품전 한지를 배우고, 작품으로 이어가는 시간\n(사)한지문화재단은 2026년 한 해 동안 한지아카데미 교육과정에 참여한 수강생들의 작품을 선보이는 「2026 한지아카데미 수강생 작품전」을 개최합니다.\n한지아카데미는 전통 한지문화의 계승과 발전을 위해 운영하는 교육 프로그램으로, 색지공예, 닥종이인형, 한지그림, 지승공예, 지호공예 등 5개 분야의 강좌를 운영하고 있습니다.\n이번 전시에서는 각 분야의 교육과정을 통해 수강생들이 한지의 재료적 특성과 공예 기법을 익히고, 한 해 동안 정성껏 완성한 작품을 소개합니다.\n한지를 활용한 다채로운 표현과 수강생들의 배움의 결실을 만나볼 수 있습니다.\n- 전시명: 2026 한지아카데미 수강생 작품전\n- 전시 기간: 2026. 11. 20.(금) ~ 11. 29.(일) 09:00 ~ 18:00\n- 오픈식: 2026. 11. 20.(금) 15:00​\n- 전시 장소: 원주한지테마파크 기획전시실 2\n- 전시 분야: 색지공예,…",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3617",
-      "source": "원주문화재단",
-      "sourceId": "3617"
     },
     {
       "id": "wcf-3593",
@@ -4398,21 +4023,6 @@
       "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3628",
       "source": "원주문화재단",
       "sourceId": "3628"
-    },
-    {
-      "id": "wcf-3667",
-      "title": "세시풍속(동지날-액운타파) 참여자모집",
-      "category": "공연",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-22",
-      "place": "원주전통문화교육원",
-      "fee": "무료",
-      "host": "원주전통문화교육원",
-      "tel": "033-764-8286",
-      "target": "조부모-손자 또는 손녀",
-      "url": "http://www.wcf.or.kr/perform/concert/view.php?tsort=1&msort=8&no=3667",
-      "source": "원주문화재단",
-      "sourceId": "3667"
     },
     {
       "id": "wcf-3656",
