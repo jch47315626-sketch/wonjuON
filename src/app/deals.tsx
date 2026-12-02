@@ -1,7 +1,10 @@
 import * as WebBrowser from 'expo-web-browser';
-import { StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
 import { CardGrid, CardRail } from '@/components/card-grid';
+import { Icon } from '@/components/icon';
+import { ListRow } from '@/components/list-row';
 import { EventCard } from '@/components/event-card';
 import { PhotoCard } from '@/components/photo-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
@@ -11,11 +14,14 @@ import { pickDeals } from '@/data/deals';
 import { useEvents } from '@/data/events';
 import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
+import { useTheme } from '@/hooks/use-theme';
 import { formatDay, splitEvents } from '@/utils/date';
 
 /** 할인 탭: 할인·무료 관련 시청 소식과 뉴스, 무료 행사 */
 export default function DealsScreen() {
   // TODO: 착한가격업소, 원주사랑상품권 가맹점, 가게 쿠폰
+  const router = useRouter();
+  const theme = useTheme();
   const { notices } = useNotices();
   const { news } = useNews();
   const { events } = useEvents();
@@ -25,6 +31,18 @@ export default function DealsScreen() {
 
   return (
     <Screen title="할인" subtitle="원주에서 아끼고 누리는 정보">
+      <ListRow role="link" onPress={() => router.push('/mart')} last>
+        <View style={[styles.circle, { backgroundColor: theme.accentSoft }]}>
+          <Icon name="shopping-cart" size={20} color={theme.accent} />
+        </View>
+        <View style={styles.flex}>
+          <ThemedText type="smallBold">마트 할인·1+1</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            원주 마트 이번 주 할인 상품 모아 보기
+          </ThemedText>
+        </View>
+        <Icon name="chevron-right" size={18} color={theme.textSecondary} />
+      </ListRow>
       <SectionGap />
       <SectionTitle title="할인·혜택 소식" />
       {deals.length === 0 ? (
@@ -71,6 +89,17 @@ function Empty({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
+  circle: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flex: {
+    flex: 1,
+    justifyContent: 'center',
+  },
   empty: {
     paddingHorizontal: Spacing.three + Spacing.one,
     paddingVertical: Spacing.three,

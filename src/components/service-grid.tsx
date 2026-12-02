@@ -16,6 +16,7 @@ export const SERVICES: Service[] = [
   { href: '/alba', label: '알바', icon: 'coffee' },
   { href: '/jobs', label: '일자리', icon: 'briefcase' },
   { href: '/deals', label: '할인', icon: 'tag' },
+  { href: '/mart', label: '마트할인', icon: 'shopping-cart' },
   { href: '/realestate', label: '부동산', icon: 'building-2' },
   { href: '/support', label: '지원사업', icon: 'hand-coins' },
   { href: '/search', label: '업체찾기', icon: 'search' },
