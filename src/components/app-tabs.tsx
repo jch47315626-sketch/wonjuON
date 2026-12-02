@@ -19,22 +19,19 @@ import { useTheme } from '@/hooks/use-theme';
 type Tab = { name: string; href: string; label: string; icon: IconName };
 
 /**
- * 하단 탭 8개를 두 줄로 (한 줄에 4칸). 저장은 오른쪽 위 메뉴로 옮겼어요.
- * 주민 관심이 가장 큰 일자리는 첫 줄에 둬요.
- * 휴대폰 기본 탭 바는 한 줄만 되고 5개까지라, 직접 그린 탭 바를 써요.
+ * 하단 탭 5개 한 줄 (깔끔한 생활 앱처럼). 자주 쓰는 것만 탭에 두고,
+ * 맛집·행사·할인·부동산·지원사업은 홈 바로가기와 '전체' 탭에서 열어요.
+ * 알바(사장님이 올리는 동네 알바)와 일자리(공공기관·노인일자리·시청 채용)는 따로 봐요.
  */
 const TABS: Tab[] = [
   { name: 'index', href: '/', label: '홈', icon: 'house' },
-  { name: 'search', href: '/search', label: '찾기', icon: 'search' },
+  { name: 'alba', href: '/alba', label: '알바', icon: 'coffee' },
   { name: 'jobs', href: '/jobs', label: '일자리', icon: 'briefcase' },
-  { name: 'restaurants', href: '/restaurants', label: '맛집', icon: 'utensils' },
-  { name: 'events', href: '/events', label: '행사', icon: 'calendar-days' },
-  { name: 'deals', href: '/deals', label: '할인', icon: 'tag' },
-  { name: 'realestate', href: '/realestate', label: '부동산', icon: 'building-2' },
-  { name: 'support', href: '/support', label: '지원사업', icon: 'hand-coins' },
+  { name: 'search', href: '/search', label: '업체찾기', icon: 'search' },
+  { name: 'more', href: '/more', label: '전체', icon: 'layout-grid' },
 ];
-/** 한 줄에 4칸 */
-const CELL_WIDTH = '25%';
+/** 한 줄에 5칸 */
+const CELL_WIDTH = '20%';
 
 export default function AppTabs() {
   return (
@@ -56,7 +53,7 @@ export default function AppTabs() {
   );
 }
 
-/** 탭 바 바탕: 위쪽 얇은 선, 아래 안전 영역, 안에서 4칸마다 줄바꿈 */
+/** 탭 바 바탕: 위쪽 얇은 선, 아래 안전 영역 */
 function TabBar({ children, style, ...props }: TabListProps) {
   const theme = useTheme();
   const safe = useSafeAreaInsets();
@@ -110,7 +107,6 @@ const styles = StyleSheet.create({
   },
   list: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     width: '100%',
     maxWidth: MaxContentWidth,
     paddingTop: Spacing.one,
