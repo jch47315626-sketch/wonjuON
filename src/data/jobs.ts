@@ -14,6 +14,9 @@ type State = { items: Job[]; fetchedAt: string };
 const JOB_WORDS =
   /채용|일자리|근로자|공공근로|기간제|공무직|임기제|임용시험|구인|인력\s*모집|요원\s*모집/;
 
+/** 제목 비교용: [말머리]·괄호·띄어쓰기·'재공고' 빼기 */
+const simplify = (t: string) => t.replace(/\[[^\]]*\]|\([^)]*\)|재공고|공고|\s/g, '');
+
 /** 시청 소식 → 일자리 모양 */
 export function noticeToJob(n: Notice): Job {
   return {
@@ -55,8 +58,14 @@ export function useJobs() {
   }, []);
 
   const today = todayIso();
+  // 나라일터에도 같은 시청 공고가 올라오면 한 번만 보여요
+  const known = state.items.map((j) => simplify(j.title)).filter((k) => k.length >= 8);
   const fromCity = notices
     .filter((n) => n.topic === '모집·채용' && JOB_WORDS.test(n.title))
+    .filter((n) => {
+      const t = simplify(n.title);
+      return t.length < 8 || !known.some((k) => k.includes(t) || t.includes(k));
+    })
     .map(noticeToJob);
   const jobs = [...state.items.filter((j) => !j.deadline || j.deadline >= today), ...fromCity].sort(
     (a, b) => (b.regDate ?? '').localeCompare(a.regDate ?? ''),
