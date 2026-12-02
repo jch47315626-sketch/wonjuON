@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Badge } from '@/components/badge';
 import { ListRow } from '@/components/list-row';
 import { ThemedText } from '@/components/themed-text';
-import { daysLeft, SOON_DAYS } from '@/data/jobs';
+import { daysLeft, jobSourceLabel, SOON_DAYS } from '@/data/jobs';
 import { useTheme } from '@/hooks/use-theme';
 import type { Job } from '@/types';
 import { formatDay } from '@/utils/date';
@@ -29,7 +29,7 @@ export function JobRow({ job, last }: { job: Job; last?: boolean }) {
           {job.title}
         </ThemedText>
         <View style={styles.metaRow}>
-          <Badge label={job.kind} accent={job.kind === '공공·노인'} />
+          <Badge label={jobSourceLabel(job)} accent={job.id.startsWith('senuri-')} />
           {meta ? (
             <ThemedText
               type="small"

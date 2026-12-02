@@ -90,7 +90,7 @@ export function BusinessCard({ item, matched, distance, query, last }: Props) {
         </View>
       </ListRow>
       {reporting ? (
-        <ReportPanel business={item} query={query} onClose={() => setReporting(false)} />
+        <ReportPanel target={item} query={query} onClose={() => setReporting(false)} />
       ) : null}
     </View>
   );

@@ -2,6 +2,9 @@ rules_version = '2';
 
 // 앱은 행사·맛집·업체·시청 소식·뉴스·아파트 실거래가를 읽기만 합니다. 쓰기는 수집 스크립트(서비스 계정, 규칙을 거치지 않음)만 합니다.
 // 예외: 업체 등록 신청(business_requests)과 업체 신고(reports)는 앱에서 새로 쓰기만 할 수 있고, 읽기·고치기·지우기는 못 합니다.
+// 예외: 동네 알바 공고(alba_posts)는 앱에서 '확인 중'(pending)으로 새로 올리고, open 인 것만 읽을 수 있어요.
+//       사업자 정보(alba_biz)는 공고와 함께 쓰기만 하고 아무도 못 읽어요. 국세청 진위확인을 통과하면 서비스 계정이 open 으로 바꾸고,
+//       신고가 쌓이면 hidden 으로 내립니다. 고치기·지우기는 못 해요.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /events/{eventId} {
@@ -44,7 +47,7 @@ service cloud.firestore {
                     && request.resource.data.businessId is string
                     && request.resource.data.businessId.size() > 0 && request.resource.data.businessId.size() <= 100
                     && request.resource.data.businessName is string && request.resource.data.businessName.size() <= 60
-                    && request.resource.data.reason in ['keyword_spam', 'wrong_info', 'closed', 'other']
+                    && request.resource.data.reason in ['keyword_spam', 'wrong_info', 'closed', 'other', 'fake_job', 'bad_pay']
                     && request.resource.data.reasonLabel is string && request.resource.data.reasonLabel.size() <= 40
                     && request.resource.data.memo is string && request.resource.data.memo.size() <= 200
                     && request.resource.data.query is string && request.resource.data.query.size() <= 50
@@ -52,6 +55,48 @@ service cloud.firestore {
                     && request.resource.data.platform is string && request.resource.data.platform.size() <= 10
                     && request.resource.data.status == 'new'
                     && request.resource.data.createdAt == request.time;
+    }
+    // 동네 알바 공고. 시급은 최저시급(10,320원) 이상, 마감일 형식 YYYY-MM-DD. 처음엔 pending(사업자 확인 중)
+    match /alba_posts/{postId} {
+      allow read: if resource.data.status == 'open';
+      allow update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['title', 'store', 'dong', 'payType', 'pay', 'days', 'hours', 'deadline',
+                          'phone', 'intro', 'status', 'createdAt'])
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 40
+                    && request.resource.data.store is string
+                    && request.resource.data.store.size() > 0 && request.resource.data.store.size() <= 30
+                    && request.resource.data.dong is string
+                    && request.resource.data.dong.size() > 0 && request.resource.data.dong.size() <= 10
+                    && request.resource.data.payType in ['시급', '일급', '월급', '건당']
+                    && request.resource.data.pay is int
+                    && request.resource.data.pay > 0 && request.resource.data.pay <= 100000000
+                    && (request.resource.data.payType != '시급' || request.resource.data.pay >= 10320)
+                    && request.resource.data.days is string
+                    && request.resource.data.days.size() > 0 && request.resource.data.days.size() <= 30
+                    && request.resource.data.hours is string && request.resource.data.hours.size() <= 30
+                    && request.resource.data.deadline is string
+                    && request.resource.data.deadline.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() >= 9 && request.resource.data.phone.size() <= 20
+                    && request.resource.data.intro is string && request.resource.data.intro.size() <= 300
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.createdAt == request.time
+                    && existsAfter(/databases/$(database)/documents/alba_biz/$(postId));
+    }
+    // 알바 공고를 올린 가게의 사업자등록증 정보. 같은 id 의 공고와 한 번에 써야 하고, 읽기는 막음 (확인 뒤 지움)
+    match /alba_biz/{postId} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['bizNo', 'owner', 'startDate', 'createdAt'])
+                    && request.resource.data.bizNo is string
+                    && request.resource.data.bizNo.matches('^[0-9]{10}$')
+                    && request.resource.data.owner is string
+                    && request.resource.data.owner.size() > 0 && request.resource.data.owner.size() <= 20
+                    && request.resource.data.startDate is string
+                    && request.resource.data.startDate.matches('^[0-9]{8}$')
+                    && request.resource.data.createdAt == request.time
+                    && getAfter(/databases/$(database)/documents/alba_posts/$(postId)).data.status == 'pending';
     }
     match /notices/{noticeId} {
       allow read: if true;
