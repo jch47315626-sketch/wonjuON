@@ -28,9 +28,11 @@ export type MedicalPlace = {
 
 /**
  * 화면의 진료과목 고르기 순서. 치과·한의원은 병원 종류(type)로 골라요.
+ * '비만·체중 관리'는 병원이 직접 신청한 것(clinic_programs)으로 골라서 화면에서 따로 걸러요.
  * 수집 쪽 과목 이름(scripts/medical.mjs DEPTS)과 같아야 해요.
  */
 export const DEPT_CHOICES = [
+  '비만·체중 관리',
   '전체',
   '내과',
   '소아청소년과',
@@ -56,7 +58,7 @@ export type DeptChoice = (typeof DEPT_CHOICES)[number];
 
 /** 이 병원이 고른 과목을 보는지 */
 export function hasDept(p: MedicalPlace, d: DeptChoice): boolean {
-  if (d === '전체') return true;
+  if (d === '전체' || d === '비만·체중 관리') return true;
   if (d === '치과') return /치과/.test(p.type ?? '');
   if (d === '한의원') return /한방|한의/.test(p.type ?? '');
   const derm = !!p.depts?.includes('피부과');

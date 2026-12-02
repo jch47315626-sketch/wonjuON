@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -18,6 +19,7 @@ import {
   type DeptChoice,
   type MedicalPlace,
 } from '@/data/medical';
+import { clinicIdsWith, useClinicPrograms } from '@/data/clinic-programs';
 import { useToday } from '@/data/today';
 import { useHere } from '@/hooks/use-here';
 import { useTheme } from '@/hooks/use-theme';
@@ -41,6 +43,12 @@ export default function MedicalScreen() {
   const [kind, setKind] = useState<Kind>('약국');
   const [openOnly, setOpenOnly] = useState(true);
   const [dept, setDept] = useState<DeptChoice>('전체');
+  const router = useRouter();
+  const programs = useClinicPrograms();
+  const obesityIds = useMemo(
+    () => clinicIdsWith('비만·체중 관리', programs, clinics),
+    [programs, clinics],
+  );
   // 피부과 전문의 정보(심평원)가 들어와 있는지
   const hasDermInfo = clinics.some((c) => c.dermSpecialists != null);
   const [more, setMore] = useState(false);
@@ -52,7 +60,8 @@ export default function MedicalScreen() {
     const filtered = src.filter(
       (p) =>
         (kind === '응급실' || !openOnly || isOpenNow(p)) &&
-        (kind !== '병원·의원' || hasDept(p, dept)),
+        (kind !== '병원·의원' || hasDept(p, dept)) &&
+        (kind !== '병원·의원' || dept !== '비만·체중 관리' || obesityIds.has(p.id)),
     );
     const dist = (p: MedicalPlace) =>
       here && p.lat != null && p.lng != null ? distanceKm(here, { lat: p.lat, lng: p.lng }) : null;
@@ -61,7 +70,7 @@ export default function MedicalScreen() {
       .sort((a, b) =>
         a.km != null && b.km != null ? a.km - b.km : a.p.name.localeCompare(b.p.name, 'ko'),
       );
-  }, [kind, openOnly, dept, pharmacies, clinics, ers, here]);
+  }, [kind, openOnly, dept, obesityIds, pharmacies, clinics, ers, here]);
 
   const shown = more ? list : list.slice(0, SHOW);
   const empty = pharmacies.length + clinics.length + ers.length === 0;
@@ -89,6 +98,24 @@ export default function MedicalScreen() {
             onChange={(d) => (setDept(d), setMore(false))}
           />
         </>
+      ) : null}
+
+      {kind === '병원·의원' && dept === '비만·체중 관리' ? (
+        <View style={[styles.notice, { backgroundColor: theme.accentSoft }]}>
+          <ThemedText type="small" style={styles.dermText}>
+            비만·체중 관리 진료를 한다고 병원이 직접 신청하고, 원주ON이 전화로 확인한 곳이에요. 어떤
+            약을 쓰는지·가격은 병원에 전화로 물어보세요. 비만 치료 약은 의사 진료와 처방이 꼭
+            필요해요.
+          </ThemedText>
+          <Pressable
+            onPress={() => router.push('/clinic-register')}
+            accessibilityRole="link"
+            style={styles.registerLink}>
+            <ThemedText type="smallBold" style={{ color: theme.accent }}>
+              우리 병원 신청하기 ›
+            </ThemedText>
+          </Pressable>
+        </View>
       ) : null}
 
       {kind === '병원·의원' && (dept === '피부과' || dept === '피부미용') ? (
@@ -321,6 +348,9 @@ const styles = StyleSheet.create({
   label: {
     paddingHorizontal: SIDE,
     paddingTop: Spacing.one,
+  },
+  registerLink: {
+    marginTop: Spacing.two,
   },
   dermText: {
     lineHeight: 21,

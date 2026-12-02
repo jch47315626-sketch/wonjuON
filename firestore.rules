@@ -5,6 +5,8 @@ rules_version = '2';
 // 예외: 동네 알바 공고(alba_posts)는 앱에서 '확인 중'(pending)으로 새로 올리고, open 인 것만 읽을 수 있어요.
 //       사업자 정보(alba_biz)는 공고와 함께 쓰기만 하고 아무도 못 읽어요. 국세청 진위확인을 통과하면 서비스 계정이 open 으로 바꾸고,
 //       신고가 쌓이면 hidden 으로 내립니다. 고치기·지우기는 못 해요.
+// 예외: 병원 진료 항목(clinic_programs, 예: 비만·체중 관리)은 병원이 '확인 중'(pending)으로 신청만 하고,
+//       운영자가 콘솔에서 open 으로 바꾼 것만 읽을 수 있어요. 담당자 연락처(contact)는 앱이 쓰지 않아요.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /events/{eventId} {
@@ -105,6 +107,21 @@ service cloud.firestore {
     match /news/{newsId} {
       allow read: if true;
       allow write: if false;
+    }
+    match /clinic_programs/{id} {
+      allow read: if resource.data.status == 'open';
+      allow update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['name', 'tel', 'program', 'contact', 'status', 'createdAt'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+                    && request.resource.data.tel is string
+                    && request.resource.data.tel.size() >= 8 && request.resource.data.tel.size() <= 20
+                    && request.resource.data.contact is string
+                    && request.resource.data.contact.size() >= 8 && request.resource.data.contact.size() <= 20
+                    && request.resource.data.program in ['비만·체중 관리']
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.createdAt == request.time;
     }
     match /summaries/{docId} {
       allow read: if true;
