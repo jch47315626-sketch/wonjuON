@@ -18,6 +18,7 @@ import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
+import { ServiceGrid } from '@/components/service-grid';
 import { useTheme } from '@/hooks/use-theme';
 import { splitEvents, todayIso } from '@/utils/date';
 
@@ -63,6 +64,7 @@ export default function HomeScreen() {
         </View>
       }>
       <SearchBoxLink />
+      <ServiceGrid />
       <SectionGap />
       <SectionTitle title="지금 원주 이슈" />
       {issues.length === 0 ? (

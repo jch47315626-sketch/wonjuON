@@ -1,4 +1,4 @@
-import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
@@ -12,24 +12,25 @@ import { useTheme } from '@/hooks/use-theme';
  */
 export function SearchBoxLink() {
   const theme = useTheme();
+  const router = useRouter();
+  // Link asChild 는 웹에서 눌림 스타일(함수)을 잃어 모양이 흐트러져서, 직접 이동해요
   return (
     <View style={styles.wrap}>
-      <Link href="/search" asChild>
-        <Pressable
-          accessibilityRole="search"
-          accessibilityLabel="원주 업체 검색"
-          accessibilityHint="업체 찾기 화면으로 넘어갑니다"
-          style={({ pressed }) => [
-            styles.box,
-            { backgroundColor: theme.backgroundElement, borderColor: theme.border },
-            pressed && styles.pressed,
-          ]}>
-          <Icon name="search" size={18} color={theme.textSecondary} strokeWidth={1.8} />
-          <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.text}>
-            세탁기 청소, 도어락… 원주 업체 찾기
-          </ThemedText>
-        </Pressable>
-      </Link>
+      <Pressable
+        onPress={() => router.push('/search')}
+        accessibilityRole="search"
+        accessibilityLabel="원주 업체 검색"
+        accessibilityHint="업체 찾기 화면으로 넘어갑니다"
+        style={({ pressed }) => [
+          styles.box,
+          { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+          pressed && styles.pressed,
+        ]}>
+        <Icon name="search" size={18} color={theme.textSecondary} strokeWidth={1.8} />
+        <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.text}>
+          세탁기 청소, 도어락… 원주 업체 찾기
+        </ThemedText>
+      </Pressable>
     </View>
   );
 }
