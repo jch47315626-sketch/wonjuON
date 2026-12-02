@@ -167,8 +167,10 @@ export async function fetchCityEvents({ from = kstDay(-180), to = kstDay(365), l
 
 // ───────────────────────── 원주문화재단 공연·전시·행사 ─────────────────────────
 
-/** 재단 목록에서 빼는 분류 (행사가 아닌 모집 글) */
-const WCF_SKIP = ['모집&공고', '모집&amp;공고', '기타'];
+/** 재단 목록에서 빼는 분류 (행사가 아닌 모집·교육 글) */
+const WCF_SKIP = ['모집&공고', '모집&amp;공고', '교육&포럼', '교육&amp;포럼', '기타'];
+/** 분류가 공연이어도 제목이 이러면 모집 글이라 뺌 */
+const RECRUIT = /모집|수강생|대관/;
 
 /** 재단 목록 HTML → [{ no, genre, title, startDate, endDate }] */
 export function parseWcfList(html) {
@@ -220,7 +222,7 @@ export async function fetchWcfEvents({ from = kstDay(-180), to = kstDay(365), lo
     await sleep(800);
   }
 
-  const kept = rows.filter((r) => !WCF_SKIP.includes(r.genre) && r.endDate >= from);
+  const kept = rows.filter((r) => !WCF_SKIP.includes(r.genre) && !RECRUIT.test(r.title) && r.endDate >= from);
   const events = [];
   for (const r of kept) {
     const url = `${WCF}/perform/concert/view.php?tsort=1&msort=8&no=${r.no}`;
@@ -251,7 +253,7 @@ export async function fetchWcfEvents({ from = kstDay(-180), to = kstDay(365), lo
       sourceId: r.no,
     });
   }
-  log(`원주문화재단 공연·전시·행사: 목록 ${rows.length}건 중 행사 ${events.length}건 (모집·공고 뺌)`);
+  log(`원주문화재단 공연·전시·행사: 목록 ${rows.length}건 중 행사 ${events.length}건 (모집·교육 글 뺌)`);
   return events;
 }
 
