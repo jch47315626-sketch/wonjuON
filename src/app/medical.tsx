@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -9,12 +10,16 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import {
   closingSoon,
+  DEPT_CHOICES,
   formatHours,
+  hasDept,
   isOpenNow,
   todayHours,
   useMedical,
+  type DeptChoice,
   type MedicalPlace,
 } from '@/data/medical';
+import { clinicIdsWith, useClinicPrograms } from '@/data/clinic-programs';
 import { useToday } from '@/data/today';
 import { useHere } from '@/hooks/use-here';
 import { useTheme } from '@/hooks/use-theme';
@@ -37,13 +42,27 @@ export default function MedicalScreen() {
   const { here, status, ask } = useHere();
   const [kind, setKind] = useState<Kind>('약국');
   const [openOnly, setOpenOnly] = useState(true);
+  const [dept, setDept] = useState<DeptChoice>('전체');
+  const router = useRouter();
+  const programs = useClinicPrograms();
+  const obesityIds = useMemo(
+    () => clinicIdsWith('비만·체중 관리', programs, clinics),
+    [programs, clinics],
+  );
+  // 피부과 전문의 정보(심평원)가 들어와 있는지
+  const hasDermInfo = clinics.some((c) => c.dermSpecialists != null);
   const [more, setMore] = useState(false);
   const now = new Date();
   const holiday = isHoliday(todayIso(now));
 
   const list = useMemo(() => {
     const src = kind === '약국' ? pharmacies : kind === '응급실' ? ers : clinics;
-    const filtered = kind !== '응급실' && openOnly ? src.filter((p) => isOpenNow(p)) : src;
+    const filtered = src.filter(
+      (p) =>
+        (kind === '응급실' || !openOnly || isOpenNow(p)) &&
+        (kind !== '병원·의원' || hasDept(p, dept)) &&
+        (kind !== '병원·의원' || dept !== '비만·체중 관리' || obesityIds.has(p.id)),
+    );
     const dist = (p: MedicalPlace) =>
       here && p.lat != null && p.lng != null ? distanceKm(here, { lat: p.lat, lng: p.lng }) : null;
     return filtered
@@ -51,7 +70,7 @@ export default function MedicalScreen() {
       .sort((a, b) =>
         a.km != null && b.km != null ? a.km - b.km : a.p.name.localeCompare(b.p.name, 'ko'),
       );
-  }, [kind, openOnly, pharmacies, clinics, ers, here]);
+  }, [kind, openOnly, dept, obesityIds, pharmacies, clinics, ers, here]);
 
   const shown = more ? list : list.slice(0, SHOW);
   const empty = pharmacies.length + clinics.length + ers.length === 0;
@@ -67,6 +86,49 @@ export default function MedicalScreen() {
       </View>
 
       <ChipRow options={KINDS} value={kind} onChange={(k) => (setKind(k), setMore(false))} />
+
+      {kind === '병원·의원' ? (
+        <>
+          <ThemedText type="smallBold" themeColor="textSecondary" style={styles.label}>
+            진료과목
+          </ThemedText>
+          <ChipRow
+            options={DEPT_CHOICES}
+            value={dept}
+            onChange={(d) => (setDept(d), setMore(false))}
+          />
+        </>
+      ) : null}
+
+      {kind === '병원·의원' && dept === '비만·체중 관리' ? (
+        <View style={[styles.notice, { backgroundColor: theme.accentSoft }]}>
+          <ThemedText type="small" style={styles.dermText}>
+            비만·체중 관리 진료를 한다고 병원이 직접 신청하고, 원주ON이 전화로 확인한 곳이에요. 어떤
+            약을 쓰는지·가격은 병원에 전화로 물어보세요. 비만 치료 약은 의사 진료와 처방이 꼭
+            필요해요.
+          </ThemedText>
+          <Pressable
+            onPress={() => router.push('/clinic-register')}
+            accessibilityRole="link"
+            style={styles.registerLink}>
+            <ThemedText type="smallBold" style={{ color: theme.accent }}>
+              우리 병원 신청하기 ›
+            </ThemedText>
+          </Pressable>
+        </View>
+      ) : null}
+
+      {kind === '병원·의원' && (dept === '피부과' || dept === '피부미용') ? (
+        <View style={[styles.notice, { backgroundColor: theme.accentSoft }]}>
+          <ThemedText type="small" style={styles.dermText}>
+            {!hasDermInfo
+              ? '피부과 전문의 정보를 준비하고 있어요. 지금은 진료과목에 피부과가 있는 곳을 모두 피부과로 보여 드려요.'
+              : dept === '피부과'
+                ? '건강보험심사평가원에 피부과 전문의가 등록된 곳이에요. 아토피·여드름·습진 같은 피부 질환은 여기로 가세요. 전문의가 있어도 미용 위주인 곳이 있으니, 전화로 "건강보험 피부 진료"가 되는지 물어보면 확실해요.'
+                : '진료과목에 피부과가 있지만 피부과 전문의는 없는 곳이에요. 레이저·보톡스 같은 미용 시술 위주인 곳이 많아요.'}
+          </ThemedText>
+        </View>
+      ) : null}
 
       <View style={styles.tools}>
         {kind !== '응급실' ? (
@@ -98,7 +160,9 @@ export default function MedicalScreen() {
         </ThemedText>
       ) : list.length === 0 ? (
         <ThemedText themeColor="textSecondary" style={styles.empty}>
-          지금 문 연 {kind}이 없어요. 응급실을 확인해 보세요.
+          {kind === '병원·의원' && dept !== '전체'
+            ? `${openOnly ? '지금 문 연 ' : ''}${dept} 병원이 없어요. '모두 보기'를 눌러 보세요.`
+            : `지금 문 연 ${kind}이 없어요. 응급실을 확인해 보세요.`}
         </ThemedText>
       ) : (
         shown.map(({ p, km }, i) => (
@@ -145,6 +209,7 @@ function PlaceRow({
   const phone = p.kind === '응급실' ? (beds?.tel ?? p.erTel ?? p.tel) : p.tel;
   const meta = [
     p.type,
+    p.depts?.length ? p.depts.slice(0, 4).join('·') + (p.depts.length > 4 ? ' 등' : '') : null,
     km != null ? `${km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`}` : null,
   ]
     .filter(Boolean)
@@ -162,6 +227,25 @@ function PlaceRow({
           <Badge text="닫음" color={theme.textSecondary} />
         )}
       </View>
+      {p.dermSpecialists != null && p.depts?.includes('피부과') ? (
+        <View style={styles.info}>
+          <Icon
+            name="shield-check"
+            size={16}
+            color={p.dermSpecialists > 0 ? theme.accent : theme.textSecondary}
+          />
+          <ThemedText
+            type="smallBold"
+            style={[
+              styles.infoText,
+              { color: p.dermSpecialists > 0 ? theme.accent : theme.textSecondary },
+            ]}>
+            {p.dermSpecialists > 0
+              ? `피부과 전문의 ${p.dermSpecialists}명`
+              : '피부과 전문의 없음 (진료과목만 피부과)'}
+          </ThemedText>
+        </View>
+      ) : null}
       {meta ? (
         <ThemedText type="small" themeColor="textSecondary">
           {meta}
@@ -260,6 +344,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     borderRadius: 999,
     borderWidth: 1,
+  },
+  label: {
+    paddingHorizontal: SIDE,
+    paddingTop: Spacing.one,
+  },
+  registerLink: {
+    marginTop: Spacing.two,
+  },
+  dermText: {
+    lineHeight: 21,
   },
   pad: {
     paddingHorizontal: SIDE,

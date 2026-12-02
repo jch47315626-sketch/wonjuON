@@ -20,7 +20,54 @@ export type MedicalPlace = {
   lng?: number;
   /** 0=월 … 6=일, 7=공휴일. "0900-1830", 쉬는 날은 "" */
   hours: string[];
+  /** 진료과목 (병의원만). 예: ["내과", "가정의학과"] */
+  depts?: string[];
+  /** 피부과 전문의 수 (건강보험심사평가원). 정보가 없으면 undefined */
+  dermSpecialists?: number;
 };
+
+/**
+ * 화면의 진료과목 고르기 순서. 치과·한의원은 병원 종류(type)로 골라요.
+ * '비만·체중 관리'는 병원이 직접 신청한 것(clinic_programs)으로 골라서 화면에서 따로 걸러요.
+ * 수집 쪽 과목 이름(scripts/medical.mjs DEPTS)과 같아야 해요.
+ */
+export const DEPT_CHOICES = [
+  '비만·체중 관리',
+  '전체',
+  '내과',
+  '소아청소년과',
+  '이비인후과',
+  '피부과',
+  '피부미용',
+  '정형외과',
+  '외과',
+  '산부인과',
+  '안과',
+  '가정의학과',
+  '비뇨의학과',
+  '신경과',
+  '정신건강의학과',
+  '재활의학과',
+  '마취통증의학과',
+  '신경외과',
+  '성형외과',
+  '치과',
+  '한의원',
+] as const;
+export type DeptChoice = (typeof DEPT_CHOICES)[number];
+
+/** 이 병원이 고른 과목을 보는지 */
+export function hasDept(p: MedicalPlace, d: DeptChoice): boolean {
+  if (d === '전체' || d === '비만·체중 관리') return true;
+  if (d === '치과') return /치과/.test(p.type ?? '');
+  if (d === '한의원') return /한방|한의/.test(p.type ?? '');
+  const derm = !!p.depts?.includes('피부과');
+  // 피부과 = 피부과 전문의가 있는 곳 (전문의 정보가 아직 없으면 피부과 진료과목이 있는 곳 모두)
+  if (d === '피부과') return derm && (p.dermSpecialists == null || p.dermSpecialists > 0);
+  // 피부미용 = 진료과목엔 피부과가 있지만 피부과 전문의가 없는 곳 (시술 위주일 가능성이 큼)
+  if (d === '피부미용') return derm && p.dermSpecialists === 0;
+  return !!p.depts?.includes(d);
+}
 
 type Medical = {
   fetchedAt: string;
