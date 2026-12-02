@@ -7,6 +7,7 @@ import { ActionBar } from '@/components/action-buttons';
 import { Badge } from '@/components/badge';
 import { Icon } from '@/components/icon';
 import { PhotoCard } from '@/components/photo-card';
+import { PhotoCredit, photoCreditText } from '@/components/photo-credit';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -63,7 +64,15 @@ function RestaurantSheet({
         ]}>
         <ScrollView>
           {item.imageUrl ? (
-            <Image source={item.imageUrl} style={styles.photo} contentFit="cover" />
+            <View>
+              <Image
+                source={item.imageUrl}
+                style={styles.photo}
+                contentFit="cover"
+                accessibilityLabel={`${item.name} 사진`}
+              />
+              <PhotoCredit source={item.source} license={item.imageLicense} />
+            </View>
           ) : null}
           <View style={styles.body}>
             <View style={styles.titleRow}>
@@ -102,7 +111,7 @@ function RestaurantSheet({
             />
             <ThemedText type="small" themeColor="textSecondary" style={styles.source}>
               출처 {item.source}
-              {item.imageUrl ? ' (사진 포함)' : ''}
+              {item.imageUrl ? ` · ${photoCreditText(item.source, item.imageLicense)}` : ''}
             </ThemedText>
           </View>
         </ScrollView>

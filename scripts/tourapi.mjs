@@ -71,6 +71,28 @@ const clean = (s) =>
 
 const orUndefined = (s) => (s ? s : undefined);
 
+/**
+ * 목록에 대표 사진(firstimage)이 없을 때, 그 장소에 따로 올라온 사진(detailImage2)을 한 장 찾아봄.
+ * 없거나 실패하면 빈 값 → 앱에서 분류 그림을 대신 보여줌.
+ */
+async function photoOf(key, it) {
+  if (it.firstimage) return { url: it.firstimage, license: orUndefined(it.cpyrhtDivCd) };
+  try {
+    const [img] = await call(key, 'detailImage2', {
+      contentId: it.contentid,
+      imageYN: 'Y',
+      numOfRows: '1',
+      pageNo: '1',
+    });
+    if (img?.originimgurl) {
+      return { url: img.originimgurl, license: orUndefined(img.cpyrhtDivCd) };
+    }
+  } catch (e) {
+    console.warn(`사진 찾기 실패 (${it.contentid}): ${e.message}`);
+  }
+  return {};
+}
+
 function startDateParam() {
   const d = new Date(Date.now() - LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
   return d.toISOString().slice(0, 10).replaceAll('-', '');
@@ -90,6 +112,7 @@ export async function fetchWonjuEvents(key) {
   for (const it of list) {
     const [intro] = await call(key, 'detailIntro2', { contentId: it.contentid, contentTypeId: '15' });
     const [common] = await call(key, 'detailCommon2', { contentId: it.contentid });
+    const photo = await photoOf(key, it);
     events.push({
       id: `tour-${it.contentid}`,
       title: clean(it.title),
@@ -103,9 +126,9 @@ export async function fetchWonjuEvents(key) {
       host: orUndefined(clean(intro?.sponsor1)),
       tel: orUndefined(clean(it.tel)),
       overview: orUndefined(clean(common?.overview)),
-      imageUrl: orUndefined(it.firstimage),
+      imageUrl: photo.url,
       // 공공누리 유형 (Type1: 출처표시, Type3: 출처표시+변경금지)
-      imageLicense: orUndefined(it.cpyrhtDivCd),
+      imageLicense: photo.license,
       lat: it.mapy ? Number(it.mapy) : undefined,
       lng: it.mapx ? Number(it.mapx) : undefined,
       source: SOURCE,
@@ -148,6 +171,7 @@ export async function fetchWonjuRestaurants(key) {
   for (const it of list) {
     const [intro] = await call(key, 'detailIntro2', { contentId: it.contentid, contentTypeId: '39' });
     const address = clean(it.addr1);
+    const photo = await photoOf(key, it);
     restaurants.push({
       id: `tour-${it.contentid}`,
       name: clean(it.title),
@@ -161,8 +185,8 @@ export async function fetchWonjuRestaurants(key) {
       parking: orUndefined(clean(intro?.parkingfood)),
       phone: orUndefined(clean(intro?.infocenterfood) || clean(it.tel)),
       badges: it.lclsSystm3 === 'FD010200' ? ['모범음식점'] : [],
-      imageUrl: orUndefined(it.firstimage),
-      imageLicense: orUndefined(it.cpyrhtDivCd),
+      imageUrl: photo.url,
+      imageLicense: photo.license,
       lat: it.mapy ? Number(it.mapy) : undefined,
       lng: it.mapx ? Number(it.mapx) : undefined,
       source: SOURCE,

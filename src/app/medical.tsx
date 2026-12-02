@@ -7,6 +7,7 @@ import { ChipRow } from '@/components/chip-row';
 import { Icon } from '@/components/icon';
 import { Screen, SectionGap } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Thumb } from '@/components/thumb';
 import { Spacing } from '@/constants/theme';
 import {
   closingSoon,
@@ -77,8 +78,9 @@ export default function MedicalScreen() {
 
   return (
     <Screen title="약국·병원" subtitle="지금 문 연 곳을 가까운 순으로 찾아요">
-      <View style={[styles.notice, { backgroundColor: theme.backgroundElement }]}>
-        <ThemedText type="small">
+      <View style={[styles.notice, styles.noticeRow, { backgroundColor: theme.backgroundElement }]}>
+        <Thumb art="병원·약국" label="약국·병원" size={56} />
+        <ThemedText type="small" style={styles.noticeText}>
           위급하면 바로 <ThemedText type="smallBold">119</ThemedText>에 전화하세요.
           {holiday ? ' 오늘은 공휴일이라 공휴일 진료시간으로 보여 드려요.' : ''} 진료시간은 바뀔 수
           있으니 가기 전에 전화로 확인해 주세요.
@@ -238,7 +240,9 @@ function PlaceRow({
             type="smallBold"
             style={[
               styles.infoText,
-              { color: p.dermSpecialists > 0 ? theme.accent : theme.textSecondary },
+              {
+                color: p.dermSpecialists > 0 ? theme.accent : theme.textSecondary,
+              },
             ]}>
             {p.dermSpecialists > 0
               ? `피부과 전문의 ${p.dermSpecialists}명`
@@ -322,6 +326,14 @@ function ToolButton({
 const SIDE = Spacing.three + Spacing.one;
 
 const styles = StyleSheet.create({
+  noticeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  noticeText: {
+    flex: 1,
+  },
   notice: {
     marginHorizontal: SIDE,
     marginTop: Spacing.two,
