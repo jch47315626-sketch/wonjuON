@@ -27,15 +27,15 @@ type Tab = {
   choices?: Choice[];
 };
 
-/** '일자리' 탭 하나에 일자리와 알바를 묶어요. 누르면 둘 중 하나를 골라요. */
+/** '일자리' 탭 하나에 공공일자리와 알바를 묶어요. 누르면 둘 중 하나를 골라요. */
 const WORK_CHOICES: Choice[] = [
   {
     href: '/jobs',
-    label: '일자리',
+    label: '공공일자리',
     desc: '공공기관·노인일자리·시청 채용',
     icon: 'briefcase',
   },
-  { href: '/alba', label: '동네 알바', desc: '원주 사장님이 직접 올린 알바', icon: 'coffee' },
+  { href: '/alba', label: '알바', desc: '원주 사장님이 직접 올린 알바', icon: 'coffee' },
 ];
 
 /**
@@ -103,7 +103,7 @@ function ChooserButton({ tab, choices }: { tab: Tab; choices: Choice[] }) {
       <Pressable
         onPress={() => setOpen(true)}
         accessibilityRole="button"
-        accessibilityLabel={`${tab.label}: 일자리 또는 알바 고르기`}
+        accessibilityLabel={`${tab.label}: 공공일자리 또는 알바 고르기`}
         style={({ pressed }) => [styles.cell, pressed && styles.pressed]}>
         <Icon name={tab.icon} size={22} color={color} strokeWidth={focused ? 2.1 : 1.7} />
         <ThemedText type={focused ? 'smallBold' : 'small'} style={[styles.label, { color }]}>
