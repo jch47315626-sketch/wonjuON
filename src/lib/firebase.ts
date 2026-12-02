@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import { getFirestore, type Firestore } from 'firebase/firestore';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 
 /**
  * Firebase 웹 앱 설정 (Firebase 콘솔 > 프로젝트 설정 > 내 앱).
@@ -26,4 +27,16 @@ export function getDb(): Firestore | null {
     db = getFirestore(app);
   }
   return db;
+}
+
+let storage: FirebaseStorage | null = null;
+
+/** 사진 저장소 (사장님이 올린 맛집 사진). 설정이 없으면 null */
+export function getPhotoStorage(): FirebaseStorage | null {
+  if (!firebaseConfig.projectId) return null;
+  if (!storage) {
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    storage = getStorage(app);
+  }
+  return storage;
 }

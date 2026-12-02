@@ -1,3 +1,13 @@
+/** 사진 한 장 (관광공사 사진은 공공누리 유형을 함께 둠) */
+export type Photo = {
+  url: string;
+  /** 공공누리 유형 (Type1, Type3) */
+  license?: string;
+  caption?: string;
+  /** 출처가 가게 정보 출처와 다를 때 (예: "사장님 제공") */
+  source?: string;
+};
+
 /** 맛집 한 곳. TourAPI 음식점 정보, 나중에는 운영자가 직접 고른 곳도 같은 형태로 저장. */
 export type Restaurant = {
   id: string;
@@ -23,6 +33,24 @@ export type Restaurant = {
   imageUrl?: string;
   /** 공공누리 유형 (Type1: 출처표시, Type3: 출처표시+변경금지) */
   imageLicense?: string;
+  /** 가게·음식 사진 여러 장 (첫 장은 imageUrl 과 같음). 2장 이상일 때만 있음 */
+  photos?: Photo[];
+  /** 메뉴판·메뉴 사진 */
+  menuPhotos?: Photo[];
+  /** 가게 소개 글 */
+  overview?: string;
+  homepage?: string;
+  /** 좌석 수 */
+  seats?: string;
+  /** 포장 */
+  takeout?: string;
+  /** 예약 안내 */
+  reservation?: string;
+  /** 어린이 놀이방 */
+  kids?: string;
+  smoking?: string;
+  /** 카드 결제 */
+  cards?: string;
   lat?: number;
   lng?: number;
   /** 정보 출처 표시용 */
