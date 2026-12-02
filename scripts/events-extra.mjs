@@ -2,8 +2,8 @@
  * TourAPI 말고 원주 행사를 더 모으는 곳 두 군데와, 여러 출처를 하나로 합치는 함수.
  *
  * 1) 원주시청 '주요 문화행사' 달력 (www.wonju.go.kr/www/selectCtyhllCldrList.do?key=213)
- *    백운아트홀 공연, 시립예술단, 시 주최 문화행사. 공공누리 제1유형(출처표시) → 사진도 씀.
- *    robots.txt 는 /www/ 를 허용합니다.
+ *    백운아트홀 공연, 시립예술단, 시 주최 문화행사. 공공누리 제1유형(출처표시).
+ *    robots.txt 는 /www/ 를 허용하고 사진이 있는 /DATA/ 는 막아서, 사진은 쓰지 않고 글만 읽습니다.
  * 2) 원주문화재단 '공연·전시·행사' (www.wcf.or.kr/perform/concert/index.php)
  *    재단 행사와 지역 단체가 직접 올린 공연·전시·축제. robots.txt 없음.
  *    포스터는 올린 단체 저작물이라 사진은 쓰지 않고, 사실 정보(이름·기간·장소·요금·문의)와 원문 링크만 씁니다.
@@ -26,7 +26,8 @@ export function text(html) {
   return (html ?? '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/p>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+    // 진짜 HTML 태그만 지움 ('<환희의 송가>' 같은 한글 꺾쇠 제목은 남김)
+    .replace(/<\/?[a-zA-Z!][^>]*>/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m)
@@ -82,7 +83,7 @@ export function parseCityList(html) {
   for (let i = 1; i < parts.length; i++) {
     const before = parts[i - 1].slice(-600);
     const li = parts[i];
-    const link = li.match(/ctyhllCldrView\.do\?[^"]*ctyhllCldrNo=(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/);
+    const link = li.match(/href="\.?\/?(ctyhllCldrView\.do\?[^"]*ctyhllCldrNo=(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/);
     const period = li.match(/(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
     if (!link || !period) continue;
     const fields = {};
@@ -91,9 +92,11 @@ export function parseCityList(html) {
     }
     const thumb = before.match(/<div class="image">\s*<img src="([^"]+)"[^>]*>\s*<\/div>\s*$/);
     out.push({
-      no: link[1],
+      no: link[2],
+      // 목록에 있는 상세 주소 그대로 (파라미터가 빠지면 사이트가 500 을 줌)
+      href: link[1].replace(/&amp;/g, '&'),
       badge: text(li.match(/p-badge[^>]*>([^<]*)</)?.[1]),
-      title: text(link[2]),
+      title: text(link[3]),
       startDate: period[1],
       endDate: period[2],
       place: fields['장소'] ?? '',
@@ -114,8 +117,6 @@ export function parseCityView(html) {
   return { fields, image: image?.[1], body: body ? text(body[1]) : '' };
 }
 
-const absCity = (src) => (src ? new URL(src.replace(/\/\/+/g, '/'), CITY).href : undefined);
-
 /** 원주시청 '주요 문화행사' 달력에서 from~to 기간 행사를 모읍니다. */
 export async function fetchCityEvents({ from = kstDay(-180), to = kstDay(365), log = console.log } = {}) {
   const rows = [];
@@ -135,14 +136,13 @@ export async function fetchCityEvents({ from = kstDay(-180), to = kstDay(365), l
     const url = `${CITY}/www/ctyhllCldrView.do?key=213&ctyhllCldrNo=${r.no}`;
     let view = { fields: {}, image: undefined, body: '' };
     try {
-      view = parseCityView(await get(url, 'ctyhllCldr'));
+      view = parseCityView(await get(`${CITY}/www/${r.href}`, 'detail_screen_box'));
     } catch (e) {
       log(`시청 행사 상세 건너뜀: ${e.message}`);
     }
     await sleep(600);
     const f = view.fields;
     const overview = view.body && view.body !== r.title ? view.body.slice(0, 600) : undefined;
-    const imageUrl = absCity(view.image ?? r.thumb);
     events.push({
       id: `city-${r.no}`,
       title: r.title,
@@ -156,8 +156,6 @@ export async function fetchCityEvents({ from = kstDay(-180), to = kstDay(365), l
       tel: orUndefined(f['문의']),
       target: orUndefined(f['대상']),
       overview,
-      imageUrl,
-      imageLicense: imageUrl ? 'Type1' : undefined,
       url,
       source: CITY_SOURCE,
       sourceId: r.no,
