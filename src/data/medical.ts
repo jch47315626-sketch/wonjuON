@@ -36,6 +36,7 @@ export const DEPT_CHOICES = [
   '소아청소년과',
   '이비인후과',
   '피부과',
+  '피부미용',
   '정형외과',
   '외과',
   '산부인과',
@@ -58,6 +59,11 @@ export function hasDept(p: MedicalPlace, d: DeptChoice): boolean {
   if (d === '전체') return true;
   if (d === '치과') return /치과/.test(p.type ?? '');
   if (d === '한의원') return /한방|한의/.test(p.type ?? '');
+  const derm = !!p.depts?.includes('피부과');
+  // 피부과 = 피부과 전문의가 있는 곳 (전문의 정보가 아직 없으면 피부과 진료과목이 있는 곳 모두)
+  if (d === '피부과') return derm && (p.dermSpecialists == null || p.dermSpecialists > 0);
+  // 피부미용 = 진료과목엔 피부과가 있지만 피부과 전문의가 없는 곳 (시술 위주일 가능성이 큼)
+  if (d === '피부미용') return derm && p.dermSpecialists === 0;
   return !!p.depts?.includes(d);
 }
 

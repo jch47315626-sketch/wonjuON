@@ -41,10 +41,8 @@ export default function MedicalScreen() {
   const [kind, setKind] = useState<Kind>('약국');
   const [openOnly, setOpenOnly] = useState(true);
   const [dept, setDept] = useState<DeptChoice>('전체');
-  const [dermOnly, setDermOnly] = useState(true);
-  // 피부과 전문의 정보(심평원)가 들어와 있을 때만 '전문의 있는 곳만'을 써요
+  // 피부과 전문의 정보(심평원)가 들어와 있는지
   const hasDermInfo = clinics.some((c) => c.dermSpecialists != null);
-  const dermFilter = kind === '병원·의원' && dept === '피부과' && hasDermInfo && dermOnly;
   const [more, setMore] = useState(false);
   const now = new Date();
   const holiday = isHoliday(todayIso(now));
@@ -54,8 +52,7 @@ export default function MedicalScreen() {
     const filtered = src.filter(
       (p) =>
         (kind === '응급실' || !openOnly || isOpenNow(p)) &&
-        (kind !== '병원·의원' || hasDept(p, dept)) &&
-        (!dermFilter || (p.dermSpecialists ?? 0) > 0),
+        (kind !== '병원·의원' || hasDept(p, dept)),
     );
     const dist = (p: MedicalPlace) =>
       here && p.lat != null && p.lng != null ? distanceKm(here, { lat: p.lat, lng: p.lng }) : null;
@@ -64,7 +61,7 @@ export default function MedicalScreen() {
       .sort((a, b) =>
         a.km != null && b.km != null ? a.km - b.km : a.p.name.localeCompare(b.p.name, 'ko'),
       );
-  }, [kind, openOnly, dept, dermFilter, pharmacies, clinics, ers, here]);
+  }, [kind, openOnly, dept, pharmacies, clinics, ers, here]);
 
   const shown = more ? list : list.slice(0, SHOW);
   const empty = pharmacies.length + clinics.length + ers.length === 0;
@@ -94,27 +91,15 @@ export default function MedicalScreen() {
         </>
       ) : null}
 
-      {kind === '병원·의원' && dept === '피부과' ? (
+      {kind === '병원·의원' && (dept === '피부과' || dept === '피부미용') ? (
         <View style={[styles.notice, { backgroundColor: theme.accentSoft }]}>
-          {hasDermInfo ? (
-            <>
-              <ToolButton
-                label={dermOnly ? '피부과 전문의 있는 곳만' : '피부과 진료하는 곳 모두'}
-                active={dermOnly}
-                onPress={() => setDermOnly((v) => !v)}
-              />
-              <ThemedText type="small" style={styles.dermText}>
-                건강보험심사평가원에 피부과 전문의가 등록된 곳만 보여 드려요. 진료과목에 피부과만
-                적힌 곳은 미용 시술 위주일 수 있어요. 전문의가 있어도 미용을 주로 하는 곳이 있으니,
-                진료 전에 전화로 &quot;피부 질환 진료(건강보험)&quot;가 되는지 물어보세요.
-              </ThemedText>
-            </>
-          ) : (
-            <ThemedText type="small">
-              피부과 전문의 정보를 준비하고 있어요. 지금은 진료과목에 피부과가 있는 곳을 모두 보여
-              드려요.
-            </ThemedText>
-          )}
+          <ThemedText type="small" style={styles.dermText}>
+            {!hasDermInfo
+              ? '피부과 전문의 정보를 준비하고 있어요. 지금은 진료과목에 피부과가 있는 곳을 모두 피부과로 보여 드려요.'
+              : dept === '피부과'
+                ? '건강보험심사평가원에 피부과 전문의가 등록된 곳이에요. 아토피·여드름·습진 같은 피부 질환은 여기로 가세요. 전문의가 있어도 미용 위주인 곳이 있으니, 전화로 "건강보험 피부 진료"가 되는지 물어보면 확실해요.'
+                : '진료과목에 피부과가 있지만 피부과 전문의는 없는 곳이에요. 레이저·보톡스 같은 미용 시술 위주인 곳이 많아요.'}
+          </ThemedText>
         </View>
       ) : null}
 
@@ -338,7 +323,6 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.one,
   },
   dermText: {
-    marginTop: Spacing.two,
     lineHeight: 21,
   },
   pad: {
