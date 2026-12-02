@@ -123,6 +123,30 @@ service cloud.firestore {
                     && request.resource.data.status == 'pending'
                     && request.resource.data.createdAt == request.time;
     }
+    // 사장님이 올린 맛집 사진·메뉴·영상. 확인 대기(pending)로만 올릴 수 있고,
+    // 운영자가 가게에 전화로 확인한 뒤 콘솔에서 open 으로 바꾼 것만 읽을 수 있어요.
+    // 연락처(contact)는 앱이 쓰지 않아요.
+    match /restaurant_extras/{id} {
+      allow read: if resource.data.status == 'open';
+      allow update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['restaurantId', 'name', 'photos', 'menus', 'video', 'contact', 'status', 'createdAt'])
+                    && request.resource.data.restaurantId is string
+                    && request.resource.data.restaurantId.matches('^[A-Za-z0-9_-]{1,64}$')
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 60
+                    && request.resource.data.photos is list
+                    && request.resource.data.photos.size() <= 5
+                    && (!('menus' in request.resource.data)
+                        || (request.resource.data.menus is string && request.resource.data.menus.size() <= 1000))
+                    && (!('video' in request.resource.data)
+                        || (request.resource.data.video is string
+                            && request.resource.data.video.matches('^https://(www[.]|m[.])?(youtube[.]com|youtu[.]be)/.{1,180}$')))
+                    && request.resource.data.contact is string
+                    && request.resource.data.contact.size() >= 8 && request.resource.data.contact.size() <= 20
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.createdAt == request.time;
+    }
     match /summaries/{docId} {
       allow read: if true;
       allow write: if false;

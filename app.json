@@ -46,7 +46,15 @@
           "locationWhenInUsePermission": "가까운 업체를 먼저 보여주려고 지금 위치를 써요. 위치는 휴대폰 안에서만 쓰고 저장하지 않아요."
         }
       ],
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "사장님이 가게 사진을 올릴 때 사진 앨범에서 고르려고 써요.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

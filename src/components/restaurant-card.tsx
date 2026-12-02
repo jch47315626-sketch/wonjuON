@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -11,6 +12,7 @@ import { PhotoCard } from '@/components/photo-card';
 import { PhotoCredit, photoCreditText } from '@/components/photo-credit';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { useRestaurantExtra, type RestaurantExtra } from '@/data/restaurant-extras';
 import { useTheme } from '@/hooks/use-theme';
 import type { Photo, Restaurant } from '@/types';
 
@@ -19,10 +21,11 @@ const where = (r: Restaurant) => (r.dong === '원주시' ? r.category : `${r.cat
 /** 맛집 카드: 사진 위, 이름·분류 아래. 누르면 주소·전화·영업시간이 아래에서 올라와요. */
 export function RestaurantCard({ item }: { item: Restaurant }) {
   const [open, setOpen] = useState(false);
+  const extra = useRestaurantExtra(item.id);
   return (
     <>
       <PhotoCard
-        uri={item.imageUrl}
+        uri={item.imageUrl ?? extra?.photos[0]}
         cover={item.category === '카페·찻집' ? '카페' : '맛집'}
         title={item.name}
         meta={item.mainMenu ? `${where(item)} · ${item.mainMenu}` : where(item)}
@@ -31,17 +34,19 @@ export function RestaurantCard({ item }: { item: Restaurant }) {
         onPress={() => setOpen(true)}
         accessibilityHint="주소와 전화번호를 봐요"
       />
-      <RestaurantSheet item={item} visible={open} onClose={() => setOpen(false)} />
+      <RestaurantSheet item={item} extra={extra} visible={open} onClose={() => setOpen(false)} />
     </>
   );
 }
 
 function RestaurantSheet({
   item,
+  extra,
   visible,
   onClose,
 }: {
   item: Restaurant;
+  extra?: RestaurantExtra;
   visible: boolean;
   onClose: () => void;
 }) {
@@ -60,8 +65,11 @@ function RestaurantSheet({
     ['흡연', item.smoking],
     ['카드', item.cards],
   ];
-  const photos: Photo[] =
-    item.photos ?? (item.imageUrl ? [{ url: item.imageUrl, license: item.imageLicense }] : []);
+  // 사장님이 올린 사진을 먼저, 그다음 관광공사 사진
+  const photos: Photo[] = [
+    ...(extra?.photos ?? []).map((url) => ({ url, source: '사장님 제공' })),
+    ...(item.photos ?? (item.imageUrl ? [{ url: item.imageUrl, license: item.imageLicense }] : [])),
+  ];
   // 검색어에 '원주'를 붙여 같은 이름의 다른 지역 가게가 덜 나오게
   const q = encodeURIComponent(`원주 ${item.name}`);
   const links: [string, string][] = [
@@ -69,6 +77,7 @@ function RestaurantSheet({
     ['네이버에서 후기 찾아보기', `https://search.naver.com/search.naver?query=${q}`],
   ];
   if (item.homepage) links.unshift(['가게 홈페이지', item.homepage]);
+  if (extra?.video) links.unshift(['가게 영상 보기 (사장님 제공)', extra.video]);
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="닫기" />
@@ -104,7 +113,7 @@ function RestaurantSheet({
                 {item.overview}
               </ThemedText>
             ) : null}
-            <MenuSection item={item} />
+            <MenuSection item={item} ownerMenus={extra?.menus} />
             {rows
               .filter(([, v]) => v)
               .map(([k, v]) => (
@@ -130,7 +139,13 @@ function RestaurantSheet({
                   accessibilityRole="link"
                   style={({ pressed }) => [styles.link, pressed && { opacity: 0.6 }]}>
                   <Icon
-                    name={label === '가게 홈페이지' ? 'house' : 'search'}
+                    name={
+                      label === '가게 홈페이지'
+                        ? 'house'
+                        : label.startsWith('가게 영상')
+                          ? 'ticket'
+                          : 'search'
+                    }
                     size={18}
                     color={theme.accent}
                   />
@@ -140,6 +155,22 @@ function RestaurantSheet({
                   <Icon name="chevron-right" size={16} color={theme.textSecondary} />
                 </Pressable>
               ))}
+              <Pressable
+                onPress={() => {
+                  onClose();
+                  router.push({
+                    pathname: '/restaurant-owner',
+                    params: { id: item.id, name: item.name },
+                  });
+                }}
+                accessibilityRole="link"
+                style={({ pressed }) => [styles.link, pressed && { opacity: 0.6 }]}>
+                <Icon name="plus" size={18} color={theme.textSecondary} />
+                <ThemedText type="small" themeColor="textSecondary" style={{ flex: 1 }}>
+                  사장님이세요? 가게 사진·메뉴·영상 올리기
+                </ThemedText>
+                <Icon name="chevron-right" size={16} color={theme.textSecondary} />
+              </Pressable>
             </View>
             <ThemedText type="small" themeColor="textSecondary" style={styles.source}>
               출처 {item.source}
@@ -153,10 +184,10 @@ function RestaurantSheet({
 }
 
 /** 메뉴: 대표 메뉴, 그 밖의 메뉴 글, 메뉴 사진 (있는 것만) */
-function MenuSection({ item }: { item: Restaurant }) {
+function MenuSection({ item, ownerMenus }: { item: Restaurant; ownerMenus?: string }) {
   const theme = useTheme();
   const menus = item.menus && item.menus !== item.mainMenu ? item.menus : undefined;
-  if (!item.mainMenu && !menus && !item.menuPhotos?.length) return null;
+  if (!item.mainMenu && !menus && !ownerMenus && !item.menuPhotos?.length) return null;
   return (
     <View style={[styles.menu, { borderTopColor: theme.border }]}>
       <ThemedText style={styles.menuTitle}>메뉴</ThemedText>
@@ -166,7 +197,14 @@ function MenuSection({ item }: { item: Restaurant }) {
           {item.mainMenu}
         </ThemedText>
       ) : null}
-      {menus ? (
+      {ownerMenus ? (
+        <View style={[styles.ownerMenu, { backgroundColor: theme.accentSoft }]}>
+          <ThemedText type="smallBold" style={{ color: theme.accent }}>
+            사장님이 올린 메뉴
+          </ThemedText>
+          <ThemedText type="small">{ownerMenus}</ThemedText>
+        </View>
+      ) : menus ? (
         <ThemedText type="small" themeColor="textSecondary">
           {menus}
         </ThemedText>
@@ -208,9 +246,7 @@ function PhotoPager({ photos, source, label }: { photos: Photo[]; source: string
         onMomentumScrollEnd={(e) =>
           width > 0 && setIndex(Math.round(e.nativeEvent.contentOffset.x / width))
         }
-        onScroll={(e) =>
-          width > 0 && setIndex(Math.round(e.nativeEvent.contentOffset.x / width))
-        }
+        onScroll={(e) => width > 0 && setIndex(Math.round(e.nativeEvent.contentOffset.x / width))}
         scrollEventThrottle={100}>
         {photos.map((p, i) => (
           <Image
@@ -229,7 +265,7 @@ function PhotoPager({ photos, source, label }: { photos: Photo[]; source: string
           </ThemedText>
         </View>
       ) : null}
-      <PhotoCredit source={source} license={now.license} />
+      <PhotoCredit source={now.source ?? source} license={now.license} />
     </View>
   );
 }
@@ -249,6 +285,12 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: 700,
     marginBottom: 2,
+  },
+  ownerMenu: {
+    borderRadius: 10,
+    padding: Spacing.three,
+    gap: 2,
+    marginTop: Spacing.one,
   },
   menuRail: {
     marginTop: Spacing.two,

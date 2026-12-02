@@ -4,6 +4,8 @@ export type Photo = {
   /** 공공누리 유형 (Type1, Type3) */
   license?: string;
   caption?: string;
+  /** 출처가 가게 정보 출처와 다를 때 (예: "사장님 제공") */
+  source?: string;
 };
 
 /** 맛집 한 곳. TourAPI 음식점 정보, 나중에는 운영자가 직접 고른 곳도 같은 형태로 저장. */
