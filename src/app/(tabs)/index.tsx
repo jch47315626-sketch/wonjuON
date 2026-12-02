@@ -18,7 +18,8 @@ import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
-import { ServiceGrid } from '@/components/service-grid';
+import { HOME_SERVICES, ServiceGrid } from '@/components/service-grid';
+import { TodayCard } from '@/components/today-card';
 import { useTheme } from '@/hooks/use-theme';
 import { splitEvents, todayIso } from '@/utils/date';
 
@@ -63,8 +64,9 @@ export default function HomeScreen() {
           </View>
         </View>
       }>
+      <TodayCard />
       <SearchBoxLink />
-      <ServiceGrid />
+      <ServiceGrid items={HOME_SERVICES} />
       <SectionGap />
       <SectionTitle title="지금 원주 이슈" />
       {issues.length === 0 ? (

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icon-paths';
@@ -8,19 +8,56 @@ import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ServiceGrid } from '@/components/service-grid';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { rescheduleAllDeadlines } from '@/data/saved';
+import { settingsStore, useSettings } from '@/data/settings';
+import { syncTrashAlerts } from '@/lib/notify';
 import { useTheme } from '@/hooks/use-theme';
 
 const SOURCES =
-  '맛집·행사: 한국관광공사 TourAPI\n시청 소식: 원주시청 홈페이지\n뉴스: 네이버 뉴스 검색\n부동산: 국토교통부 아파트 매매 실거래가\n일자리: 나라일터·노인일자리 여기·원주시청';
+  '맛집·행사: 한국관광공사 TourAPI\n시청 소식: 원주시청 홈페이지\n뉴스: 네이버 뉴스 검색\n날씨: 기상청 단기예보\n미세먼지: 한국환경공단 에어코리아\n약국·병원·응급실: 국립중앙의료원\n쓰레기 배출: 전국생활쓰레기배출정보(원주시)\n부동산: 국토교통부 아파트 매매 실거래가\n일자리: 나라일터·노인일자리 여기·원주시청';
 
 /** 전체 탭: 원주ON 서비스를 한눈에 + 저장한 곳·정보 출처 */
 export default function MoreScreen() {
   const router = useRouter();
   const [showSources, setShowSources] = useState(false);
+  const settings = useSettings();
   return (
     <Screen title="전체" subtitle="원주ON 서비스를 모두 모았어요">
       <SectionTitle title="원주 생활" />
       <ServiceGrid />
+      <SectionGap />
+      <SectionTitle title="편하게 보기" />
+      <Toggle
+        icon="type"
+        label="글씨 크게"
+        hint="앱의 모든 글씨를 크게 보여 줘요"
+        value={settings.bigText}
+        onChange={(v) => settingsStore.set((s) => ({ ...s, bigText: v }))}
+      />
+      {Platform.OS === 'web' ? null : (
+        <>
+          <Toggle
+            icon="trash-2"
+            label="쓰레기 내놓는 날 알림"
+            hint="내놓는 날 저녁 6시 30분에 알려 줘요 (토요일·공휴일 전날은 빼고)"
+            value={settings.trashAlert}
+            onChange={(v) => {
+              settingsStore.set((s) => ({ ...s, trashAlert: v }));
+              syncTrashAlerts(v);
+            }}
+          />
+          <Toggle
+            icon="bell"
+            label="저장한 공고 마감 알림"
+            hint="저장한 일자리·알바 마감 하루 전 아침 9시에 알려 줘요"
+            value={settings.deadlineAlert}
+            onChange={(v) => {
+              settingsStore.set((s) => ({ ...s, deadlineAlert: v }));
+              rescheduleAllDeadlines(v);
+            }}
+          />
+        </>
+      )}
       <SectionGap />
       <SectionTitle title="나의 원주ON" />
       <Row icon="bookmark" label="저장한 곳" onPress={() => router.push('/saved')} />
@@ -36,6 +73,47 @@ export default function MoreScreen() {
         </ThemedText>
       ) : null}
     </Screen>
+  );
+}
+
+function Toggle({
+  icon,
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  icon: IconName;
+  label: string;
+  hint: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={() => onChange(!value)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: value }}
+      accessibilityHint={hint}
+      style={({ pressed }) => [
+        styles.row,
+        pressed && { backgroundColor: theme.backgroundElement },
+      ]}>
+      <Icon name={icon} size={22} color={theme.text} />
+      <View style={styles.toggleText}>
+        <ThemedText style={styles.rowLabel}>{label}</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          {hint}
+        </ThemedText>
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ true: theme.accent, false: theme.border }}
+        thumbColor="#FFFFFF"
+      />
+    </Pressable>
   );
 }
 
@@ -80,6 +158,14 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: 600,
+  },
+  rowLabel: {
+    fontSize: 16,
+    fontWeight: 600,
+  },
+  toggleText: {
+    flex: 1,
+    gap: 2,
   },
   rotated: {
     transform: [{ rotate: '90deg' }],

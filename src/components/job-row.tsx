@@ -1,6 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
 import { StyleSheet, View } from 'react-native';
 
+import { SaveIcon } from '@/components/action-buttons';
 import { Badge } from '@/components/badge';
 import { ListRow } from '@/components/list-row';
 import { ThemedText } from '@/components/themed-text';
@@ -51,6 +52,7 @@ export function JobRow({ job, last }: { job: Job; last?: boolean }) {
             {job.deadline ? `~${formatDay(job.deadline)}` : (job.deadlineText ?? '상시')}
           </ThemedText>
         )}
+        <SaveIcon entry={{ kind: 'job', id: job.id, item: job }} />
       </View>
     </ListRow>
   );
@@ -78,6 +80,8 @@ const styles = StyleSheet.create({
   },
   right: {
     alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 8,
     paddingTop: 2,
     maxWidth: 92,
   },

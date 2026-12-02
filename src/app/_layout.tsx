@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { appFontFiles } from '@/constants/fonts';
+import { settingsStore } from '@/data/settings';
+import { syncTrashAlerts } from '@/lib/notify';
 
 // 글꼴을 다 불러올 때까지 시작 화면을 유지
 SplashScreen.preventAutoHideAsync();
@@ -18,6 +20,13 @@ export default function RootLayout() {
     if (fontsLoaded || fontError) SplashScreen.hideAsync();
   }, [fontsLoaded, fontError]);
 
+  // 쓰레기 알림은 2주치만 예약해 두니, 앱을 열 때마다 앞으로 2주를 다시 채워요
+  useEffect(() => {
+    settingsStore.ready.then(() => {
+      if (settingsStore.get().trashAlert) syncTrashAlerts(true);
+    });
+  }, []);
+
   // 글꼴을 못 불러와도(fontError) 기본 글꼴로 앱은 띄움
   if (!fontsLoaded && !fontError) return null;
 
@@ -27,7 +36,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="saved" options={{ title: '저장한 곳' }} />
         {/* 전체 탭·홈 바로가기에서 여는 화면: 제목과 뒤로 버튼은 화면 안(Screen)에서 그려요 */}
-        {['restaurants', 'events', 'deals', 'realestate', 'support'].map((name) => (
+        {['restaurants', 'events', 'deals', 'realestate', 'support', 'medical'].map((name) => (
           <Stack.Screen key={name} name={name} options={{ headerShown: false }} />
         ))}
       </Stack>
