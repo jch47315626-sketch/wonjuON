@@ -7,7 +7,16 @@ import { ThemedText } from '@/components/themed-text';
 import { Thumb } from '@/components/thumb';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import type { CoverKind } from '@/components/cover-art';
 import type { Business } from '@/types';
+
+/** 업종별 그림 (사진이 없을 때) */
+function artFor(b: Business): CoverKind {
+  if (b.category === '음식점') return '맛집';
+  if (b.category === '카페') return '카페';
+  if (b.category === '병원·약국') return '병원·약국';
+  return '업체';
+}
 
 type Props = {
   item: Business;
@@ -25,7 +34,11 @@ type Props = {
 export function BusinessCard({ item, matched, distance, query, last }: Props) {
   const theme = useTheme();
   const [reporting, setReporting] = useState(false);
-  const where = [item.category, item.dong !== '원주시' && item.dong, distance != null && formatKm(distance)]
+  const where = [
+    item.category,
+    item.dong !== '원주시' && item.dong,
+    distance != null && formatKm(distance),
+  ]
     .filter(Boolean)
     .join(' · ');
   // 맞는 키워드를 앞으로, 최대 6개
@@ -36,7 +49,7 @@ export function BusinessCard({ item, matched, distance, query, last }: Props) {
   return (
     <View>
       <ListRow last={last}>
-        <Thumb uri={item.imageUrl} fallback="briefcase" label={item.name} size={64} />
+        <Thumb uri={item.imageUrl} art={artFor(item)} label={item.name} size={64} />
         <View style={styles.body}>
           <ThemedText type="small" themeColor="textSecondary">
             {where}

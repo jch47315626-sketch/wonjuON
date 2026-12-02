@@ -5,6 +5,7 @@ import { SaveIcon } from '@/components/action-buttons';
 import { Badge } from '@/components/badge';
 import { ListRow } from '@/components/list-row';
 import { ThemedText } from '@/components/themed-text';
+import { Thumb } from '@/components/thumb';
 import { daysLeft, jobSourceLabel, SOON_DAYS } from '@/data/jobs';
 import { useTheme } from '@/hooks/use-theme';
 import type { Job } from '@/types';
@@ -22,6 +23,7 @@ export function JobRow({ job, last }: { job: Job; last?: boolean }) {
       role="link"
       accessibilityHint="공고 원문을 열어요"
       onPress={() => WebBrowser.openBrowserAsync(job.url)}>
+      <Thumb art={job.id.startsWith('gojobs-') ? '일자리' : '모집·채용'} label={job.title} size={56} />
       <View style={styles.body}>
         <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
           {job.company}

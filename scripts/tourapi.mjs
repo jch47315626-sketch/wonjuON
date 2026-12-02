@@ -71,6 +71,59 @@ const clean = (s) =>
 
 const orUndefined = (s) => (s ? s : undefined);
 
+/** TourAPI homepage 칸은 <a href="..."> 태그로 옴 → 주소만 */
+const linkOf = (s) => (s ?? '').match(/https?:\/\/[^"'<>\s]+/)?.[0];
+
+/**
+ * 목록에 대표 사진(firstimage)이 없을 때, 그 장소에 따로 올라온 사진(detailImage2)을 한 장 찾아봄.
+ * 없거나 실패하면 빈 값 → 앱에서 분류 그림을 대신 보여줌.
+ */
+async function photoOf(key, it) {
+  if (it.firstimage) return { url: it.firstimage, license: orUndefined(it.cpyrhtDivCd) };
+  try {
+    const [img] = await call(key, 'detailImage2', {
+      contentId: it.contentid,
+      imageYN: 'Y',
+      numOfRows: '1',
+      pageNo: '1',
+    });
+    if (img?.originimgurl) {
+      return { url: img.originimgurl, license: orUndefined(img.cpyrhtDivCd) };
+    }
+  } catch (e) {
+    console.warn(`사진 찾기 실패 (${it.contentid}): ${e.message}`);
+  }
+  return {};
+}
+
+/**
+ * 그 장소에 올라온 사진 여러 장 (detailImage2).
+ * menu=true 면 음식 메뉴 사진(imageYN=N), 아니면 가게·음식 사진(imageYN=Y). 실패하면 빈 목록.
+ */
+async function photosOf(key, contentId, { menu = false, max = 8 } = {}) {
+  try {
+    const items = await call(key, 'detailImage2', {
+      contentId,
+      imageYN: menu ? 'N' : 'Y',
+      numOfRows: String(max),
+      pageNo: '1',
+    });
+    return (Array.isArray(items) ? items : [items])
+      .filter((img) => img?.originimgurl)
+      .map((img) => ({
+        url: img.originimgurl,
+        license: orUndefined(img.cpyrhtDivCd),
+        caption: orUndefined(clean(img.imgname)),
+      }));
+  } catch (e) {
+    console.warn(`사진 목록 실패 (${contentId}): ${e.message}`);
+    return [];
+  }
+}
+
+/** "Y"/"가능"/"있음" 같은 값을 짧은 글로 (없으면 undefined) */
+const yesText = (s) => orUndefined(clean(s));
+
 function startDateParam() {
   const d = new Date(Date.now() - LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
   return d.toISOString().slice(0, 10).replaceAll('-', '');
@@ -90,6 +143,7 @@ export async function fetchWonjuEvents(key) {
   for (const it of list) {
     const [intro] = await call(key, 'detailIntro2', { contentId: it.contentid, contentTypeId: '15' });
     const [common] = await call(key, 'detailCommon2', { contentId: it.contentid });
+    const photo = await photoOf(key, it);
     events.push({
       id: `tour-${it.contentid}`,
       title: clean(it.title),
@@ -103,9 +157,9 @@ export async function fetchWonjuEvents(key) {
       host: orUndefined(clean(intro?.sponsor1)),
       tel: orUndefined(clean(it.tel)),
       overview: orUndefined(clean(common?.overview)),
-      imageUrl: orUndefined(it.firstimage),
+      imageUrl: photo.url,
       // 공공누리 유형 (Type1: 출처표시, Type3: 출처표시+변경금지)
-      imageLicense: orUndefined(it.cpyrhtDivCd),
+      imageLicense: photo.license,
       lat: it.mapy ? Number(it.mapy) : undefined,
       lng: it.mapx ? Number(it.mapx) : undefined,
       source: SOURCE,
@@ -148,6 +202,17 @@ export async function fetchWonjuRestaurants(key) {
   for (const it of list) {
     const [intro] = await call(key, 'detailIntro2', { contentId: it.contentid, contentTypeId: '39' });
     const address = clean(it.addr1);
+    const [common] = await call(key, 'detailCommon2', { contentId: it.contentid });
+    // 가게·음식 사진 여러 장 + 메뉴판·메뉴 사진. 대표 사진을 맨 앞에 두고 같은 주소는 뺌.
+    const more = await photosOf(key, it.contentid);
+    const menuPhotos = await photosOf(key, it.contentid, { menu: true });
+    const first = it.firstimage
+      ? [{ url: it.firstimage, license: orUndefined(it.cpyrhtDivCd) }]
+      : [];
+    const photos = [...first, ...more].filter(
+      (p, i, arr) => arr.findIndex((q) => q.url === p.url) === i,
+    );
+    const photo = photos[0] ?? {};
     restaurants.push({
       id: `tour-${it.contentid}`,
       name: clean(it.title),
@@ -161,8 +226,18 @@ export async function fetchWonjuRestaurants(key) {
       parking: orUndefined(clean(intro?.parkingfood)),
       phone: orUndefined(clean(intro?.infocenterfood) || clean(it.tel)),
       badges: it.lclsSystm3 === 'FD010200' ? ['모범음식점'] : [],
-      imageUrl: orUndefined(it.firstimage),
-      imageLicense: orUndefined(it.cpyrhtDivCd),
+      imageUrl: photo.url,
+      imageLicense: photo.license,
+      photos: photos.length > 1 ? photos : undefined,
+      menuPhotos: menuPhotos.length > 0 ? menuPhotos : undefined,
+      overview: orUndefined(clean(common?.overview)),
+      homepage: orUndefined(linkOf(common?.homepage)),
+      seats: yesText(intro?.seat),
+      takeout: yesText(intro?.packing),
+      reservation: yesText(intro?.reservationfood),
+      kids: intro?.kidsfacility === '1' ? '있음' : undefined,
+      smoking: yesText(intro?.smoking),
+      cards: yesText(intro?.chkcreditcardfood),
       lat: it.mapy ? Number(it.mapy) : undefined,
       lng: it.mapx ? Number(it.mapx) : undefined,
       source: SOURCE,

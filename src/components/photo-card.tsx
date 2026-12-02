@@ -48,7 +48,7 @@ export function PhotoCard({
       style={({ pressed }) => [{ width }, dimmed && styles.dimmed, pressed && styles.pressed]}>
       <View
         style={[styles.photo, { aspectRatio: aspect, backgroundColor: theme.backgroundElement }]}>
-        <CoverArt kind={cover} />
+        <CoverArt kind={cover} zoom={aspect <= 1} />
         {uri ? (
           <Image
             source={uri}

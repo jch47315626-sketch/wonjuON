@@ -7,6 +7,7 @@ import { ChipRow } from '@/components/chip-row';
 import { Icon } from '@/components/icon';
 import { Screen, SectionGap } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Thumb } from '@/components/thumb';
 import { Radius, Spacing } from '@/constants/theme';
 import { useAlbaPosts } from '@/data/alba';
 import { useTheme } from '@/hooks/use-theme';
@@ -37,6 +38,7 @@ export default function AlbaScreen() {
         <SectionGap />
         {shown.length === 0 ? (
           <View style={styles.empty}>
+            <Thumb art="알바" label="동네 알바" size={120} />
             <ThemedText style={styles.emptyTitle}>
               {loading ? '알바 공고를 불러오는 중이에요' : '아직 올라온 알바가 없어요'}
             </ThemedText>
