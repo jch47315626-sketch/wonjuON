@@ -30,11 +30,11 @@ export type Restaurant = {
   sourceId?: string;
 };
 
-/** 축제·공연·행사 하나. 한국관광공사 TourAPI 분류(EV01~03)를 따름. */
+/** 축제·공연·전시·행사 하나. TourAPI·원주시청 문화행사 달력·원주문화재단에서 모아 합침. */
 export type EventItem = {
   id: string;
   title: string;
-  category: '축제' | '공연' | '행사';
+  category: '축제' | '공연' | '전시' | '행사';
   /** YYYY-MM-DD */
   startDate: string;
   /** YYYY-MM-DD */
@@ -54,6 +54,12 @@ export type EventItem = {
   lng?: number;
   source: string;
   sourceId?: string;
+  /** 관람 대상·등급 (예: "8세 이상") */
+  target?: string;
+  /** 원문 주소 (시청·문화재단 행사) */
+  url?: string;
+  /** 같은 행사를 함께 알려 준 다른 출처 */
+  alsoFrom?: string[];
 };
 
 /** 원주시청 홈페이지 게시판·당근 모임에서 고른 주민 관심 소식. 자세한 내용은 url 의 원문을 봄. */

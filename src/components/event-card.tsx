@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View, type DimensionValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -59,9 +60,11 @@ function EventSheet({
     ['시간', item.playtime],
     ['장소', item.address ? `${item.place}\n${item.address}` : item.place],
     ['요금', item.fee],
+    ['대상', item.target],
     ['주최', item.host],
     ['문의', item.tel],
   ];
+  const sources = [item.source, ...(item.alsoFrom ?? [])].join(', ');
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="닫기" />
@@ -114,8 +117,19 @@ function EventSheet({
               share={[item.title, period, item.place, item.fee]}
               phone={item.tel}
             />
+            {item.url ? (
+              <Pressable
+                onPress={() => WebBrowser.openBrowserAsync(item.url!)}
+                accessibilityRole="link"
+                style={[styles.link, { borderColor: theme.border }]}>
+                <ThemedText type="small" style={styles.linkText}>
+                  원문에서 자세히 보기
+                </ThemedText>
+                <Icon name="chevron-right" size={18} color={theme.textSecondary} />
+              </Pressable>
+            ) : null}
             <ThemedText type="small" themeColor="textSecondary" style={styles.source}>
-              출처 {item.source}
+              출처 {sources}
               {item.imageUrl ? ` · ${photoCreditText(item.source, item.imageLicense)}` : ''}
             </ThemedText>
           </View>
@@ -172,6 +186,19 @@ const styles = StyleSheet.create({
   overview: {
     marginTop: Spacing.two,
     lineHeight: 22,
+  },
+  link: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two + 2,
+    marginTop: Spacing.three,
+  },
+  linkText: {
+    fontWeight: 600,
   },
   source: {
     marginTop: Spacing.three,

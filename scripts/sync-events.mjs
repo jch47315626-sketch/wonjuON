@@ -10,6 +10,7 @@
  *   node scripts/sync-events.mjs --dry    저장하지 않고 출처별 건수만 보여 줌
  *   node scripts/sync-events.mjs --file   src/data/events.json (앱 기본 데이터) 에 저장
  */
+import { Buffer } from 'node:buffer';
 import { writeFile } from 'node:fs/promises';
 
 import {
@@ -68,6 +69,7 @@ async function main() {
   const fetchedAt = new Date().toISOString();
 
   if (dry) {
+    console.log(`문서 크기 약 ${Math.round(Buffer.byteLength(JSON.stringify(events)) / 1024)}KB`);
     for (const e of events.slice(-15)) console.log(`  ${e.startDate}~${e.endDate} [${e.category}] ${e.title} (${e.source})`);
     return;
   }
