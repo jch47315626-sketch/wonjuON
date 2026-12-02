@@ -1,7 +1,7 @@
 /**
  * 원주 일자리 공고를 여러 곳에서 모읍니다. 한 곳이 실패해도 나머지는 계속 모아요.
  *
- * 1) 기획재정부 공공기관 채용정보(잡알리오) — 원주 혁신도시 공공기관 채용
+ * 1) 인사혁신처 나라일터 공공취업정보 — 원주 근무 공무원·공공기관 채용
  * 2) 한국노인인력개발원 노인일자리 구인정보 — 원주 노인일자리·사회활동
  *    1), 2) 키: 공공데이터포털(data.go.kr) 일반 인증키 하나(DATA_GO_KR_KEY 또는 TOURAPI_KEY),
  *    각 서비스 '활용신청'만 따로 하면 됩니다.
@@ -43,23 +43,6 @@ export const WONJU_DONGS = [
   '관설동',
   '가현동',
   '평원동',
-];
-
-/** 원주에 본사가 있는 공공기관 (혁신도시 등) */
-export const WONJU_INSTITUTIONS = [
-  '국민건강보험공단',
-  '건강보험심사평가원',
-  '한국관광공사',
-  '한국광해광업공단',
-  '대한적십자사',
-  '도로교통공단',
-  '한국지방행정연구원',
-  '국립공원공단',
-  '한국보훈복지의료공단',
-  '대한석탄공사',
-  '한국보건의료정보원',
-  '한국에너지공단 강원',
-  '원주지방환경청',
 ];
 
 const tag = (xml, name) => {
@@ -105,13 +88,13 @@ export function kindOf(text = '', fallback = '정규직') {
 }
 
 /**
- * 공공데이터포털은 가끔 연결이 끊기거나 늦게 답해요. 20초 기다리고, 안 되면 3번까지 다시 해 봐요.
+ * 공공데이터포털은 가끔 연결이 끊기거나 늦게 답해요. 넉넉히 기다리고, 안 되면 3번까지 다시 해 봐요.
  * (서버가 답한 오류는 그대로 돌려줘서 위에서 이유를 알려요)
  */
-async function fetchRetry(url, tries = 3) {
+async function fetchRetry(url, tries = 3, timeoutMs = 60_000) {
   for (let i = 1; ; i++) {
     try {
-      return await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      return await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     } catch (e) {
       if (i >= tries) throw new Error(`${e.cause?.code ?? e.name} (${tries}번 시도)`);
       await new Promise((r) => setTimeout(r, 3000 * i));
@@ -119,57 +102,88 @@ async function fetchRetry(url, tries = 3) {
   }
 }
 
-/* ───────────── 1) 공공기관 채용정보 (잡알리오) ───────────── */
+/* ───────────── 1) 나라일터 공공취업정보 (인사혁신처) ───────────── */
 
-const ALIO_API = 'https://apis.data.go.kr/1051000/recruitment/list';
+const GOJOBS_API = 'https://apis.data.go.kr/1760000/PblJobService/getList';
+/** 원주 지역 코드. 강원특별자치도 출범 뒤 51130, 그 전 42130 */
+const WONJU_AREA = /^(51130|42130)/;
+/** 지역 없이(00000) 올라온 공고는 기관 이름에 '원주'가 있을 때만 */
+const WONJU_INST = /원주/;
+/** 최근 며칠 안에 올라온 공고만 훑어요 */
+const GOJOBS_DAYS = 30;
+/**
+ * 한 번에 읽을 건수. 뒤쪽 쪽은 건수와 상관없이 응답이 50초쯤 걸리고, 너무 많으면 서버가 504로 끊어요.
+ * 큰 것부터 해 보고 안 되면 줄여요. (하루 공고 100건 남짓)
+ */
+const GOJOBS_ROWS = [500, 250, 100];
 
-export function parseAlio(r) {
-  const inst = r.instNm ?? '';
-  const title = r.recrutPbancTtl ?? '';
-  const regions = r.workRgnNmLst ?? '';
-  const wonju =
-    /원주/.test(`${title} ${regions}`) ||
-    (/강원/.test(regions) && WONJU_INSTITUTIONS.some((n) => inst.includes(n)));
-  if (!wonju || !title) return null;
-  const hire = r.hireTypeNmLst ?? '';
+export function parseGojobs(xml) {
+  const title = tag(xml, 'title');
+  const inst = tag(xml, 'insttname');
+  const area = tag(xml, 'areacode');
+  const idx = tag(xml, 'idx');
+  if (!title || !idx) return null;
+  // 원주 근무지만 (사용자 요청 2026-12-02)
+  if (!WONJU_AREA.test(area) && !(/^0+$/.test(area) && WONJU_INST.test(inst))) return null;
   return {
-    id: `alio-${r.recrutPblntSn}`,
+    id: `gojobs-${idx}`,
     title,
     company: inst,
-    kind: /정규|무기계약/.test(hire) ? '정규직' : kindOf(`${hire} ${title}`, '계약직'),
-    dong: findDong(`${title} ${regions}`),
-    place: regions || undefined,
-    career: r.recrutSeNm || undefined,
-    regDate: toIsoDate(r.pbancBgngYmd),
-    deadline: toIsoDate(r.pbancEndYmd),
-    url: r.srcUrl || `https://job.alio.go.kr/recruitview.do?idx=${r.recrutPblntSn}`,
-    source: '공공기관 채용정보(잡알리오)',
-    employType: hire || undefined,
+    kind: '공공·노인',
+    dong: findDong(`${inst} ${title}`),
+    regDate: toIsoDate(tag(xml, 'regdate')),
+    deadline: toIsoDate(tag(xml, 'enddate')),
+    url: `https://www.gojobs.go.kr/apmView.do?empmnsn=${idx}`,
+    source: '나라일터(인사혁신처)',
   };
 }
 
-export async function fetchAlioJobs(key) {
+async function fetchGojobsPage(key, page, rows) {
+  const url = `${GOJOBS_API}?serviceKey=${key}&pageNo=${page}&numOfRows=${rows}`;
+  const res = await fetchRetry(url, 2, 120_000);
+  const xml = await res.text();
+  const code = tag(xml, 'resultCode');
+  if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {
+    throw new Error(
+      `나라일터 오류 ${res.status} ${code} ${tag(xml, 'resultMsg') || tag(xml, 'returnAuthMsg') || xml.slice(0, 120)}`,
+    );
+  }
+  return {
+    items: xml.match(/<item>[\s\S]*?<\/item>/g) ?? [],
+    total: Number(tag(xml, 'totalCount')) || 0,
+  };
+}
+
+/** 오래된 공고부터 나오는 목록이라, 맨 뒤 쪽부터 거꾸로 최근 GOJOBS_DAYS 일치를 훑어요 */
+export async function fetchGojobsJobs(key, now = new Date()) {
+  const since = new Date(now.getTime() - GOJOBS_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const { total } = await fetchGojobsPage(key, 1, 1);
   const out = [];
-  for (let page = 1; page <= 10; page++) {
-    const url =
-      `${ALIO_API}?serviceKey=${key}&resultType=json&ongoingYn=Y` + `&numOfRows=100&pageNo=${page}`;
-    const res = await fetchRetry(url);
-    const text = await res.text();
-    let data;
+  for (const rows of GOJOBS_ROWS) {
+    const last = Math.ceil(total / rows);
+    let page = last;
     try {
-      data = JSON.parse(text);
-    } catch {
-      throw new Error(`잡알리오 오류 ${res.status} ${text.slice(0, 200)}`);
+      for (; page >= 1 && last - page <= Math.ceil((GOJOBS_DAYS * 200) / rows); page--) {
+        const { items } = await fetchGojobsPage(key, page, rows);
+        let older = 0;
+        for (const it of items) {
+          if ((toIsoDate(tag(it, 'regdate')) ?? '') < since) older++;
+          const j = parseGojobs(it);
+          if (j) out.push(j);
+        }
+        // 이 쪽의 공고가 전부 기준일보다 오래됐으면 그만
+        if (items.length && older === items.length) break;
+      }
+      return out;
+    } catch (e) {
+      // 맨 뒤 쪽부터 안 되면 더 적게 읽어 다시. 중간에 멈췄으면 모은 것만이라도 저장
+      if (page !== last) {
+        console.warn(`나라일터 ${page}쪽에서 멈춤: ${e.message}`);
+        return out;
+      }
+      if (rows === GOJOBS_ROWS.at(-1)) throw e;
+      console.warn(`나라일터 ${rows}건씩은 안 돼서 줄여요: ${e.message}`);
     }
-    if (!res.ok || (data.resultCode && Number(data.resultCode) !== 200)) {
-      throw new Error(`잡알리오 오류 ${res.status} ${data.resultCode} ${data.resultMsg ?? ''}`);
-    }
-    const rows = data.result ?? [];
-    for (const r of rows) {
-      const j = parseAlio(r);
-      if (j) out.push(j);
-    }
-    if (rows.length === 0 || page * 100 >= (Number(data.totalCount) || 0)) break;
   }
   return out;
 }
@@ -199,9 +213,9 @@ export function parseSenuri(xml) {
 
 export async function fetchSenuriJobs(key) {
   const out = [];
-  // 지역으로 거를 수 없어 전국 공고를 넘기며 원주만 골라요 (최대 8,000건)
-  for (let page = 1; page <= 80; page++) {
-    const url = `${SENURI_API}?serviceKey=${key}&pageNo=${page}&numOfRows=100`;
+  // 지역으로 거를 수 없어 전국 공고를 넘기며 원주만 골라요 (500건씩, 최대 10,000건)
+  for (let page = 1; page <= 20; page++) {
+    const url = `${SENURI_API}?serviceKey=${key}&pageNo=${page}&numOfRows=500`;
     let res;
     try {
       res = await fetchRetry(url);
@@ -226,7 +240,7 @@ export async function fetchSenuriJobs(key) {
       if (j) out.push(j);
     }
     const total = Number(tag(xml, 'totalCount')) || 0;
-    if (items.length === 0 || page * 100 >= total) break;
+    if (items.length === 0 || page * 500 >= total) break;
   }
   return out;
 }
@@ -240,7 +254,7 @@ export async function fetchSenuriJobs(key) {
 export async function fetchWonjuJobs(now = new Date()) {
   const dataKey = process.env.DATA_GO_KR_KEY || process.env.TOURAPI_KEY;
   const jobs = [
-    ['공공기관(잡알리오)', () => (dataKey ? fetchAlioJobs(dataKey) : noKey())],
+    ['나라일터', () => (dataKey ? fetchGojobsJobs(dataKey, now) : noKey())],
     ['노인일자리', () => (dataKey ? fetchSenuriJobs(dataKey) : noKey())],
   ];
   const sources = [];

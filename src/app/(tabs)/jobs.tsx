@@ -10,12 +10,19 @@ import { daysLeft, SOON_DAYS, useJobs } from '@/data/jobs';
 import { useTheme } from '@/hooks/use-theme';
 import { formatUpdatedAt } from '@/utils/date';
 
-const KINDS = ['전체', '정규직', '계약직', '알바', '공공·노인'] as const;
+const KINDS = ['전체', '공공기관', '노인일자리', '원주시청'] as const;
+/** 공고 id 앞머리로 출처 나누기 (gojobs-, senuri-, notice-) */
+const KIND_PREFIX: Record<(typeof KINDS)[number], string> = {
+  전체: '',
+  공공기관: 'gojobs-',
+  노인일자리: 'senuri-',
+  원주시청: 'notice-',
+};
 const ALL_DONGS = '모든 동네';
 /** 한 번에 그리는 공고 수 (더보기로 늘림) */
 const PAGE = 30;
 
-/** 일자리 탭: 원주 채용 공고 (공공기관·노인일자리·원주시청) */
+/** 일자리 탭: 원주 공공 채용 공고 (나라일터·노인일자리·원주시청). 사장님이 올리는 동네 알바는 알바 탭에 따로 */
 export default function JobsScreen() {
   const theme = useTheme();
   const { jobs, fetchedAt } = useJobs();
@@ -37,7 +44,7 @@ export default function JobsScreen() {
 
   const isSoon = (d: number | null) => d !== null && d <= SOON_DAYS;
   const filtered = jobs
-    .filter((j) => kind === '전체' || j.kind === kind)
+    .filter((j) => j.id.startsWith(KIND_PREFIX[kind]))
     .filter((j) => dong === ALL_DONGS || j.dong === dong);
   const soonCount = filtered.filter((j) => isSoon(daysLeft(j))).length;
   const shown = soonOnly
@@ -98,7 +105,7 @@ export default function JobsScreen() {
       {shown.length === 0 ? (
         <ThemedText type="small" themeColor="textSecondary" style={styles.empty}>
           {jobs.length === 0
-            ? '원주 일자리 공고를 모으는 중이에요. 공공기관·노인일자리·원주시청 공고가 하루 두 번 채워져요.'
+            ? '원주 일자리 공고를 모으는 중이에요. 나라일터·노인일자리·원주시청 공고가 하루 두 번 채워져요.'
             : soonOnly
               ? '3일 안에 마감되는 공고가 없어요.'
               : '조건에 맞는 공고가 없어요. 분류나 동네를 바꿔 보세요.'}
@@ -119,8 +126,8 @@ export default function JobsScreen() {
         </ThemedText>
       ) : null}
       <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
-        출처 공공기관 채용정보(잡알리오), 노인일자리 여기, 원주시청. 누르면 공고 원문이 열려요. 지원
-        전에 원문에서 조건과 마감일을 꼭 확인하세요.
+        출처 나라일터, 노인일자리 여기, 원주시청. 누르면 공고 원문이 열려요. 지원 전에 원문에서
+        조건과 마감일을 꼭 확인하세요.
       </ThemedText>
     </Screen>
   );

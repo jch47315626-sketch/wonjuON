@@ -44,3 +44,15 @@ export function splitEvents(list: EventItem[], today: string = todayIso()) {
     .sort((a, b) => b.endDate.localeCompare(a.endDate));
   return { ongoing, upcoming, past };
 }
+
+/** "YYYY-MM-DD" 까지 남은 날 (오늘이면 0, 지났으면 음수) */
+export function daysUntil(iso: string, today: string = todayIso()): number {
+  return Math.round((Date.parse(`${iso}T00:00:00`) - Date.parse(`${today}T00:00:00`)) / 86_400_000);
+}
+
+/** 오늘부터 n일 뒤 "YYYY-MM-DD" (기기 시간대) */
+export function addDaysIso(n: number, now: Date = new Date()): string {
+  const d = new Date(now);
+  d.setDate(d.getDate() + n);
+  return todayIso(d);
+}

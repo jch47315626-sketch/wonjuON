@@ -1,0 +1,25 @@
+name: 알바 공고 사업자 확인 (한 시간마다)
+
+# 사장님이 올린 알바 공고의 사업자등록증 정보를 국세청 진위확인으로 확인해서, 통과하면 목록에 올립니다.
+# 아침 7시 ~ 밤 10시 (한국 시간) 매시 20분 = 22:20 ~ 13:20 UTC
+on:
+  schedule:
+    - cron: '20 22,23,0-13 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/verify-alba.mjs
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
