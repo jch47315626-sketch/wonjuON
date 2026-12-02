@@ -14,6 +14,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useEvents } from '@/data/events';
 import { pickIssues } from '@/data/issues';
+import { isCityJob } from '@/data/jobs';
 import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
@@ -32,7 +33,8 @@ export default function HomeScreen() {
   const current = [...ongoing, ...upcoming].slice(0, 6);
   const { restaurants: all } = useRestaurants();
   const restaurants = pickOfTheDay(all, 4);
-  const { notices } = useNotices();
+  // 채용 글은 일자리 탭 '공공일자리'에서만 보여요
+  const notices = useNotices().notices.filter((n) => !isCityJob(n));
   const { news } = useNews();
   const issues = pickIssues(news, notices);
   const [allNotices, setAllNotices] = useState(false);
