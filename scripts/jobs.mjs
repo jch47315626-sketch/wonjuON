@@ -111,8 +111,11 @@ const WONJU_AREA = /^(51130|42130)/;
 const WONJU_INST = /원주/;
 /** 최근 며칠 안에 올라온 공고만 훑어요 */
 const GOJOBS_DAYS = 30;
-/** 한 번에 1,000건씩. 뒤쪽 쪽은 응답이 50초 넘게 걸려서 요청 수를 줄여요 (하루 공고 100건 남짓) */
-const GOJOBS_ROWS = 1000;
+/**
+ * 한 번에 읽을 건수. 뒤쪽 쪽은 건수와 상관없이 응답이 50초쯤 걸리고, 너무 많으면 서버가 504로 끊어요.
+ * 큰 것부터 해 보고 안 되면 줄여요. (하루 공고 100건 남짓)
+ */
+const GOJOBS_ROWS = [500, 250, 100];
 
 export function parseGojobs(xml) {
   const title = tag(xml, 'title');
@@ -135,14 +138,14 @@ export function parseGojobs(xml) {
   };
 }
 
-async function fetchGojobsPage(key, page) {
-  const url = `${GOJOBS_API}?serviceKey=${key}&pageNo=${page}&numOfRows=${GOJOBS_ROWS}`;
-  const res = await fetchRetry(url, 2, 150_000);
+async function fetchGojobsPage(key, page, rows) {
+  const url = `${GOJOBS_API}?serviceKey=${key}&pageNo=${page}&numOfRows=${rows}`;
+  const res = await fetchRetry(url, 2, 120_000);
   const xml = await res.text();
   const code = tag(xml, 'resultCode');
   if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {
     throw new Error(
-      `나라일터 오류 ${res.status} ${code} ${tag(xml, 'resultMsg') || xml.slice(0, 200)}`,
+      `나라일터 오류 ${res.status} ${code} ${tag(xml, 'resultMsg') || tag(xml, 'returnAuthMsg') || xml.slice(0, 120)}`,
     );
   }
   return {
@@ -154,19 +157,33 @@ async function fetchGojobsPage(key, page) {
 /** 오래된 공고부터 나오는 목록이라, 맨 뒤 쪽부터 거꾸로 최근 GOJOBS_DAYS 일치를 훑어요 */
 export async function fetchGojobsJobs(key, now = new Date()) {
   const since = new Date(now.getTime() - GOJOBS_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const { total } = await fetchGojobsPage(key, 1);
-  const last = Math.ceil(total / GOJOBS_ROWS);
+  const { total } = await fetchGojobsPage(key, 1, 1);
   const out = [];
-  for (let page = last; page >= Math.max(1, last - 10); page--) {
-    const { items } = await fetchGojobsPage(key, page);
-    let older = 0;
-    for (const it of items) {
-      if ((toIsoDate(tag(it, 'regdate')) ?? '') < since) older++;
-      const j = parseGojobs(it);
-      if (j) out.push(j);
+  for (const rows of GOJOBS_ROWS) {
+    const last = Math.ceil(total / rows);
+    let page = last;
+    try {
+      for (; page >= 1 && last - page <= Math.ceil((GOJOBS_DAYS * 200) / rows); page--) {
+        const { items } = await fetchGojobsPage(key, page, rows);
+        let older = 0;
+        for (const it of items) {
+          if ((toIsoDate(tag(it, 'regdate')) ?? '') < since) older++;
+          const j = parseGojobs(it);
+          if (j) out.push(j);
+        }
+        // 이 쪽의 공고가 전부 기준일보다 오래됐으면 그만
+        if (items.length && older === items.length) break;
+      }
+      return out;
+    } catch (e) {
+      // 맨 뒤 쪽부터 안 되면 더 적게 읽어 다시. 중간에 멈췄으면 모은 것만이라도 저장
+      if (page !== last) {
+        console.warn(`나라일터 ${page}쪽에서 멈춤: ${e.message}`);
+        return out;
+      }
+      if (rows === GOJOBS_ROWS.at(-1)) throw e;
+      console.warn(`나라일터 ${rows}건씩은 안 돼서 줄여요: ${e.message}`);
     }
-    // 이 쪽의 공고가 전부 기준일보다 오래됐으면 그만
-    if (items.length && older === items.length) break;
   }
   return out;
 }
