@@ -1,5 +1,6 @@
 /**
- * 업체 신고(Firestore reports)를 업체별로 묶어 읽기 쉬운 글로 보여줍니다.
+ * 업체·알바 공고 신고(Firestore reports)를 업체별로 묶어 읽기 쉬운 글로 보여줍니다.
+ * 알바 공고(businessId "alba:…")는 신고가 3건 쌓이면 alba_posts 의 status 를 hidden 으로 바꿔 내립니다.
  *
  *   npm run report:summary                 아직 확인 안 한(new) 신고만
  *   npm run report:summary -- --all        모든 신고
@@ -36,18 +37,44 @@ if (markIds) {
   const ids = readFileSync(markIds, 'utf8').split('\n').filter(Boolean);
   for (let i = 0; i < ids.length; i += 400) {
     const batch = db.batch();
-    for (const id of ids.slice(i, i + 400)) batch.update(db.collection('reports').doc(id), { status: 'seen' });
+    for (const id of ids.slice(i, i + 400))
+      batch.update(db.collection('reports').doc(id), { status: 'seen' });
     await batch.commit();
   }
   console.error(`${ids.length}건을 확인함(seen)으로 바꿨습니다.`);
   process.exit(0);
 }
 
+// 동네 알바 공고는 신고가 3번 쌓이면 바로 내려요 (사장님이 직접 올려 아무도 먼저 확인하지 않으니까)
+const ALBA_HIDE_AT = 3;
+{
+  const albaSnap = await db
+    .collection('reports')
+    .where('businessId', '>=', 'alba:')
+    .where('businessId', '<', 'alba;')
+    .get();
+  const counts = new Map();
+  for (const d of albaSnap.docs) {
+    const id = d.data().businessId.slice('alba:'.length);
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  for (const [id, n] of counts) {
+    if (n < ALBA_HIDE_AT) continue;
+    const ref = db.collection('alba_posts').doc(id);
+    const post = await ref.get();
+    if (post.exists && post.data().status === 'open') {
+      await ref.update({ status: 'hidden', hiddenReason: `신고 ${n}건` });
+      console.error(`알바 공고 ${id} 를 신고 ${n}건으로 내렸습니다.`);
+    }
+  }
+}
+
 let q = db.collection('reports');
 if (!all) q = q.where('status', '==', 'new');
 const snap = await q.get();
 
-const kst = (d) => new Date(d.getTime() + 9 * 3_600_000).toISOString().slice(0, 16).replace('T', ' ');
+const kst = (d) =>
+  new Date(d.getTime() + 9 * 3_600_000).toISOString().slice(0, 16).replace('T', ' ');
 const reports = snap.docs
   .map((d) => {
     const x = d.data();
@@ -59,7 +86,12 @@ const reports = snap.docs
 // 업체별로 묶고, 신고 많은 업체부터
 const byBiz = new Map();
 for (const r of reports) {
-  const g = byBiz.get(r.businessId) ?? { businessId: r.businessId, businessName: r.businessName, keywords: r.keywords ?? [], reports: [] };
+  const g = byBiz.get(r.businessId) ?? {
+    businessId: r.businessId,
+    businessName: r.businessName,
+    keywords: r.keywords ?? [],
+    reports: [],
+  };
   g.reports.push(r);
   byBiz.set(r.businessId, g);
 }
@@ -98,12 +130,19 @@ if (asJson) {
 
 if (idsOut) {
   const { writeFileSync } = await import('node:fs');
-  writeFileSync(idsOut, reports.filter((r) => r.status === 'new').map((r) => r.id).join('\n'));
+  writeFileSync(
+    idsOut,
+    reports
+      .filter((r) => r.status === 'new')
+      .map((r) => r.id)
+      .join('\n'),
+  );
 }
 
 if (markSeen && reports.length) {
   const batch = db.batch();
-  for (const r of reports.filter((x) => x.status === 'new')) batch.update(db.collection('reports').doc(r.id), { status: 'seen' });
+  for (const r of reports.filter((x) => x.status === 'new'))
+    batch.update(db.collection('reports').doc(r.id), { status: 'seen' });
   await batch.commit();
   console.error(`${reports.length}건을 확인함(seen)으로 바꿨습니다.`);
 }

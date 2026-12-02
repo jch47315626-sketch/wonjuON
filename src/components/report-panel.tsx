@@ -3,18 +3,27 @@ import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
-import { REPORT_REASONS, submitReport, type ReportReason } from '@/data/reports';
+import {
+  REPORT_REASONS,
+  submitReport,
+  type ReportReason,
+  type ReportReasonOption,
+  type ReportTarget,
+} from '@/data/reports';
 import { useTheme } from '@/hooks/use-theme';
-import type { Business } from '@/types';
 
-/** 업체 카드 아래에 펼쳐지는 신고 칸: 사유 하나 고르고(필수) 한 줄 적기(선택) */
+/** 업체 카드·알바 공고 아래에 펼쳐지는 신고 칸: 사유 하나 고르고(필수) 한 줄 적기(선택) */
 export function ReportPanel({
-  business,
-  query,
+  target,
+  query = '',
+  reasons = REPORT_REASONS,
+  doneText = '확인해서 키워드를 고치거나 업체를 내려요.',
   onClose,
 }: {
-  business: Business;
-  query: string;
+  target: ReportTarget;
+  query?: string;
+  reasons?: readonly ReportReasonOption[];
+  doneText?: string;
   onClose: () => void;
 }) {
   const theme = useTheme();
@@ -26,7 +35,7 @@ export function ReportPanel({
     if (!reason) return;
     setState('sending');
     try {
-      await submitReport({ business, reason, memo, query });
+      await submitReport({ target, reason, memo, query, reasons });
       setState('done');
     } catch (e) {
       console.warn('신고를 보내지 못했어요.', e);
@@ -39,7 +48,7 @@ export function ReportPanel({
       <View style={[styles.panel, { backgroundColor: theme.background }]}>
         <ThemedText type="smallBold">신고가 접수됐어요. 알려 주셔서 고마워요 🙏</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          확인해서 키워드를 고치거나 업체를 내려요.
+          {doneText}
         </ThemedText>
       </View>
     );
@@ -48,7 +57,7 @@ export function ReportPanel({
   return (
     <View style={[styles.panel, { backgroundColor: theme.background }]}>
       <ThemedText type="smallBold">어떤 점이 문제인가요?</ThemedText>
-      {REPORT_REASONS.map((r) => {
+      {reasons.map((r) => {
         const selected = r.code === reason;
         return (
           <Pressable
@@ -74,7 +83,14 @@ export function ReportPanel({
         placeholder="덧붙일 말 (선택)"
         placeholderTextColor={theme.textSecondary}
         maxLength={200}
-        style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
+        style={[
+          styles.input,
+          {
+            color: theme.text,
+            borderColor: theme.border,
+            backgroundColor: theme.backgroundElement,
+          },
+        ]}
       />
       {state === 'error' ? (
         <ThemedText type="small" themeColor="accent">
@@ -91,7 +107,11 @@ export function ReportPanel({
           onPress={send}
           disabled={!reason || state === 'sending'}
           accessibilityRole="button"
-          style={[styles.button, styles.submit, { backgroundColor: theme.accent, opacity: reason ? 1 : 0.4 }]}>
+          style={[
+            styles.button,
+            styles.submit,
+            { backgroundColor: theme.accent, opacity: reason ? 1 : 0.4 },
+          ]}>
           <ThemedText type="smallBold" style={styles.submitText}>
             {state === 'sending' ? '보내는 중…' : '신고하기'}
           </ThemedText>
