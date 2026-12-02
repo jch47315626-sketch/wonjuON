@@ -13,7 +13,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 
-import { fetchWonjuNotices, SOURCE } from './wonju-notices.mjs';
+import { classify, fetchWonjuNotices, SOURCE } from './wonju-notices.mjs';
 
 const KEEP_DAYS = 45;
 const NOTICES_FILE = new URL('../src/data/notices.json', import.meta.url);
@@ -51,13 +51,21 @@ async function saveFirestore(items) {
     (d) => d.get('source') === SOURCE,
   );
 
+  // 제외 단어가 늘면, 이미 저장돼 있던 글 중 이제 빠져야 할 것도 지웁니다.
+  const unwanted = (await db.collection('notices').where('source', '==', SOURCE).get()).docs.filter(
+    (d) => d.get('date') >= cutoff && !classify(String(d.get('title') ?? '')),
+  );
+
   const batch = db.batch();
   // 같은 글은 덮어써서 제목·요약이 바뀌면 따라감. 하루 2번이라 건수가 적어 한 번에 씀(최대 500).
   items.slice(0, 450).forEach((n) => batch.set(db.collection('notices').doc(n.id), n));
   old.slice(0, 40).forEach((d) => batch.delete(d.ref));
+  unwanted.slice(0, 40).forEach((d) => batch.delete(d.ref));
   batch.set(db.doc('meta/notices'), { fetchedAt: new Date().toISOString(), count: items.length });
   await batch.commit();
-  console.log(`notices: ${items.length}건 저장, 오래된 ${Math.min(old.length, 40)}건 삭제`);
+  console.log(
+    `notices: ${items.length}건 저장, 오래된 ${Math.min(old.length, 40)}건·관심 없는 ${Math.min(unwanted.length, 40)}건 삭제`,
+  );
 }
 
 try {
