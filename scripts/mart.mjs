@@ -13,11 +13,12 @@
  */
 import { fetchText, kstNow, requireDataKey } from './public-data.mjs';
 
-/** 새 게이트웨이 주소와 예전 참가격 주소. 앞에서 실패하면 뒤를 써요 */
-const BASES = [
-  { url: 'https://apis.data.go.kr/B551919/ProductPriceInfoService', suffix: '' },
-  { url: 'http://openapi.price.go.kr/openApiImpl/ProductPriceInfoService', suffix: '.do' },
-];
+/**
+ * 공공데이터포털 참가격 게이트웨이.
+ * 오퍼레이션마다 '.do' 가 붙는 것이 달라서(2026-12-04 확인: 매장·상품은 .do, 가격은 .do 없음)
+ * 부를 때 주소 끝을 그대로 적어요. 예전 참가격 주소(openapi.price.go.kr)는 포털 인증키를 받지 않아 뺐어요.
+ */
+const BASE = 'https://apis.data.go.kr/B551919/ProductPriceInfoService';
 
 export const SOURCE = '한국소비자원 참가격';
 
@@ -55,30 +56,18 @@ function decode(s) {
     .replace(/&amp;/g, '&');
 }
 
-let workingBase;
-
-/** 참가격 API 한 번 부르기 (두 주소 중 되는 곳) */
+/** 참가격 API 한 번 부르기. op 는 주소 끝까지 적어요 ('getStoreInfoSvc.do') */
 async function call(op, params) {
   const key = requireDataKey();
-  const bases = workingBase ? [workingBase] : BASES;
-  let lastError;
-  for (const b of bases) {
-    const qs = new URLSearchParams(params);
-    // 공공데이터포털 키는 이미 인코딩된 채로 받는 경우가 많아 그대로 붙여요
-    const url = `${b.url}/${op}${b.suffix}?ServiceKey=${key}&serviceKey=${key}&${qs}`;
-    try {
-      const text = await fetchText(url, 3, 60_000);
-      if (/<resultCode>(?!00|0<)[^<]+<\/resultCode>/.test(text) && !/<(goodId|entpId)>/.test(text)) {
-        const msg = text.match(/<resultMsg>([^<]*)<\/resultMsg>/)?.[1] ?? text.slice(0, 200);
-        throw new Error(`${op}: ${msg}`);
-      }
-      workingBase = b;
-      return text;
-    } catch (e) {
-      lastError = e;
-    }
+  const qs = new URLSearchParams(params);
+  // 공공데이터포털 키는 이미 인코딩된 채로 받는 경우가 많아 그대로 붙여요
+  const url = `${BASE}/${op}?ServiceKey=${key}&serviceKey=${key}&${qs}`;
+  const text = await fetchText(url, 3, 60_000);
+  if (/<resultCode>(?!00|0<)[^<]+<\/resultCode>/.test(text) && !/<(goodId|entpId)>/.test(text)) {
+    const msg = text.match(/<resultMsg>([^<]*)<\/resultMsg>/)?.[1] ?? text.slice(0, 200);
+    throw new Error(`${op}: ${msg} (활용신청을 했는지 확인해 주세요)`);
   }
-  throw lastError;
+  return text;
 }
 
 /** 이름으로 마트 묶음 나누기 (앱 필터 칩과 같음) */
@@ -110,7 +99,7 @@ const ymd = (s = '') => {
 
 /** 원주 매장 목록 */
 async function fetchWonjuStores() {
-  const xml = await call('getStoreInfoSvc', {});
+  const xml = await call('getStoreInfoSvc.do', {});
   const all = xmlRecords(xml, 'entpId');
   return all
     .map((s) => ({
@@ -124,7 +113,7 @@ async function fetchWonjuStores() {
 
 /** 상품 id → 이름 */
 async function fetchGoods() {
-  const xml = await call('getProductInfoSvc', {});
+  const xml = await call('getProductInfoSvc.do', {});
   const map = new Map();
   for (const g of xmlRecords(xml, 'goodId')) if (g.goodName) map.set(g.goodId, g.goodName.trim());
   return map;
