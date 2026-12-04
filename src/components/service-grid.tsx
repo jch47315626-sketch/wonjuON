@@ -23,8 +23,11 @@ export const SERVICES: Service[] = [
   { href: '/medical', label: '약국·병원', icon: 'pill' },
 ];
 
-/** 홈 바로가기 (4칸×2줄). 약국·병원은 홈 '오늘의 원주'에 큰 버튼이 따로 있어서 빼요. */
-export const HOME_SERVICES = SERVICES.filter((s) => s.href !== '/medical');
+/**
+ * 홈 바로가기 (4칸×2줄). 약국·병원은 홈 '오늘의 원주'에 큰 버튼이, 업체찾기는 홈 검색창이
+ * 따로 있어서 빼요.
+ */
+export const HOME_SERVICES = SERVICES.filter((s) => s.href !== '/medical' && s.href !== '/search');
 
 /** 아이콘 + 이름을 한 줄에 4칸씩 */
 export function ServiceGrid({ items = SERVICES }: { items?: Service[] }) {
