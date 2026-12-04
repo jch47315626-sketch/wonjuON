@@ -40,12 +40,13 @@ const WORK_CHOICES: Choice[] = [
 
 /**
  * 하단 탭 한 줄 (깔끔한 생활 앱처럼). 자주 쓰는 것만 탭에 두고,
- * 맛집·행사·할인·부동산·지원사업은 홈 바로가기와 '전체' 탭에서 열어요.
+ * 맛집·행사·할인·부동산·지원사업은 홈 바로가기와 '전체' 탭에서 열어요. 마트할인은 하단 탭에 있어요.
  * 일자리와 알바는 '일자리' 탭 하나로 묶고, 누르면 둘 중 하나를 골라요.
  */
 const TABS: Tab[] = [
   { name: 'index', href: '/', label: '홈', icon: 'house' },
   { name: 'work', href: '/jobs', label: '일자리', icon: 'briefcase', choices: WORK_CHOICES },
+  { name: 'mart', href: '/mart', label: '마트할인', icon: 'shopping-cart' },
   { name: 'search', href: '/search', label: '업체찾기', icon: 'search' },
   { name: 'more', href: '/more', label: '전체', icon: 'layout-grid' },
 ];
