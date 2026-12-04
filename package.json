@@ -62,6 +62,8 @@
     "sync:apt": "node --env-file-if-exists=.env.local scripts/sync-apt-trades.mjs",
     "fetch:jobs": "node --env-file-if-exists=.env.local scripts/sync-jobs.mjs --file",
     "sync:jobs": "node --env-file-if-exists=.env.local scripts/sync-jobs.mjs",
+    "fetch:mart": "node --env-file-if-exists=.env.local scripts/sync-mart.mjs --file",
+    "sync:mart": "node --env-file-if-exists=.env.local scripts/sync-mart.mjs",
     "verify:alba": "node --env-file-if-exists=.env.local scripts/verify-alba.mjs",
     "report:summary": "node --env-file-if-exists=.env.local scripts/report-summary.mjs"
   },
