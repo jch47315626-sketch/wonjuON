@@ -71,3 +71,17 @@ export const FLYER_LINKS: { chain: MartChain; label: string; url: string }[] = [
   label,
   url: `https://m.search.naver.com/search.naver?query=${encodeURIComponent(`${label} 전단`)}`,
 }));
+
+/** 마트 검색창 아래 눌러 보는 예시 품목 */
+export const MART_SUGGESTIONS = ['우유', '계란', '라면', '두부', '참치'];
+
+/** 띄어쓰기·대소문자를 없애서 "서울 우유"와 "서울우유"를 같게 봄 */
+const flat = (s: string) => s.toLowerCase().replace(/[\s·.,/()\-_'"]+/g, '');
+
+/** 검색어의 모든 단어가 상품 이름이나 마트 이름에 들어 있으면 찾은 것 ("우유", "이마트 라면") */
+export function matchesDeal(d: MartDeal, store: string, query: string): boolean {
+  const words = query.split(/\s+/).map(flat).filter(Boolean);
+  if (words.length === 0) return true;
+  const hay = flat(`${d.name} ${store}`);
+  return words.every((w) => hay.includes(w));
+}
