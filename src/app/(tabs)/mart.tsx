@@ -1,15 +1,25 @@
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Badge } from '@/components/badge';
 import { ChipRow } from '@/components/chip-row';
 import { Icon } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
+import { SearchBox } from '@/components/search-box';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { FLYER_LINKS, MART_CHAINS, percentOff, useMart, won, type MartDeal } from '@/data/mart';
+import { Radius, Spacing } from '@/constants/theme';
+import {
+  FLYER_LINKS,
+  MART_CHAINS,
+  MART_SUGGESTIONS,
+  matchesDeal,
+  percentOff,
+  useMart,
+  won,
+  type MartDeal,
+} from '@/data/mart';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDay } from '@/utils/date';
 
@@ -26,11 +36,22 @@ export default function MartScreen() {
   const [chain, setChain] = useState<(typeof CHIPS)[number]>(ALL);
   const [kind, setKind] = useState<(typeof KINDS)[number]>('모두');
   const [limit, setLimit] = useState(PAGE);
+  const [query, setQuery] = useState('');
+  const q = query.trim();
 
   const shown = deals
     .filter((d) => chain === ALL || storeOf(d)?.chain === chain)
     .filter((d) => kind === '모두' || d.kind === kind)
-    .sort((a, b) => (percentOff(b) ?? 0) - (percentOff(a) ?? 0));
+    .filter((d) => matchesDeal(d, storeOf(d)?.name ?? '', q))
+    // 품목을 찾을 땐 어느 마트가 싼지 보이게 값 싼 순서, 아니면 많이 아끼는 순서
+    .sort((a, b) =>
+      q ? unitPrice(a) - unitPrice(b) : (percentOff(b) ?? 0) - (percentOff(a) ?? 0),
+    );
+
+  const search = (v: string) => {
+    setQuery(v);
+    setLimit(PAGE);
+  };
 
   return (
     <Screen
@@ -40,6 +61,34 @@ export default function MartScreen() {
           ? `원주 마트 할인·1+1 ${deals.length}개 · ${formatDay(inspectDay)} 조사`
           : '원주 마트 이번 주 할인·1+1'
       }>
+      <View style={styles.searchArea}>
+        <SearchBox
+          value={query}
+          onChangeText={search}
+          placeholder="찾는 품목 (예: 우유, 계란, 라면)"
+          accessibilityLabel="마트 할인 품목 검색"
+        />
+        {!q ? (
+          <View style={styles.suggestions}>
+            {MART_SUGGESTIONS.map((s) => (
+              <Pressable
+                key={s}
+                onPress={() => search(s)}
+                accessibilityRole="button"
+                accessibilityLabel={`${s} 찾기`}
+                style={[
+                  styles.suggestion,
+                  {
+                    borderColor: theme.border,
+                    backgroundColor: theme.backgroundElement,
+                  },
+                ]}>
+                <ThemedText type="small">{s}</ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+      </View>
       <ChipRow
         options={CHIPS}
         value={chain}
@@ -57,12 +106,17 @@ export default function MartScreen() {
         }}
       />
       <SectionGap />
-      <SectionTitle title="많이 아끼는 순서" right={sample ? <Badge label="예시" /> : null} />
+      <SectionTitle
+        title={q ? `'${q}' 할인 ${shown.length}개 · 싼 순서` : '많이 아끼는 순서'}
+        right={sample ? <Badge label="예시" /> : null}
+      />
       {shown.length === 0 ? (
         <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
           {deals.length === 0
             ? '원주 마트 할인 정보를 모으는 중이에요. 매주 금요일 조사한 가격이 며칠 뒤 채워져요.'
-            : '이 마트에서는 이번 주 할인·1+1 상품이 없어요. 다른 마트를 골라 보세요.'}
+            : q
+              ? `이번 주 '${q}' 할인·1+1 상품이 없어요. 다른 이름으로 찾거나 아래 전단을 찾아보세요.`
+              : '이 마트에서는 이번 주 할인·1+1 상품이 없어요. 다른 마트를 골라 보세요.'}
         </ThemedText>
       ) : (
         shown
@@ -112,6 +166,9 @@ export default function MartScreen() {
     </Screen>
   );
 }
+
+/** 1+1 은 한 개 값으로 쳐서 비교 */
+const unitPrice = (d: MartDeal) => (d.kind === '1+1' ? d.price / 2 : d.price);
 
 function DealRow({ deal, store, last }: { deal: MartDeal; store: string; last?: boolean }) {
   const theme = useTheme();
@@ -171,6 +228,22 @@ const styles = StyleSheet.create({
   note: {
     paddingHorizontal: Spacing.three + Spacing.one,
     paddingVertical: Spacing.three,
+  },
+  searchArea: {
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingBottom: Spacing.three,
+  },
+  suggestions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  suggestion: {
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.one + Spacing.half,
+    borderRadius: Radius.chip,
+    borderWidth: 1,
   },
   more: {
     flex: 1,
