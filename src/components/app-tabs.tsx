@@ -34,7 +34,7 @@ const WORK_CHOICES: Choice[] = [
   {
     href: '/jobs',
     label: '공공일자리',
-    desc: '공공기관·노인일자리·시청 채용',
+    desc: '공공기관·어르신 채용·시청 채용',
     icon: 'briefcase',
   },
   { href: '/alba', label: '알바', desc: '원주 사장님이 직접 올린 알바', icon: 'coffee' },

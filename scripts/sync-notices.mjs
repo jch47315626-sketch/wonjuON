@@ -52,15 +52,23 @@ async function saveFirestore(items) {
   );
 
   // 제외 단어가 늘면, 이미 저장돼 있던 글 중 이제 빠져야 할 것도 지웁니다.
-  const unwanted = (await db.collection('notices').where('source', '==', SOURCE).get()).docs.filter(
+  const saved = (await db.collection('notices').where('source', '==', SOURCE).get()).docs;
+  const unwanted = saved.filter(
     (d) => d.get('date') >= cutoff && !classify(String(d.get('title') ?? '')),
   );
+  // 분류 규칙이 바뀌면, 이번에 다시 읽지 않은 예전 글의 분류도 고쳐요
+  const fresh = new Set(items.map((n) => n.id));
+  const retopic = saved
+    .filter((d) => d.get('date') >= cutoff && !fresh.has(d.id))
+    .map((d) => ({ d, topic: classify(String(d.get('title') ?? '')) }))
+    .filter(({ d, topic }) => topic && topic !== d.get('topic'));
 
   const batch = db.batch();
   // 같은 글은 덮어써서 제목·요약이 바뀌면 따라감. 하루 2번이라 건수가 적어 한 번에 씀(최대 500).
   items.slice(0, 450).forEach((n) => batch.set(db.collection('notices').doc(n.id), n));
   old.slice(0, 40).forEach((d) => batch.delete(d.ref));
   unwanted.slice(0, 40).forEach((d) => batch.delete(d.ref));
+  retopic.slice(0, 40).forEach(({ d, topic }) => batch.update(d.ref, { topic }));
   batch.set(db.doc('meta/notices'), { fetchedAt: new Date().toISOString(), count: items.length });
   await batch.commit();
   console.log(

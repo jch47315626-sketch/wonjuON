@@ -120,9 +120,10 @@ export function daysLeft(job: Job, today: string = todayIso()): number | null {
 /** 마감 임박: 오늘 포함 3일 안에 마감 */
 export const SOON_DAYS = 3;
 
-/** 공고 출처 꼬리표: 공공기관(나라일터) / 노인일자리 / 원주시청 */
+/** 공고 출처 꼬리표: 공공기관(나라일터) / 어르신 채용(노인일자리 여기) / 원주시청 */
 export function jobSourceLabel(job: Job): string {
-  if (job.id.startsWith('senuri-')) return '노인일자리';
+  // '노인일자리 여기'의 구인 정보는 어르신 전용 사업만이 아니라 어르신도 지원할 수 있는 채용이라 이렇게 불러요
+  if (job.id.startsWith('senuri-')) return '어르신 채용';
   if (job.id.startsWith('notice-')) return '원주시청';
   if (job.id.startsWith('gojobs-')) return '공공기관';
   return job.kind;
