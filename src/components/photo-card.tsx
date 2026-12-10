@@ -5,6 +5,7 @@ import { CoverArt, type CoverKind } from '@/components/cover-art';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { shortTitle } from '@/utils/short-title';
 
 type Props = {
   /** 사진 주소. 없으면 cover 분류 그림을 보여줘요. */
@@ -44,6 +45,7 @@ export function PhotoCard({
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={onPress ? title : undefined}
       accessibilityHint={accessibilityHint}
       style={({ pressed }) => [{ width }, dimmed && styles.dimmed, pressed && styles.pressed]}>
       <View
@@ -67,7 +69,7 @@ export function PhotoCard({
         ) : null}
       </View>
       <ThemedText style={styles.title} numberOfLines={titleLines}>
-        {title}
+        {shortTitle(title)}
       </ThemedText>
       {meta ? (
         <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.meta}>
