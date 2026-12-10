@@ -1,6 +1,6 @@
-import type { Notice } from '@/types';
+import type { News, Notice } from '@/types';
 
-/** 할인·혜택 소식으로 볼 낱말 (제목 기준) */
+/** 할인·혜택 소식으로 볼 낱말 (뉴스 제목 기준) */
 const DEAL_WORDS = [
   '할인',
   '무료',
@@ -31,10 +31,10 @@ export type DealNews = {
 };
 
 /**
- * 제목에 할인·무료 같은 낱말이 있는 시청·당근 모임 소식을 날짜순으로 모아요.
+ * 제목에 할인·무료 같은 낱말이 있는 시청 소식과 뉴스를 날짜순으로 합쳐요.
  * (시청의 지원사업 공고는 '지원사업' 탭에 따로 모아요.)
  */
-export function pickDeals(notices: Notice[]): DealNews[] {
+export function pickDeals(notices: Notice[], news: News[]): DealNews[] {
   const fromNotices: DealNews[] = notices
     .filter((n) => DEAL_WORDS.some((w) => n.title.includes(w)))
     .map((n) => ({
@@ -48,5 +48,15 @@ export function pickDeals(notices: Notice[]): DealNews[] {
       url: n.url,
       date: n.date,
     }));
-  return fromNotices.sort((a, b) => b.date.localeCompare(a.date));
+  const fromNews: DealNews[] = news
+    .filter((n) => DEAL_WORDS.some((w) => n.title.includes(w)))
+    .map((n) => ({
+      id: `news-${n.id}`,
+      kind: '뉴스',
+      title: n.title,
+      meta: n.press,
+      url: n.url,
+      date: n.date,
+    }));
+  return [...fromNotices, ...fromNews].sort((a, b) => b.date.localeCompare(a.date));
 }

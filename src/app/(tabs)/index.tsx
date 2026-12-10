@@ -15,11 +15,13 @@ import { Spacing } from '@/constants/theme';
 import { useEvents } from '@/data/events';
 import { pickIssues } from '@/data/issues';
 import { isCityJob } from '@/data/jobs';
+import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
 import { HOME_SERVICES, ServiceGrid } from '@/components/service-grid';
 import { TodayCard } from '@/components/today-card';
+import { TopNewsCard } from '@/components/top-news-card';
 import { useTheme } from '@/hooks/use-theme';
 import { splitEvents, todayIso } from '@/utils/date';
 
@@ -34,7 +36,12 @@ export default function HomeScreen() {
   const restaurants = pickOfTheDay(all, 4);
   // 채용 글은 일자리 탭 '공공일자리'에서만 보여요
   const notices = useNotices().notices.filter((n) => !isCityJob(n));
-  const issues = pickIssues(notices);
+  const { news, top } = useNews();
+  // 맨 위 '오늘의 원주 뉴스'에 나온 기사는 이슈 목록에서 빼요
+  const issues = pickIssues(
+    news.filter((n) => n.id !== top?.id),
+    notices,
+  );
   const [allNotices, setAllNotices] = useState(false);
   const shownNotices = allNotices ? notices : notices.slice(0, 4);
 
@@ -64,6 +71,7 @@ export default function HomeScreen() {
           </View>
         </View>
       }>
+      {top ? <TopNewsCard item={top} /> : null}
       <TodayCard />
       <SearchBoxLink />
       <ServiceGrid items={HOME_SERVICES} />

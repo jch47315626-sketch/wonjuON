@@ -113,6 +113,35 @@ export type Notice = {
   sourceId?: string;
 };
 
+/** RSS(구글 뉴스·원주투데이·강원도민일보)로 모은 원주 뉴스 한 건. 누르면 언론사 원문을 엶. */
+export type News = {
+  /** 원문 주소 해시 */
+  id: string;
+  title: string;
+  /** 지역 신문 RSS 가 주는 짧은 요약 (있을 때만) */
+  summary?: string;
+  /** 원문 주소 (구글 뉴스 글은 구글을 거쳐 언론사로 감) */
+  url: string;
+  /** 언론사 이름 */
+  press: string;
+  /** 서울 시간 기준 YYYY-MM-DD */
+  date: string;
+  /** ISO 시각 */
+  publishedAt: string;
+  /** 어느 RSS 에서 왔는지 */
+  via?: string;
+};
+
+/** 홈 맨 위 '오늘의 원주 뉴스': 그날 가장 알아야 할 뉴스 하나 */
+export type TopNews = News & {
+  /** 같은 일을 다룬 기사 수 */
+  related: number;
+  /** 같은 일을 다룬 언론사 수 */
+  presses: number;
+  /** 고른 이유. 예: "언론사 9곳이 다룸 · 생활·안전 관련" */
+  reason: string;
+};
+
 /** 원주 아파트 매매 실거래 한 건 (국토교통부 실거래가 공개). */
 export type AptTrade = {
   id: string;

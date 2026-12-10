@@ -61,6 +61,8 @@
     "fetch:jobs": "node --env-file-if-exists=.env.local scripts/sync-jobs.mjs --file",
     "sync:jobs": "node --env-file-if-exists=.env.local scripts/sync-jobs.mjs",
     "fetch:mart": "node --env-file-if-exists=.env.local scripts/sync-mart.mjs --file",
+    "fetch:news": "node scripts/sync-news.mjs --file",
+    "sync:news": "node scripts/sync-news.mjs",
     "sync:mart": "node --env-file-if-exists=.env.local scripts/sync-mart.mjs",
     "verify:alba": "node --env-file-if-exists=.env.local scripts/verify-alba.mjs",
     "report:summary": "node --env-file-if-exists=.env.local scripts/report-summary.mjs"

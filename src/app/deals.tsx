@@ -12,6 +12,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { pickDeals } from '@/data/deals';
 import { useEvents } from '@/data/events';
+import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDay, splitEvents } from '@/utils/date';
@@ -22,8 +23,9 @@ export default function DealsScreen() {
   const router = useRouter();
   const theme = useTheme();
   const { notices } = useNotices();
+  const { news } = useNews();
   const { events } = useEvents();
-  const deals = pickDeals(notices);
+  const deals = pickDeals(notices, news);
   const { ongoing, upcoming } = splitEvents(events);
   const free = [...ongoing, ...upcoming].filter((e) => e.fee?.includes('무료'));
 
@@ -44,7 +46,7 @@ export default function DealsScreen() {
       <SectionGap />
       <SectionTitle title="할인·혜택 소식" />
       {deals.length === 0 ? (
-        <Empty text="지금은 새 할인·혜택 소식이 없어요. 시청 소식에서 찾는 대로 보여 드릴게요." />
+        <Empty text="지금은 새 할인·혜택 소식이 없어요. 시청 소식과 뉴스에서 찾는 대로 보여 드릴게요." />
       ) : (
         <CardGrid>
           {deals.map((d) => (

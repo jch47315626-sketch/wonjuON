@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/sync-news.mjs --dry
+      - run: node scripts/sync-news.mjs --file && echo NEWSJSON && cat src/data/news.json
