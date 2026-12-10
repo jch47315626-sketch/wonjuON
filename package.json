@@ -65,7 +65,9 @@
     "sync:news": "node scripts/sync-news.mjs",
     "sync:mart": "node --env-file-if-exists=.env.local scripts/sync-mart.mjs",
     "verify:alba": "node --env-file-if-exists=.env.local scripts/verify-alba.mjs",
-    "report:summary": "node --env-file-if-exists=.env.local scripts/report-summary.mjs"
+    "report:summary": "node --env-file-if-exists=.env.local scripts/report-summary.mjs",
+    "poll:post": "node --env-file-if-exists=.env.local scripts/post-poll.mjs",
+    "poll:candidates": "node --env-file-if-exists=.env.local scripts/poll-candidates.mjs"
   },
   "private": true,
   "engines": {
