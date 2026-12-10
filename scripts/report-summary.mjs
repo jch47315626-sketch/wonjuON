@@ -1,6 +1,6 @@
 /**
  * 업체·알바 공고 신고(Firestore reports)를 업체별로 묶어 읽기 쉬운 글로 보여줍니다.
- * 알바 공고(businessId "alba:…")는 신고가 3건 쌓이면 alba_posts 의 status 를 hidden 으로 바꿔 내립니다.
+ * 알바 공고("alba:…")·마트 전단("flyer:…")은 신고가 3건 쌓이면 alba_posts·mart_flyers 의 status 를 hidden 으로 바꿔 내립니다.
  *
  *   npm run report:summary                 아직 확인 안 한(new) 신고만
  *   npm run report:summary -- --all        모든 신고
@@ -45,26 +45,30 @@ if (markIds) {
   process.exit(0);
 }
 
-// 동네 알바 공고는 신고가 3번 쌓이면 바로 내려요 (사장님이 직접 올려 아무도 먼저 확인하지 않으니까)
-const ALBA_HIDE_AT = 3;
-{
-  const albaSnap = await db
+// 동네 알바 공고·마트 전단은 신고가 3번 쌓이면 바로 내려요 (사장님이 직접 올려 아무도 먼저 확인하지 않으니까)
+const HIDE_AT = 3;
+for (const [prefix, collection, label] of [
+  ['alba:', 'alba_posts', '알바 공고'],
+  ['flyer:', 'mart_flyers', '마트 전단'],
+]) {
+  const end = prefix.slice(0, -1) + ';';
+  const snap = await db
     .collection('reports')
-    .where('businessId', '>=', 'alba:')
-    .where('businessId', '<', 'alba;')
+    .where('businessId', '>=', prefix)
+    .where('businessId', '<', end)
     .get();
   const counts = new Map();
-  for (const d of albaSnap.docs) {
-    const id = d.data().businessId.slice('alba:'.length);
+  for (const d of snap.docs) {
+    const id = d.data().businessId.slice(prefix.length);
     counts.set(id, (counts.get(id) ?? 0) + 1);
   }
   for (const [id, n] of counts) {
-    if (n < ALBA_HIDE_AT) continue;
-    const ref = db.collection('alba_posts').doc(id);
+    if (n < HIDE_AT) continue;
+    const ref = db.collection(collection).doc(id);
     const post = await ref.get();
     if (post.exists && post.data().status === 'open') {
       await ref.update({ status: 'hidden', hiddenReason: `신고 ${n}건` });
-      console.error(`알바 공고 ${id} 를 신고 ${n}건으로 내렸습니다.`);
+      console.error(`${label} ${id} 를 신고 ${n}건으로 내렸습니다.`);
     }
   }
 }
