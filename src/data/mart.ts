@@ -47,6 +47,15 @@ export function useMart() {
   return { ...mart, deals, storeOf: (d: MartDeal) => stores.get(d.storeId) };
 }
 
+/**
+ * 할인 가격이 하나라도 있는지. 없으면 '마트할인' 대신 '마트'(쉬는 날·전단·지도)로 보여 줘서
+ * 빈 '할인 정보 준비 중' 화면을 내세우지 않아요. 가격이 들어오면 저절로 '마트할인'으로 돌아와요.
+ */
+export function useMartLabel(): { hasDeals: boolean; label: '마트할인' | '마트' } {
+  const hasDeals = useMart().deals.length > 0;
+  return { hasDeals, label: hasDeals ? '마트할인' : '마트' };
+}
+
 /** 1+1 은 한 개 값으로 쳐서 다른 마트 최저가보다 몇 % 싼지. 비교할 게 없으면 null */
 export function percentOff(d: MartDeal): number | null {
   if (!d.others) return null;

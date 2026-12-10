@@ -5,6 +5,8 @@ import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icon-paths';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { useAlbaPosts } from '@/data/alba';
+import { useMartLabel } from '@/data/mart';
 import { useTheme } from '@/hooks/use-theme';
 
 export type Service = { href: Href; label: string; icon: IconName };
@@ -29,14 +31,30 @@ export const SERVICES: Service[] = [
  */
 export const HOME_SERVICES = SERVICES.filter((s) => s.href !== '/medical' && s.href !== '/search');
 
-/** 아이콘 + 이름을 한 줄에 4칸씩 */
-export function ServiceGrid({ items = SERVICES }: { items?: Service[] }) {
+/**
+ * 아이콘 + 이름을 한 줄에 4칸씩.
+ * hideEmpty: 아직 내용이 없는 칸(올라온 알바 0건)은 빼요. 홈에서 써요.
+ * (알바는 사장님이 공고를 올려야 하니 '전체' 탭에는 늘 남겨 둬요)
+ * 마트할인은 할인 가격이 아직 없으면 '마트'(쉬는 날·전단·지도)라고 써요.
+ */
+export function ServiceGrid({
+  items = SERVICES,
+  hideEmpty = false,
+}: {
+  items?: Service[];
+  hideEmpty?: boolean;
+}) {
   const theme = useTheme();
   const router = useRouter();
+  const mart = useMartLabel();
+  const { posts } = useAlbaPosts();
+  const shown = items
+    .filter((s) => !(hideEmpty && s.href === '/alba' && posts.length === 0))
+    .map((s) => (s.href === '/mart' ? { ...s, label: mart.label } : s));
   // Link asChild 는 웹에서 눌림 스타일(함수)을 잃어 칸이 흐트러져서, 직접 이동해요
   return (
     <View style={styles.grid}>
-      {items.map((s) => (
+      {shown.map((s) => (
         <Pressable
           key={s.label}
           onPress={() => router.push(s.href)}

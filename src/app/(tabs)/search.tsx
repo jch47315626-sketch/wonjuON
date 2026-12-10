@@ -11,6 +11,7 @@ import { SearchBox } from '@/components/search-box';
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
 import { useBusinesses } from '@/data/businesses';
+import { useMartLabel } from '@/data/mart';
 import { useHere } from '@/hooks/use-here';
 import { useTheme } from '@/hooks/use-theme';
 import { BUSINESS_CATEGORIES, type BusinessCategory } from '@/types';
@@ -23,7 +24,28 @@ import {
   type SortKey,
 } from '@/utils/business-search';
 
-const SUGGESTIONS = ['세탁기 청소', '에어컨 청소', '이사', '도어락', '커트', '카페'];
+/**
+ * 눌러 보는 예시 검색어. 실제로 찾아지는 것만 보여 줘요 (눌렀는데 0곳이면 실망하니까).
+ * 생활 서비스는 그 키워드를 등록한 업체가 생기면 저절로 앞에 나와요.
+ */
+const SUGGESTION_POOL = [
+  '세탁기 청소',
+  '에어컨 청소',
+  '이사',
+  '도어락',
+  '커트',
+  '미용실',
+  '막국수',
+  '국밥',
+  '카페',
+  '칼국수',
+  '돈카츠',
+  '빵',
+  '한우',
+  '닭갈비',
+  '추어탕',
+];
+const MAX_SUGGESTIONS = 6;
 const PAGE = 20;
 
 type CategoryFilter = '전체' | BusinessCategory;
@@ -46,6 +68,13 @@ export default function SearchScreen() {
   const [showForm, setShowForm] = useState(false);
   const { here, status, ask } = useHere();
 
+  const suggestions = useMemo(
+    () =>
+      SUGGESTION_POOL.filter((s) => all.some((b) => matchesQuery(b, s))).slice(0, MAX_SUGGESTIONS),
+    [all],
+  );
+  const mart = useMartLabel();
+
   const found = useMemo(() => all.filter((b) => matchesQuery(b, q)), [all, q]);
   const options = useMemo<CategoryFilter[]>(() => {
     const has = new Set(found.map((b) => b.category));
@@ -53,7 +82,8 @@ export default function SearchScreen() {
   }, [found]);
   const activeCategory = options.includes(category) ? category : '전체';
   const shown = useMemo(() => {
-    const list = activeCategory === '전체' ? found : found.filter((b) => b.category === activeCategory);
+    const list =
+      activeCategory === '전체' ? found : found.filter((b) => b.category === activeCategory);
     return sortBusinesses(list, sort, here);
   }, [found, activeCategory, sort, here]);
 
@@ -68,25 +98,32 @@ export default function SearchScreen() {
   return (
     <Screen
       title="업체 찾기"
-      subtitle="필요한 서비스나 마트 상품을 검색하면 원주 업체와 마트 할인이 함께 나와요">
+      subtitle={
+        mart.hasDeals
+          ? '가게 이름·메뉴·서비스나 마트 상품을 찾으면 원주 업체와 마트 할인이 함께 나와요'
+          : '가게 이름·메뉴·서비스로 원주 업체를 찾아요'
+      }>
       <SearchBox
         value={query}
         onChangeText={(v) => {
           setQuery(v);
           setLimit(PAGE);
         }}
-        placeholder="예: 세탁기 청소, 단계동 미용실, 우유"
+        placeholder={`예: ${suggestions.slice(0, 2).join(', ') || '막국수, 카페'}`}
         accessibilityLabel="업체 검색"
       />
 
       {!q ? (
         <View style={styles.suggestions}>
-          {SUGGESTIONS.map((s) => (
+          {suggestions.map((s) => (
             <Pressable
               key={s}
               onPress={() => setQuery(s)}
               accessibilityRole="button"
-              style={[styles.suggestion, { borderColor: theme.border, backgroundColor: theme.backgroundElement }]}>
+              style={[
+                styles.suggestion,
+                { borderColor: theme.border, backgroundColor: theme.backgroundElement },
+              ]}>
               <ThemedText type="small">{s}</ThemedText>
             </Pressable>
           ))}
@@ -147,15 +184,21 @@ export default function SearchScreen() {
           아직 ‘{q}’ 키워드를 등록한 업체가 없어요.{'\n'}다른 말로 검색해 보세요. (예: 청소, 수리)
         </ThemedText>
       ) : (
-        shown.slice(0, limit).map((b) => (
-          <BusinessCard
-            key={b.id}
-            item={b}
-            matched={matchedKeywords(b, q)}
-            query={q}
-            distance={here && b.lat != null && b.lng != null ? distanceKm(here, { lat: b.lat, lng: b.lng }) : undefined}
-          />
-        ))
+        shown
+          .slice(0, limit)
+          .map((b) => (
+            <BusinessCard
+              key={b.id}
+              item={b}
+              matched={matchedKeywords(b, q)}
+              query={q}
+              distance={
+                here && b.lat != null && b.lng != null
+                  ? distanceKm(here, { lat: b.lat, lng: b.lng })
+                  : undefined
+              }
+            />
+          ))
       )}
       {shown.length > limit ? (
         <Pressable onPress={() => setLimit((n) => n + PAGE)} accessibilityRole="button">

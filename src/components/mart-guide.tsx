@@ -78,24 +78,19 @@ export function MartGuideRail({
               {g.name}
             </ThemedText>
             <View style={styles.statusRow}>
-              <View
-                style={[
-                  styles.dot,
-                  { backgroundColor: closedToday ? WARN : theme.accent },
-                ]}
-              />
-              <ThemedText
-                type="smallBold"
-                style={{ color: closedToday ? WARN : theme.accent }}>
+              <View style={[styles.dot, { backgroundColor: closedToday ? WARN : theme.accent }]} />
+              <ThemedText type="smallBold" style={{ color: closedToday ? WARN : theme.accent }}>
                 {closedToday ? '오늘 쉬어요' : g.holidayRule ? '오늘 영업' : '매장 확인'}
               </ThemedText>
             </View>
             <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
               {next && !closedToday ? `다음 휴무 ${dayLabel(next)}` : (g.note ?? '')}
             </ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              {n > 0 ? `할인·1+1 ${n}개` : '할인 정보 준비 중'}
-            </ThemedText>
+            {n > 0 ? (
+              <ThemedText type="small" themeColor="textSecondary">
+                할인·1+1 {n}개
+              </ThemedText>
+            ) : null}
             <View style={styles.links}>
               {flyer ? (
                 <SmallLink label="전단" onPress={() => WebBrowser.openBrowserAsync(flyer.url)} />
@@ -141,15 +136,13 @@ export function MartHomeCard() {
       : inDays <= 3
         ? `${inDays === 1 ? '내일' : dayLabel(next)} ${big} 쉬어요`
         : `대형마트 다음 휴무 ${dayLabel(next)}`;
-  const top = [...deals]
-    .sort((a, b) => (percentOff(b) ?? 0) - (percentOff(a) ?? 0))
-    .slice(0, 3);
+  const top = [...deals].sort((a, b) => (percentOff(b) ?? 0) - (percentOff(a) ?? 0)).slice(0, 3);
 
   return (
     <Pressable
       onPress={() => router.push('/mart')}
       accessibilityRole="link"
-      accessibilityHint="마트 할인 화면으로 갑니다"
+      accessibilityHint="마트 화면으로 갑니다"
       style={({ pressed }) => [
         styles.home,
         { backgroundColor: theme.backgroundElement },
@@ -187,7 +180,7 @@ export function MartHomeCard() {
       )}
       <View style={[styles.homeMore, { borderColor: theme.border }]}>
         <ThemedText type="smallBold" style={{ color: theme.accent }}>
-          마트별 할인·쉬는 날 보기
+          {deals.length > 0 ? '마트별 할인·쉬는 날 보기' : '마트별 쉬는 날·전단 보기'}
         </ThemedText>
         <Icon name="chevron-right" size={16} color={theme.accent} />
       </View>

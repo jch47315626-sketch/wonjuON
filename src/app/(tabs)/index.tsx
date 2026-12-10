@@ -75,7 +75,7 @@ export default function HomeScreen() {
       {top ? <TopNewsCard item={top} /> : null}
       <TodayCard />
       <SearchBoxLink />
-      <ServiceGrid items={HOME_SERVICES} />
+      <ServiceGrid items={HOME_SERVICES} hideEmpty />
       <SectionGap />
       <SectionTitle title="이번 주 마트" />
       <MartHomeCard />
