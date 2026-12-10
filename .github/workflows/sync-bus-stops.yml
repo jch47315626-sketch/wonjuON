@@ -1,0 +1,24 @@
+name: 원주 버스 정류장 목록 매주 수집
+
+on:
+  schedule:
+    # 매주 월요일 아침 5시 (한국 시간) = 일요일 20:00 UTC
+    - cron: '0 20 * * 0'
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-bus-stops.mjs
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

@@ -103,81 +103,86 @@ export default function SearchScreen() {
           ? '가게 이름·메뉴·서비스나 마트 상품을 찾으면 원주 업체와 마트 할인이 함께 나와요'
           : '가게 이름·메뉴·서비스로 원주 업체를 찾아요'
       }>
-      <SearchBox
-        value={query}
-        onChangeText={(v) => {
-          setQuery(v);
-          setLimit(PAGE);
-        }}
-        placeholder={`예: ${suggestions.slice(0, 2).join(', ') || '막국수, 카페'}`}
-        accessibilityLabel="업체 검색"
-      />
+      {/* 이 화면은 Screen 이 양옆 여백을 주지 않아서 여기서 줘요 */}
+      <View style={styles.pad}>
+        <SearchBox
+          value={query}
+          onChangeText={(v) => {
+            setQuery(v);
+            setLimit(PAGE);
+          }}
+          placeholder={`예: ${suggestions.slice(0, 2).join(', ') || '막국수, 카페'}`}
+          accessibilityLabel="업체 검색"
+        />
 
-      {!q ? (
-        <View style={styles.suggestions}>
-          {suggestions.map((s) => (
-            <Pressable
-              key={s}
-              onPress={() => setQuery(s)}
-              accessibilityRole="button"
-              style={[
-                styles.suggestion,
-                { borderColor: theme.border, backgroundColor: theme.backgroundElement },
-              ]}>
-              <ThemedText type="small">{s}</ThemedText>
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
+        {!q ? (
+          <View style={styles.suggestions}>
+            {suggestions.map((s) => (
+              <Pressable
+                key={s}
+                onPress={() => setQuery(s)}
+                accessibilityRole="button"
+                style={[
+                  styles.suggestion,
+                  { borderColor: theme.border, backgroundColor: theme.backgroundElement },
+                ]}>
+                <ThemedText type="small">{s}</ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+      </View>
 
       {options.length > 1 ? (
         <ChipRow options={options} value={activeCategory} onChange={(c) => setCategory(c)} />
       ) : null}
 
-      <View style={styles.sortRow}>
-        {SORT_KEYS.map((k) => {
-          const selected = k === sort;
-          return (
-            <Pressable
-              key={k}
-              onPress={() => setSort(k)}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              hitSlop={6}>
-              <ThemedText
-                type={selected ? 'smallBold' : 'small'}
-                themeColor={selected ? 'text' : 'textSecondary'}>
-                {selected ? '✓ ' : ''}
-                {k}
-              </ThemedText>
-            </Pressable>
-          );
-        })}
+      <View style={styles.pad}>
+        <View style={styles.sortRow}>
+          {SORT_KEYS.map((k) => {
+            const selected = k === sort;
+            return (
+              <Pressable
+                key={k}
+                onPress={() => setSort(k)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                hitSlop={6}>
+                <ThemedText
+                  type={selected ? 'smallBold' : 'small'}
+                  themeColor={selected ? 'text' : 'textSecondary'}>
+                  {selected ? '✓ ' : ''}
+                  {k}
+                </ThemedText>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {sort === '가까운 순' && !here ? (
+          <Pressable
+            onPress={ask}
+            accessibilityRole="button"
+            style={[styles.locate, { backgroundColor: theme.backgroundSelected }]}>
+            <ThemedText type="small" themeColor="accent">
+              {status === 'asking'
+                ? '위치를 확인하는 중…'
+                : status === 'denied'
+                  ? '위치 권한이 없어 오늘의 순서로 보여 드려요. 다시 허용하려면 눌러 주세요.'
+                  : status === 'error'
+                    ? '위치를 찾지 못했어요. 다시 눌러 주세요.'
+                    : '📍 내 위치를 쓰면 가까운 순으로 보여 드려요. 지금은 오늘의 순서예요.'}
+            </ThemedText>
+          </Pressable>
+        ) : null}
+
+        <MartMatches query={q} />
+
+        <ThemedText type="small" themeColor="textSecondary">
+          {q ? `‘${q}’ 업체 ${shown.length}곳` : `등록된 업체 ${shown.length}곳`}
+          {sortNote ? ` · ${sortNote}` : ''}
+        </ThemedText>
       </View>
-
-      {sort === '가까운 순' && !here ? (
-        <Pressable
-          onPress={ask}
-          accessibilityRole="button"
-          style={[styles.locate, { backgroundColor: theme.backgroundSelected }]}>
-          <ThemedText type="small" themeColor="accent">
-            {status === 'asking'
-              ? '위치를 확인하는 중…'
-              : status === 'denied'
-                ? '위치 권한이 없어 오늘의 순서로 보여 드려요. 다시 허용하려면 눌러 주세요.'
-                : status === 'error'
-                  ? '위치를 찾지 못했어요. 다시 눌러 주세요.'
-                  : '📍 내 위치를 쓰면 가까운 순으로 보여 드려요. 지금은 오늘의 순서예요.'}
-          </ThemedText>
-        </Pressable>
-      ) : null}
-
-      <MartMatches query={q} />
-
-      <ThemedText type="small" themeColor="textSecondary">
-        {q ? `‘${q}’ 업체 ${shown.length}곳` : `등록된 업체 ${shown.length}곳`}
-        {sortNote ? ` · ${sortNote}` : ''}
-      </ThemedText>
 
       {shown.length === 0 ? (
         <ThemedText themeColor="textSecondary" style={styles.empty}>
@@ -208,24 +213,31 @@ export default function SearchScreen() {
         </Pressable>
       ) : null}
 
-      <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
-        순서는 고른 정렬로만 정해요. 돈을 내고 위에 올라가는 업체는 없어요.
-      </ThemedText>
-
-      <Pressable
-        onPress={() => setShowForm((v) => !v)}
-        accessibilityRole="button"
-        style={[styles.ownerButton, { borderColor: theme.accent }]}>
-        <ThemedText type="smallBold" themeColor="accent">
-          {showForm ? '접기' : '🏪 사장님이세요? 우리 가게 등록하기'}
+      <View style={styles.pad}>
+        <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
+          순서는 고른 정렬로만 정해요. 돈을 내고 위에 올라가는 업체는 없어요.
         </ThemedText>
-      </Pressable>
-      {showForm ? <BusinessRegisterForm /> : null}
+
+        <Pressable
+          onPress={() => setShowForm((v) => !v)}
+          accessibilityRole="button"
+          style={[styles.ownerButton, { borderColor: theme.accent }]}>
+          <ThemedText type="smallBold" themeColor="accent">
+            {showForm ? '접기' : '🏪 사장님이세요? 우리 가게 등록하기'}
+          </ThemedText>
+        </Pressable>
+        {showForm ? <BusinessRegisterForm /> : null}
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  pad: {
+    paddingHorizontal: Spacing.three + Spacing.one,
+    paddingVertical: Spacing.two,
+    gap: Spacing.three,
+  },
   suggestions: {
     flexDirection: 'row',
     flexWrap: 'wrap',

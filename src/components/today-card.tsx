@@ -5,6 +5,7 @@ import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icon-paths';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { useSettings } from '@/data/settings';
 import { isFresh, useToday, type Air, type Weather } from '@/data/today';
 import { useTheme } from '@/hooks/use-theme';
 import { trashToday } from '@/utils/trash';
@@ -17,13 +18,23 @@ export function TodayCard() {
   const router = useRouter();
   const today = useToday();
   const fresh = isFresh(today.fetchedAt);
-  const trash = trashToday();
+  const { trashArea } = useSettings();
+  const trash = trashToday(new Date(), trashArea ?? '동지역');
 
   return (
     <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
       {fresh && today.weather ? <WeatherLine w={today.weather} /> : null}
       {fresh && today.air?.grade ? <AirLine a={today.air} /> : null}
-      <Line icon="trash-2" text={trash.text} color={trash.ok ? undefined : WARN} />
+      <Pressable
+        onPress={() => router.push('/trash')}
+        accessibilityRole="link"
+        accessibilityHint="쓰레기 버리는 요일과 방법을 봅니다"
+        style={({ pressed }) => [styles.trashRow, pressed && { opacity: 0.6 }]}>
+        <View style={styles.flex}>
+          <Line icon="trash-2" text={trash.text} color={trash.ok ? undefined : WARN} />
+        </View>
+        <Icon name="chevron-right" size={18} color={theme.textSecondary} />
+      </Pressable>
       <Pressable
         onPress={() => router.push('/medical')}
         accessibilityRole="link"
@@ -90,6 +101,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     fontWeight: 600,
+  },
+  trashRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  flex: {
+    flex: 1,
   },
   medical: {
     flexDirection: 'row',

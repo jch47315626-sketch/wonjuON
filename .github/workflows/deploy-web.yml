@@ -24,6 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx expo export -p web
+        env:
+          # 버스 도착 정보를 앱에서 바로 물어볼 공공데이터포털 키 (없으면 카카오맵으로 연결).
+          # 앱 안에 들어가서 누구나 볼 수 있으니 수집용 DATA_GO_KR_KEY 와 따로 둬요.
+          EXPO_PUBLIC_BUS_KEY: ${{ secrets.BUS_KEY }}
       - name: 미리보기 주소에 올리기 (풀 리퀘스트)
         if: github.event_name == 'pull_request'
         uses: FirebaseExtended/action-hosting-deploy@v0

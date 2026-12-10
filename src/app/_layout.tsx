@@ -37,7 +37,7 @@ export default function RootLayout() {
         <Stack.Screen name="saved" options={{ title: '저장한 곳' }} />
         <Stack.Screen name="clinic-register" options={{ title: '병원 신청' }} />
         {/* 전체 탭·홈 바로가기에서 여는 화면: 제목과 뒤로 버튼은 화면 안(Screen)에서 그려요 */}
-        {['restaurants', 'events', 'deals', 'realestate', 'support', 'medical'].map((name) => (
+        {['restaurants', 'events', 'deals', 'realestate', 'support', 'medical', 'trash', 'bus'].map((name) => (
           <Stack.Screen key={name} name={name} options={{ headerShown: false }} />
         ))}
       </Stack>
