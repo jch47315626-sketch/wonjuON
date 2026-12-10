@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { BusinessCard } from '@/components/business-card';
 import { BusinessRegisterForm } from '@/components/business-register-form';
 import { ChipRow } from '@/components/chip-row';
+import { MartMatches } from '@/components/mart-guide';
 import { Screen } from '@/components/screen';
 import { SearchBox } from '@/components/search-box';
 import { ThemedText } from '@/components/themed-text';
@@ -65,14 +66,16 @@ export default function SearchScreen() {
         : null;
 
   return (
-    <Screen title="업체 찾기" subtitle="필요한 서비스를 검색하면 그 일을 하는 원주 업체가 나와요">
+    <Screen
+      title="업체 찾기"
+      subtitle="필요한 서비스나 마트 상품을 검색하면 원주 업체와 마트 할인이 함께 나와요">
       <SearchBox
         value={query}
         onChangeText={(v) => {
           setQuery(v);
           setLimit(PAGE);
         }}
-        placeholder="예: 세탁기 청소, 단계동 미용실"
+        placeholder="예: 세탁기 청소, 단계동 미용실, 우유"
         accessibilityLabel="업체 검색"
       />
 
@@ -131,6 +134,8 @@ export default function SearchScreen() {
           </ThemedText>
         </Pressable>
       ) : null}
+
+      <MartMatches query={q} />
 
       <ThemedText type="small" themeColor="textSecondary">
         {q ? `‘${q}’ 업체 ${shown.length}곳` : `등록된 업체 ${shown.length}곳`}

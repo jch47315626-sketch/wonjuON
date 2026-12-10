@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { CardGrid, CardRail } from '@/components/card-grid';
 import { EventCard } from '@/components/event-card';
+import { MartHomeCard } from '@/components/mart-guide';
 import { Icon } from '@/components/icon';
 import { NoticeCard } from '@/components/notice-card';
 import { PhotoCard } from '@/components/photo-card';
@@ -75,6 +76,9 @@ export default function HomeScreen() {
       <TodayCard />
       <SearchBoxLink />
       <ServiceGrid items={HOME_SERVICES} />
+      <SectionGap />
+      <SectionTitle title="이번 주 마트" />
+      <MartHomeCard />
       <SectionGap />
       <SectionTitle title="지금 원주 이슈" />
       {issues.length === 0 ? (

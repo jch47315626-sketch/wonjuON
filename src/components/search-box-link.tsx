@@ -19,7 +19,7 @@ export function SearchBoxLink() {
       <Pressable
         onPress={() => router.push('/search')}
         accessibilityRole="search"
-        accessibilityLabel="원주 업체 검색"
+        accessibilityLabel="원주 업체·마트 상품 검색"
         accessibilityHint="업체 찾기 화면으로 넘어갑니다"
         style={({ pressed }) => [
           styles.box,
@@ -28,7 +28,7 @@ export function SearchBoxLink() {
         ]}>
         <Icon name="search" size={18} color={theme.textSecondary} strokeWidth={1.8} />
         <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.text}>
-          세탁기 청소, 도어락… 원주 업체 찾기
+          업체·마트 상품 찾기 (예: 세탁기 청소, 우유)
         </ThemedText>
       </Pressable>
     </View>
