@@ -6,11 +6,12 @@ import type { Business, BusinessCategory } from '@/types';
 import { restaurantToBusiness } from '@/utils/business-search';
 
 import bundled from './businesses.json';
+import { GOOD_PRICE, goodPriceToBusiness } from './good-price';
 import { useRestaurants } from './restaurants';
 import { useCollection } from './use-collection';
 
 /**
- * 검색할 수 있는 원주 업체 전부: 업체가 직접 등록한 곳(Firestore businesses) + 맛집.
+ * 검색할 수 있는 원주 업체 전부: 업체가 직접 등록한 곳(Firestore businesses) + 맛집 + 착한가격업소.
  * 앱에 들어 있는 예시 업체(sample)는 개발 중 화면 확인용이라 실제 앱에서는 숨김.
  */
 export function useBusinesses() {
@@ -18,7 +19,11 @@ export function useBusinesses() {
   const { restaurants } = useRestaurants();
   return useMemo(() => {
     const registered = items.filter((b) => !b.sample || __DEV__);
-    return [...registered, ...restaurants.map(restaurantToBusiness)];
+    return [
+      ...registered,
+      ...restaurants.map(restaurantToBusiness),
+      ...GOOD_PRICE.map(goodPriceToBusiness),
+    ];
   }, [items, restaurants]);
 }
 
