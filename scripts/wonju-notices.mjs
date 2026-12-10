@@ -19,7 +19,7 @@ export const BOARDS = [
 /** 분류별 단어. 앞에 있는 분류가 먼저 걸립니다. */
 const TOPICS = [
   // 일자리 글은 '건강생활지원센터' 처럼 다른 분류 단어가 섞여 있어 먼저 봅니다.
-  { topic: '모집·채용', words: ['채용', '임용시험'] },
+  { topic: '모집·채용', words: ['채용', '임용시험', '강사', '공개모집', '공개 모집'] },
   {
     topic: '생활·안전',
     words: [
@@ -61,14 +61,23 @@ const EXCLUDE = [
   '의견제출', '의견 제출', '처분', '결과 공고', '개최 결과', '선정 결과', '선정결과', '선정단체',
   // 기념식·봉사 소식처럼 주민이 할 일이 없는 보도자료
   '서명식', '수여식', '현판식', '협의체', '협의회', '봉사회', '나눔명문기업', '모니터링', '특별교육',
+  // 기부·전달·모금·기념식 보도자료와 행정예고 (2026-12-10 시민 눈 평가에서 '지원사업'에 섞여 나옴)
+  '기부', '전달식', '원 전달', '모금', '기념식', '행정예고', '캠페인',
 ];
+
+/**
+ * '동부복합생활지원센터', '도시재생지원센터'처럼 기관 이름에 든 '지원'이 '지원·혜택'으로 잘못 걸리지 않게
+ * 분류할 때만 기관 이름을 지워요. ("…지원센터 강사 모집"은 '모집·채용', "…지원센터 플리마켓 개최"는 '행사·문화')
+ */
+const ORG_NAME = /[^\s'"‘’“”「」『』()]*지원(?:센터|단|과|청|본부|기관)/g;
 
 /** 제목만으로 주민 관심 글인지 판단. 관심 없으면 null, 있으면 분류 이름. */
 export function classify(title) {
   const t = title.replace(/\s+/g, ' ');
   if (EXCLUDE.some((w) => t.includes(w))) return null;
-  for (const { topic, words } of TOPICS) {
-    if (words.some((w) => t.includes(w))) return topic;
+  const words = t.replace(ORG_NAME, ' ');
+  for (const { topic, words: list } of TOPICS) {
+    if (list.some((w) => words.includes(w))) return topic;
   }
   return null;
 }

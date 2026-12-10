@@ -1,0 +1,2074 @@
+{
+ "source": "행정안전부 착한가격업소 현황",
+ "asOf": "2026-09-30",
+ "items": [
+  {
+   "id": "goodprice-1",
+   "name": "선헤어아트",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "학성동",
+   "address": "강원특별자치도 원주시 학성길 54-1 (학성동, 삼천리2차아파트) 상가동 101호",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 5000
+    },
+    {
+     "name": "염색",
+     "price": 11000
+    },
+    {
+     "name": "일반펌",
+     "price": 12000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-2",
+   "name": "꼬막짬뽕",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "일산동",
+   "address": "강원특별자치도 원주시 일산로 23 (일산동) 지하 1층",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "해물꼬막짬뽕",
+     "price": 10000
+    },
+    {
+     "name": "볶음밥",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-3",
+   "name": "화동반점",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "명륜동",
+   "address": "강원특별자치도 원주시 남원로527번길 8 (명륜동) 1층",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 5000
+    },
+    {
+     "name": "짬뽕",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-4",
+   "name": "설악숯불갈비(단관점)",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단구동",
+   "address": "강원특별자치도 원주시 토지길 9 (단구동) 설악숯불갈비단관점",
+   "menus": [
+    {
+     "name": "돼지갈비(300g)",
+     "price": 16000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-5",
+   "name": "김가네삼겹살",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "일산동",
+   "address": "강원특별자치도 원주시 옛시청길 1 (일산동)",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 6000
+    },
+    {
+     "name": "삼겹살",
+     "price": 13000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-6",
+   "name": "고기로 1-1",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "반곡동",
+   "address": "강원특별자치도 원주시 버들만이길 1-1 (반곡동)",
+   "menus": [
+    {
+     "name": "소고기뭇국",
+     "price": 8000
+    },
+    {
+     "name": "육회비빔밥",
+     "price": 11000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-7",
+   "name": "돌집생삼겹살",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단구동",
+   "address": "강원특별자치도 원주시 나비허리길 64 (단구동)",
+   "menus": [
+    {
+     "name": "생삼겹살(150g)",
+     "price": 9900
+    },
+    {
+     "name": "냉동삼겹살(200g)",
+     "price": 9900
+    }
+   ]
+  },
+  {
+   "id": "goodprice-8",
+   "name": "커피더판다 단계점",
+   "kind": "기타비요식업",
+   "category": "카페",
+   "dong": "단계동",
+   "address": "강원특별자치도 원주시 금불3길 15 (단계동)",
+   "menus": [
+    {
+     "name": "아메리카노(핫)",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼(핫)",
+     "price": 3500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-9",
+   "name": "자활기업 해피푸드",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단구동",
+   "address": "강원특별자치도 원주시 천매봉길 142 (단구동) 101호",
+   "menus": [
+    {
+     "name": "한식뷔페",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-10",
+   "name": "삼광이용원",
+   "kind": "이용업",
+   "category": "미용·뷰티",
+   "dong": "봉산동",
+   "address": "강원특별자치도 원주시 삼광1길 9 (봉산동)",
+   "menus": [
+    {
+     "name": "이발(뒷면도 포함)",
+     "price": 6000
+    },
+    {
+     "name": "염색",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-11",
+   "name": "윤지헤어",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "우산동",
+   "address": "강원특별자치도 원주시 우산로 98 (우산동)",
+   "menus": []
+  },
+  {
+   "id": "goodprice-12",
+   "name": "원동뒷고기",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원동",
+   "address": "강원특별자치도 원주시 무실로 119-1 (원동, 원동아파트 상가동)",
+   "menus": [
+    {
+     "name": "뒷고기(200g)",
+     "price": 9000
+    },
+    {
+     "name": "삼겹살(200g)",
+     "price": 13000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-13",
+   "name": "박경아헤어샵",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "명륜동",
+   "address": "강원특별자치도 원주시 무실로 153 (명륜동) 상가나동 103호",
+   "menus": []
+  },
+  {
+   "id": "goodprice-14",
+   "name": "왕십리설렁탕양평해장국",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "우산동",
+   "address": "강원특별자치도 원주시 북원로 2473 (우산동)",
+   "menus": []
+  },
+  {
+   "id": "goodprice-15",
+   "name": "숯불바베큐치킨",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "학성동",
+   "address": "강원특별자치도 원주시 원문로 77 (학성동)",
+   "menus": []
+  },
+  {
+   "id": "goodprice-16",
+   "name": "설악숯불갈비분점",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단구동",
+   "address": "강원특별자치도 원주시 천매봉길 77 (단구동)",
+   "menus": [
+    {
+     "name": "돼지갈비",
+     "price": 16000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-17",
+   "name": "백가네우거지감자탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단계동",
+   "address": "강원특별자치도 원주시 한지공원길 194 (단계동)",
+   "menus": [
+    {
+     "name": "우거지뼈해장국",
+     "price": 9000
+    },
+    {
+     "name": "갈비탕",
+     "price": 9000
+    },
+    {
+     "name": "감자탕(소)",
+     "price": 23000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-18",
+   "name": "서아갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "단계동",
+   "address": "강원특별자치도 원주시 백간공원길 17-7 (단계동)",
+   "menus": [
+    {
+     "name": "돼지갈비 정식(점심특선)",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-19",
+   "name": "일등이용원",
+   "kind": "이용업",
+   "category": "미용·뷰티",
+   "dong": "중앙동",
+   "address": "강원특별자치도 원주시 중평길 32-4 (중앙동)",
+   "menus": [
+    {
+     "name": "컷트",
+     "price": 7000
+    },
+    {
+     "name": "염색(컷트 포함)",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-20",
+   "name": "다온닭한마리",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "무실동",
+   "address": "강원특별자치도 원주시 섬밭들1길 30-4 (무실동)",
+   "menus": [
+    {
+     "name": "닭한마리",
+     "price": 24000
+    },
+    {
+     "name": "닭곰탕",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-21",
+   "name": "3대원주김치만두",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "행구동",
+   "address": "강원특별자치도 원주시 행구로 475 (행구동) 1층",
+   "menus": [
+    {
+     "name": "만두국",
+     "price": 7500
+    },
+    {
+     "name": "칼국수",
+     "price": 7500
+    },
+    {
+     "name": "찐만두",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-22",
+   "name": "새무지개미용실",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "태장동",
+   "address": "강원특별자치도 원주시 흥양로86번길 11 (태장동)",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 10000
+    },
+    {
+     "name": "일반펌",
+     "price": 20000
+    },
+    {
+     "name": "뿌리염색",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-23",
+   "name": "원주김치만두",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "중앙동",
+   "address": "강원특별자치도 원주시 중앙시장길 31-2 (중앙동) 1층",
+   "menus": [
+    {
+     "name": "만두국",
+     "price": 7500
+    },
+    {
+     "name": "칼국수",
+     "price": 7500
+    },
+    {
+     "name": "찐만두",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-24",
+   "name": "돌부대찌개(우산점)",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "우산동",
+   "address": "강원특별자치도 원주시 상지대길 3 (우산동) 1층",
+   "menus": [
+    {
+     "name": "부대찌개",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-25",
+   "name": "배터져국수",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "소초면",
+   "address": "강원특별자치도 원주시 소초면 치악로 2328",
+   "menus": [
+    {
+     "name": "잔치국수",
+     "price": 7000
+    },
+    {
+     "name": "황태비빔국수",
+     "price": 8000
+    },
+    {
+     "name": "만두",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-26",
+   "name": "총각순대",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "봉산동",
+   "address": "강원특별자치도 원주시 삼광2길 11-20 (봉산동)",
+   "menus": [
+    {
+     "name": "순대국밥",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-27",
+   "name": "미식가",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "반곡동",
+   "address": "강원특별자치도 원주시 혁신로 39-1 (반곡동) 6층",
+   "menus": [
+    {
+     "name": "한우탕",
+     "price": 8800
+    },
+    {
+     "name": "한우불고기",
+     "price": 11900
+    },
+    {
+     "name": "육회비빔밥",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-28",
+   "name": "학교앞분식집",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "명륜동",
+   "address": "강원특별자치도 원주시 남원로 441-15 (명륜동) 1층 108호",
+   "menus": [
+    {
+     "name": "떡볶이",
+     "price": 4000
+    },
+    {
+     "name": "피카츄돈까스",
+     "price": 1000
+    },
+    {
+     "name": "떡꼬치",
+     "price": 1000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-29",
+   "name": "다래원",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "명륜동",
+   "address": "강원특별자치도 원주시 남원로527번길 6-64 (명륜동)",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "짬뽕",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-30",
+   "name": "세화네국수집",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "개운동",
+   "address": "강원특별자치도 원주시 개운2길 5 (개운동) 1층",
+   "menus": [
+    {
+     "name": "잔치국수",
+     "price": 5000
+    },
+    {
+     "name": "비빔국수",
+     "price": 5000
+    },
+    {
+     "name": "콩나물비빔밥",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-31",
+   "name": "포레스트커피",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "개운동",
+   "address": "강원특별자치도 원주시 송림길 18-2 (개운동)",
+   "menus": [
+    {
+     "name": "아메리카노",
+     "price": 4000
+    },
+    {
+     "name": "카페라떼",
+     "price": 4500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-32",
+   "name": "와와반점",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 현충로 58번길 42",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "짬뽕",
+     "price": 7000
+    },
+    {
+     "name": "우동",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-33",
+   "name": "암스퀘어커피로스터스",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 천사로 172 101호",
+   "menus": [
+    {
+     "name": "에스프레소",
+     "price": 1800
+    },
+    {
+     "name": "아메리카노",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼",
+     "price": 3500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-34",
+   "name": "필돈까스",
+   "kind": "양식",
+   "category": "음식점",
+   "dong": "흥업면",
+   "address": "강원특별자치도 원주시 흥업면 남원로 67",
+   "menus": [
+    {
+     "name": "치즈/고구마돈까스",
+     "price": 10000
+    },
+    {
+     "name": "우동세트로 변경",
+     "price": 1000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-35",
+   "name": "신사바버샵",
+   "kind": "이용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 남산로 192",
+   "menus": [
+    {
+     "name": "모히칸컷",
+     "price": 20000
+    },
+    {
+     "name": "투블럭컷",
+     "price": 20000
+    },
+    {
+     "name": "염색",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-36",
+   "name": "젠틀맨",
+   "kind": "이용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 평원로 60 2층",
+   "menus": [
+    {
+     "name": "커트+염색",
+     "price": 27000
+    },
+    {
+     "name": "염색",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-37",
+   "name": "치악산한우타운",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 무실밤골길 29-3",
+   "menus": [
+    {
+     "name": "한우국밥",
+     "price": 8000
+    },
+    {
+     "name": "한우곰탕",
+     "price": 8000
+    },
+    {
+     "name": "된장찌개",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-38",
+   "name": "횡성떡집",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 치악로 1803 1층 13호 남부시장",
+   "menus": [
+    {
+     "name": "인절미한팩",
+     "price": 2500
+    },
+    {
+     "name": "송편한팩",
+     "price": 3000
+    },
+    {
+     "name": "시루떡한팩",
+     "price": 3000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-39",
+   "name": "황골보리밥",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 운곡로 191",
+   "menus": [
+    {
+     "name": "보리밥",
+     "price": 11000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-40",
+   "name": "행운식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "흥업면",
+   "address": "강원특별자치도 원주시 흥업면 남원로 76",
+   "menus": [
+    {
+     "name": "가정식백반",
+     "price": 7000
+    },
+    {
+     "name": "된장찌개",
+     "price": 7000
+    },
+    {
+     "name": "소불고기",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-41",
+   "name": "할머니밥집",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙시장길 31-4",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-42",
+   "name": "한식뷔페식도락",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "무실동",
+   "address": "강원특별자치도 원주시 행가리1길 40 (무실동)",
+   "menus": [
+    {
+     "name": "오전식사",
+     "price": 8000
+    },
+    {
+     "name": "오후식사",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-43",
+   "name": "한식뷔페 원미",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 단관길 67-30",
+   "menus": [
+    {
+     "name": "한식뷔페",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-44",
+   "name": "친정만두",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "태장동",
+   "address": "강원특별자치도 원주시 치악로 2045 (태장동) 107호, 친정밥집",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-45",
+   "name": "치악한우암소머리곰탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 도말리길 35",
+   "menus": [
+    {
+     "name": "소머리곰탕",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-46",
+   "name": "진미본가",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙로 46-4",
+   "menus": [
+    {
+     "name": "뚝배기비빔밥",
+     "price": 7000
+    },
+    {
+     "name": "콩나물사골해장국",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-47",
+   "name": "지가네전주식백반",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 감영길 53-6",
+   "menus": [
+    {
+     "name": "전주식백반",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-48",
+   "name": "정담콩나물 국밥혁신점",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 건강로 25 104,105호",
+   "menus": [
+    {
+     "name": "콩나물국밥",
+     "price": 6000
+    },
+    {
+     "name": "김치콩나물국밥",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-49",
+   "name": "원주식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 섬밭들 1길 30-3",
+   "menus": [
+    {
+     "name": "가정식백반",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-50",
+   "name": "옛골만두",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "문막읍",
+   "address": "강원특별자치도 원주시 문막읍 동화택지길 3-7",
+   "menus": [
+    {
+     "name": "만두전골",
+     "price": 13000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-51",
+   "name": "중앙시장어머니손칼국수",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙시장길 6",
+   "menus": [
+    {
+     "name": "손칼국수",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-52",
+   "name": "신장터국밥",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 평원로 73",
+   "menus": [
+    {
+     "name": "뼈다귀해장국",
+     "price": 8000
+    },
+    {
+     "name": "한우국밥",
+     "price": 8000
+    },
+    {
+     "name": "갈비탕",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-53",
+   "name": "순대고",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙로 137",
+   "menus": [
+    {
+     "name": "순대국밥2인분",
+     "price": 12000
+    },
+    {
+     "name": "소머리국밥2인분",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-54",
+   "name": "수미감자탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 만대공원길 21",
+   "menus": [
+    {
+     "name": "우거지뼈해장국",
+     "price": 8000
+    },
+    {
+     "name": "순살해장국",
+     "price": 8000
+    },
+    {
+     "name": "감자탕 소",
+     "price": 29000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-55",
+   "name": "소초장터추어탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 금불3길 17-2",
+   "menus": [
+    {
+     "name": "추어탕",
+     "price": 11000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-56",
+   "name": "성원순대",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "흥업면",
+   "address": "강원특별자치도 원주시 흥업면 남원로 67",
+   "menus": [
+    {
+     "name": "순대국밥",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-57",
+   "name": "서래분식",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 원문로137번길 50",
+   "menus": [
+    {
+     "name": "김밥/떡볶이",
+     "price": 2000
+    },
+    {
+     "name": "만두국",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-58",
+   "name": "삼천원국밥",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 단구로 378",
+   "menus": [
+    {
+     "name": "콩나물국밥",
+     "price": 6000
+    },
+    {
+     "name": "선지해장국",
+     "price": 6000
+    },
+    {
+     "name": "비빔밥",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-59",
+   "name": "부론뚝배기감자탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "부론면",
+   "address": "강원특별자치도 원주시 부론면 법천시장길 26",
+   "menus": [
+    {
+     "name": "감자탕 소",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-60",
+   "name": "밥s프렌즈",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 치악고교길 1-12",
+   "menus": [
+    {
+     "name": "칼국수",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-61",
+   "name": "바우집",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 단관길 110-9",
+   "menus": [
+    {
+     "name": "들깨칼국수",
+     "price": 6000
+    },
+    {
+     "name": "콩나물비빔밥",
+     "price": 5000
+    },
+    {
+     "name": "웰빙시래기비빔밥",
+     "price": 6000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-62",
+   "name": "바우식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "흥업면",
+   "address": "강원특별자치도 원주시 흥업면 남원로 53",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-63",
+   "name": "바다앤육지",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 단구로 358",
+   "menus": [
+    {
+     "name": "선지해장국",
+     "price": 5000
+    },
+    {
+     "name": "콩나물해장국",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-64",
+   "name": "민생회관",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙로 46",
+   "menus": [
+    {
+     "name": "곤드레밥",
+     "price": 9000
+    },
+    {
+     "name": "불고기백반",
+     "price": 11000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-65",
+   "name": "명산식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 이화1길 41-15",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 8000
+    },
+    {
+     "name": "동태알찌개",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-66",
+   "name": "명가광판원조김밥",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 행구로 71 명가광판원주김밥",
+   "menus": [
+    {
+     "name": "잔치국수",
+     "price": 6000
+    },
+    {
+     "name": "광판참치김밥",
+     "price": 4500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-67",
+   "name": "맛대로부페",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 도말리길 41",
+   "menus": [
+    {
+     "name": "한식뷔페",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-68",
+   "name": "맛깔손",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 원일로 150-2",
+   "menus": [
+    {
+     "name": "백반",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-69",
+   "name": "만복추어탕",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 원일로 177-1",
+   "menus": [
+    {
+     "name": "추어탕",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-70",
+   "name": "땡벌해장국",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 나비허리길 50",
+   "menus": [
+    {
+     "name": "콩나물국밥",
+     "price": 7000
+    },
+    {
+     "name": "선지해장국",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-71",
+   "name": "동태랑코다리랑",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 평원로 37-1",
+   "menus": [
+    {
+     "name": "코다리찜",
+     "price": 25000
+    },
+    {
+     "name": "코다리구이",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-72",
+   "name": "동네밥상",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "신림면",
+   "address": "강원특별자치도 원주시 신림면 치악로 8",
+   "menus": [
+    {
+     "name": "요일백반(순두부찌개등)",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-73",
+   "name": "댓기리포차",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "문막읍",
+   "address": "강원특별자치도 원주시 문막읍 건등로 16-15",
+   "menus": [
+    {
+     "name": "삼겹살 600g",
+     "price": 24000
+    },
+    {
+     "name": "오징어숙회/해물파전",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-74",
+   "name": "대박칼만두",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "문막읍",
+   "address": "강원특별자치도 원주시 문막읍 건등로 20-19",
+   "menus": [
+    {
+     "name": "만두전골",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-75",
+   "name": "대가락",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 만대로 92",
+   "menus": [
+    {
+     "name": "수제돈까스",
+     "price": 8500
+    },
+    {
+     "name": "김치비빔밥",
+     "price": 7500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-76",
+   "name": "내고향생고기",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "지정면",
+   "address": "강원특별자치도 원주시 지정면 신지정로 325-2",
+   "menus": [
+    {
+     "name": "육회",
+     "price": 32000
+    },
+    {
+     "name": "육회비빔밥",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-77",
+   "name": "남애갯마을",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "봉산동",
+   "address": "강원특별자치도 원주시 봉산로 138 (봉산동) 1층 상가",
+   "menus": [
+    {
+     "name": "코다리조림(점심)",
+     "price": 11000
+    },
+    {
+     "name": "코다리조림",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-78",
+   "name": "꿀맛한식뷔페",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "지정면",
+   "address": "강원특별자치도 원주시 지정면 신지정로 205-11",
+   "menus": [
+    {
+     "name": "한식뷔페",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-79",
+   "name": "금성식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "일산동",
+   "address": "강원특별자치도 원주시 단구로75번길 50 (일산동) 1층",
+   "menus": [
+    {
+     "name": "소갈비찜",
+     "price": 21000
+    },
+    {
+     "name": "한우국밥",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-80",
+   "name": "곰식당",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 서원대로 410 109호",
+   "menus": [
+    {
+     "name": "가정식백반",
+     "price": 6500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-81",
+   "name": "강릉장칼국수국밥",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 동부순환로 313",
+   "menus": [
+    {
+     "name": "얼큰굴국밥",
+     "price": 7900
+    },
+    {
+     "name": "하얀굴국밥",
+     "price": 7900
+    }
+   ]
+  },
+  {
+   "id": "goodprice-82",
+   "name": "청송통닭",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 단구로 239",
+   "menus": [
+    {
+     "name": "후라이드(2box)",
+     "price": 20000
+    },
+    {
+     "name": "양념(2box)",
+     "price": 22000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-83",
+   "name": "동하갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙로 201-5 중원갈비",
+   "menus": [
+    {
+     "name": "돼지갈비(270g)",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-84",
+   "name": "설악숯불갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 금불4길 25-3",
+   "menus": [
+    {
+     "name": "돼지갈비(300g)",
+     "price": 16000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-85",
+   "name": "비원갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "흥업면",
+   "address": "강원특별자치도 원주시 흥업면 광터길 89",
+   "menus": [
+    {
+     "name": "돼지갈비(250g)",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-86",
+   "name": "불백",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 무실본동길 32 301호",
+   "menus": [
+    {
+     "name": "불백",
+     "price": 9000
+    },
+    {
+     "name": "간장불백",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-87",
+   "name": "봄내닭갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 봄마중길 20",
+   "menus": [
+    {
+     "name": "닭갈비(200g)",
+     "price": 9900
+    },
+    {
+     "name": "어린이닭갈비",
+     "price": 7900
+    }
+   ]
+  },
+  {
+   "id": "goodprice-88",
+   "name": "남이섬닭갈비",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 라옹정길 65",
+   "menus": [
+    {
+     "name": "닭갈비(200g)",
+     "price": 10900
+    },
+    {
+     "name": "어린이닭갈비",
+     "price": 8900
+    }
+   ]
+  },
+  {
+   "id": "goodprice-89",
+   "name": "형제칼국수",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 우산로 104",
+   "menus": [
+    {
+     "name": "칼국수",
+     "price": 6000
+    },
+    {
+     "name": "칼만두국",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-90",
+   "name": "석경칼국수",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 석경길 15",
+   "menus": [
+    {
+     "name": "칼국수/수제비",
+     "price": 8000
+    },
+    {
+     "name": "콩국수",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-91",
+   "name": "명품칼국수",
+   "kind": "한식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 치악로 1827",
+   "menus": [
+    {
+     "name": "칼국수",
+     "price": 8000
+    },
+    {
+     "name": "장칼국수",
+     "price": 8000
+    },
+    {
+     "name": "콩국수",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-92",
+   "name": "태장반점",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 흥양로 18번길 19-47",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "꼬막짬뽕",
+     "price": 9000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-93",
+   "name": "찰로원",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 남원로 637-16",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "짬뽕",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-94",
+   "name": "차이나먹거리",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 소방서길 44",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 5000
+    },
+    {
+     "name": "짬뽕",
+     "price": 7000
+    },
+    {
+     "name": "볶음밥",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-95",
+   "name": "연강춘",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 원일로 148-7",
+   "menus": [
+    {
+     "name": "짜장면",
+     "price": 6000
+    },
+    {
+     "name": "짬뽕",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-96",
+   "name": "동일각",
+   "kind": "중식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 현충로 58",
+   "menus": [
+    {
+     "name": "짬뽕",
+     "price": 7000
+    },
+    {
+     "name": "볶음밥",
+     "price": 7500
+    },
+    {
+     "name": "탕수육",
+     "price": 14000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-97",
+   "name": "바다별마켓",
+   "kind": "일식",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 반곡길 101",
+   "menus": [
+    {
+     "name": "모듬회(대)",
+     "price": 47000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-98",
+   "name": "청솔헤어테크",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 나비허리길 190",
+   "menus": [
+    {
+     "name": "컷트",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-99",
+   "name": "진헤어",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 현충로 234-13 상록프라자",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 10000
+    },
+    {
+     "name": "퍼머염색",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-100",
+   "name": "인코스헤어샵",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 현충로 1",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 8000
+    },
+    {
+     "name": "파마",
+     "price": 20000
+    },
+    {
+     "name": "염색",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-101",
+   "name": "은조헤어샵",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 반곡길 46",
+   "menus": [
+    {
+     "name": "커트(학생)",
+     "price": 10000
+    },
+    {
+     "name": "커트(일반)",
+     "price": 12000
+    },
+    {
+     "name": "펌(일반)",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-102",
+   "name": "도아에스테틱 안녕예쁜아속눈썹&왁싱원주무실점",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 능라동길 42 프라임시티 2층 203호",
+   "menus": [
+    {
+     "name": "케라틴펌",
+     "price": 25000
+    },
+    {
+     "name": "언더펌",
+     "price": 15000
+    },
+    {
+     "name": "브라질왁싱",
+     "price": 50000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-103",
+   "name": "블루밍아이래쉬",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 혁신로 37-2",
+   "menus": [
+    {
+     "name": "속눈썹연장",
+     "price": 33000
+    },
+    {
+     "name": "속눈썹펌",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-104",
+   "name": "마을미용실",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 우물시장길 28",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 9000
+    },
+    {
+     "name": "퍼머(경로)",
+     "price": 20000
+    },
+    {
+     "name": "경로커트",
+     "price": 5000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-105",
+   "name": "골목길미용실",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 평원안길 52",
+   "menus": [
+    {
+     "name": "커트",
+     "price": 10000
+    },
+    {
+     "name": "염색",
+     "price": 20000
+    },
+    {
+     "name": "파마",
+     "price": 30000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-106",
+   "name": "가위와바리깡",
+   "kind": "미용업",
+   "category": "미용·뷰티",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 한지공원길 28",
+   "menus": [
+    {
+     "name": "성인컷(남성)",
+     "price": 9000
+    },
+    {
+     "name": "초중고학생컷",
+     "price": 8000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-107",
+   "name": "부론장",
+   "kind": "숙박업",
+   "category": "생활서비스",
+   "dong": "부론면",
+   "address": "강원특별자치도 원주시 부론면 법천시장길 70",
+   "menus": [
+    {
+     "name": "2인실(평일/주말동일)",
+     "price": 40000
+    },
+    {
+     "name": "3인실(평일/주말동일)",
+     "price": 60000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-108",
+   "name": "또아리하우스",
+   "kind": "숙박업",
+   "category": "생활서비스",
+   "dong": "판부면",
+   "address": "강원특별자치도 원주시 판부면 치악로 966",
+   "menus": [
+    {
+     "name": "4인 도미토리",
+     "price": 25000
+    },
+    {
+     "name": "2인실",
+     "price": 80000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-109",
+   "name": "하우스세탁소편의점",
+   "kind": "세탁업",
+   "category": "청소·세탁",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 늘품로 13 하우스세탁소",
+   "menus": [
+    {
+     "name": "양복상하의",
+     "price": 10000
+    },
+    {
+     "name": "넥타이",
+     "price": 2000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-110",
+   "name": "전통카페하임",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 북원로 2718번길 18 카페하임",
+   "menus": [
+    {
+     "name": "아메리카노",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼",
+     "price": 3500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-111",
+   "name": "카페셜리",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "문막읍",
+   "address": "강원특별자치도 원주시 문막읍 원문로 1640",
+   "menus": [
+    {
+     "name": "아메리카노",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼",
+     "price": 3000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-112",
+   "name": "청은찻집",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 중앙로 147",
+   "menus": [
+    {
+     "name": "커피",
+     "price": 2000
+    },
+    {
+     "name": "국산차",
+     "price": 2000
+    }
+   ]
+  },
+  {
+   "id": "goodprice-113",
+   "name": "예인로스팅",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 서원대로 383 122호",
+   "menus": [
+    {
+     "name": "아메리카노",
+     "price": 2500
+    },
+    {
+     "name": "에스프레소",
+     "price": 2500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-114",
+   "name": "라띠에르베이커리",
+   "kind": "베이커리",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 우산초교길 37",
+   "menus": [
+    {
+     "name": "단팥빵/소보루",
+     "price": 1400
+    }
+   ]
+  },
+  {
+   "id": "goodprice-115",
+   "name": "더판다관설점",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 치악고교길 24-7",
+   "menus": [
+    {
+     "name": "아메리카노",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼",
+     "price": 3500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-116",
+   "name": "단계빵집",
+   "kind": "베이커리",
+   "category": "음식점",
+   "dong": "원주시",
+   "address": "강원특별자치도 원주시 북원로 2235-12",
+   "menus": [
+    {
+     "name": "단팥빵",
+     "price": 2200
+    },
+    {
+     "name": "소금버터빵",
+     "price": 2500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-117",
+   "name": "날으는자전거",
+   "kind": "기타요식업",
+   "category": "카페",
+   "dong": "판부면",
+   "address": "강원특별자치도 원주시 판부면 금대길 15-4",
+   "menus": [
+    {
+     "name": "아메리카노/시골커피",
+     "price": 3000
+    },
+    {
+     "name": "카페라떼/생강차",
+     "price": 4500
+    }
+   ]
+  },
+  {
+   "id": "goodprice-118",
+   "name": "더바름비스포크",
+   "kind": "기타비요식업",
+   "category": "생활서비스",
+   "dong": "단계동",
+   "address": "강원특별자치도 원주시 봉화로 171 (단계동) 101호, 일산동양복점",
+   "menus": [
+    {
+     "name": "자켓대여",
+     "price": 30000
+    },
+    {
+     "name": "바지대여",
+     "price": 15000
+    }
+   ]
+  }
+ ]
+}

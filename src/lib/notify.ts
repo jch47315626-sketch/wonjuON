@@ -1,7 +1,8 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { nextPutOutDays, TRASH_RULE } from '@/utils/trash';
+import { settingsStore } from '@/data/settings';
+import { nextPutOutDays, recycleTonight, TRASH_RULE } from '@/utils/trash';
 
 /**
  * 휴대폰 안에서 예약하는 알림 (서버 없이 동작).
@@ -60,7 +61,12 @@ export async function syncTrashAlerts(on: boolean) {
         identifier: `${TRASH_PREFIX}${day}`,
         content: {
           title: '오늘 쓰레기 내놓는 날이에요',
-          body: `${TRASH_RULE.from}부터 ${TRASH_RULE.until}까지 ${TRASH_RULE.place}에 내놓아요.`,
+          body: [
+            `${TRASH_RULE.from}부터 ${TRASH_RULE.until}까지 ${TRASH_RULE.place}에 내놓아요.`,
+            ((r) => (r ? `재활용: ${r}` : '재활용은 쉬는 날이에요.'))(
+              recycleTonight(settingsStore.get().trashArea, new Date(`${day}T12:00:00`)),
+            ),
+          ].join(' '),
         },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
       });

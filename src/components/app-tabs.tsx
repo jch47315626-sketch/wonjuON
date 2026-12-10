@@ -15,6 +15,8 @@ import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icon-paths';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { useAlbaPosts } from '@/data/alba';
+import { useMartLabel } from '@/data/mart';
 import { useTheme } from '@/hooks/use-theme';
 
 type Choice = { href: '/jobs' | '/alba'; label: string; desc: string; icon: IconName };
@@ -32,7 +34,7 @@ const WORK_CHOICES: Choice[] = [
   {
     href: '/jobs',
     label: '공공일자리',
-    desc: '공공기관·노인일자리·시청 채용',
+    desc: '공공기관·어르신 채용·시청 채용',
     icon: 'briefcase',
   },
   { href: '/alba', label: '알바', desc: '원주 사장님이 직접 올린 알바', icon: 'coffee' },
@@ -54,6 +56,15 @@ const TABS: Tab[] = [
 const CELL_WIDTH = `${100 / TABS.length}%` as const;
 
 export default function AppTabs() {
+  // 할인 가격이 아직 없으면 '마트'(쉬는 날·전단·지도)라고만 써요
+  const mart = useMartLabel();
+  const { posts } = useAlbaPosts();
+  const choicesOf = (t: Tab) =>
+    t.choices?.map((c) =>
+      c.href === '/alba' && posts.length === 0
+        ? { ...c, desc: '아직 올라온 알바가 없어요 · 사장님은 여기서 올려요' }
+        : c,
+    );
   return (
     <Tabs>
       <TabSlot style={styles.slot} />
@@ -69,12 +80,12 @@ export default function AppTabs() {
                       <HiddenTrigger />
                     </TabTrigger>
                   )),
-                  <ChooserButton key={t.name} tab={t} choices={t.choices} />,
+                  <ChooserButton key={t.name} tab={t} choices={choicesOf(t) ?? t.choices} />,
                 ]
               : [
                   <TabTrigger key={t.name} name={t.name} href={t.href as never} asChild>
                     <TabButton icon={t.icon} path={t.href}>
-                      {t.label}
+                      {t.name === 'mart' ? mart.label : t.label}
                     </TabButton>
                   </TabTrigger>,
                 ],

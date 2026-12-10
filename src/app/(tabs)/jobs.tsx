@@ -10,12 +10,12 @@ import { daysLeft, SOON_DAYS, useJobs } from '@/data/jobs';
 import { useTheme } from '@/hooks/use-theme';
 import { formatUpdatedAt } from '@/utils/date';
 
-const KINDS = ['전체', '공공기관', '노인일자리', '원주시청'] as const;
+const KINDS = ['전체', '공공기관', '어르신 채용', '원주시청'] as const;
 /** 공고 id 앞머리로 출처 나누기 (gojobs-, senuri-, notice-) */
 const KIND_PREFIX: Record<(typeof KINDS)[number], string> = {
   전체: '',
   공공기관: 'gojobs-',
-  노인일자리: 'senuri-',
+  '어르신 채용': 'senuri-',
   원주시청: 'notice-',
 };
 const ALL_DONGS = '모든 동네';

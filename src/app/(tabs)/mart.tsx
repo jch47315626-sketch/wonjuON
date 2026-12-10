@@ -47,6 +47,8 @@ export default function MartScreen() {
     if (params.q != null) setQuery(params.q);
   }
   const q = query.trim();
+  // 할인 가격이 아직 하나도 없으면 빈 검색·목록 대신 쉬는 날·전단·지도만 보여 줘요
+  const hasDeals = deals.length > 0;
 
   const shown = deals
     .filter((d) => chain === ALL || storeOf(d)?.chain === chain)
@@ -64,40 +66,44 @@ export default function MartScreen() {
 
   return (
     <Screen
-      title="마트 할인"
+      title={hasDeals ? '마트 할인' : '마트'}
       subtitle={
-        inspectDay
-          ? `원주 마트 할인·1+1 ${deals.length}개 · ${formatDay(inspectDay)} 조사`
-          : '원주 마트 이번 주 할인·1+1'
+        !hasDeals
+          ? '원주 마트 쉬는 날·전단·지도'
+          : inspectDay
+            ? `원주 마트 할인·1+1 ${deals.length}개 · ${formatDay(inspectDay)} 조사`
+            : '원주 마트 이번 주 할인·1+1'
       }>
-      <View style={styles.searchArea}>
-        <SearchBox
-          value={query}
-          onChangeText={search}
-          placeholder="찾는 품목 (예: 우유, 계란, 라면)"
-          accessibilityLabel="마트 할인 품목 검색"
-        />
-        {!q ? (
-          <View style={styles.suggestions}>
-            {MART_SUGGESTIONS.map((s) => (
-              <Pressable
-                key={s}
-                onPress={() => search(s)}
-                accessibilityRole="button"
-                accessibilityLabel={`${s} 찾기`}
-                style={[
-                  styles.suggestion,
-                  {
-                    borderColor: theme.border,
-                    backgroundColor: theme.backgroundElement,
-                  },
-                ]}>
-                <ThemedText type="small">{s}</ThemedText>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-      </View>
+      {hasDeals ? (
+        <View style={styles.searchArea}>
+          <SearchBox
+            value={query}
+            onChangeText={search}
+            placeholder="찾는 품목 (예: 우유, 계란, 라면)"
+            accessibilityLabel="마트 할인 품목 검색"
+          />
+          {!q ? (
+            <View style={styles.suggestions}>
+              {MART_SUGGESTIONS.map((s) => (
+                <Pressable
+                  key={s}
+                  onPress={() => search(s)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${s} 찾기`}
+                  style={[
+                    styles.suggestion,
+                    {
+                      borderColor: theme.border,
+                      backgroundColor: theme.backgroundElement,
+                    },
+                  ]}>
+                  <ThemedText type="small">{s}</ThemedText>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+        </View>
+      ) : null}
       {!q ? (
         <>
           <SectionTitle title="원주 마트별 안내" />
@@ -111,60 +117,64 @@ export default function MartScreen() {
           <SectionGap />
         </>
       ) : null}
-      <ChipRow
-        options={CHIPS}
-        value={chain}
-        onChange={(c) => {
-          setChain(c);
-          setLimit(PAGE);
-        }}
-      />
-      <ChipRow
-        options={KINDS}
-        value={kind}
-        onChange={(k) => {
-          setKind(k);
-          setLimit(PAGE);
-        }}
-      />
-      <SectionGap />
-      <SectionTitle
-        title={q ? `'${q}' 할인 ${shown.length}개 · 싼 순서` : '많이 아끼는 순서'}
-        right={sample ? <Badge label="예시" /> : null}
-      />
-      {shown.length === 0 ? (
-        <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
-          {deals.length === 0
-            ? '원주 마트 할인 정보를 모으는 중이에요. 매주 금요일 조사한 가격이 며칠 뒤 채워져요.'
-            : q
-              ? `이번 주 '${q}' 할인·1+1 상품이 없어요. 다른 이름으로 찾거나 아래 전단을 찾아보세요.`
-              : '이 마트에서는 이번 주 할인·1+1 상품이 없어요. 다른 마트를 골라 보세요.'}
-        </ThemedText>
-      ) : (
-        shown
-          .slice(0, limit)
-          .map((d, n, arr) => (
-            <DealRow
-              key={d.id}
-              deal={d}
-              store={storeOf(d)?.name ?? ''}
-              last={n === arr.length - 1}
-            />
-          ))
-      )}
-      {shown.length > limit ? (
-        <ListRow onPress={() => setLimit((l) => l + PAGE)} last>
-          <ThemedText type="smallBold" style={[styles.more, { color: theme.textSecondary }]}>
-            {shown.length - limit}개 더 보기
+      {hasDeals ? (
+        <>
+          <ChipRow
+            options={CHIPS}
+            value={chain}
+            onChange={(c) => {
+              setChain(c);
+              setLimit(PAGE);
+            }}
+          />
+          <ChipRow
+            options={KINDS}
+            value={kind}
+            onChange={(k) => {
+              setKind(k);
+              setLimit(PAGE);
+            }}
+          />
+          <SectionGap />
+          <SectionTitle
+            title={q ? `'${q}' 할인 ${shown.length}개 · 싼 순서` : '많이 아끼는 순서'}
+            right={sample ? <Badge label="예시" /> : null}
+          />
+          {shown.length === 0 ? (
+            <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
+              {deals.length === 0
+                ? '원주 마트 할인 정보를 모으는 중이에요. 매주 금요일 조사한 가격이 며칠 뒤 채워져요.'
+                : q
+                  ? `이번 주 '${q}' 할인·1+1 상품이 없어요. 다른 이름으로 찾거나 아래 전단을 찾아보세요.`
+                  : '이 마트에서는 이번 주 할인·1+1 상품이 없어요. 다른 마트를 골라 보세요.'}
+            </ThemedText>
+          ) : (
+            shown
+              .slice(0, limit)
+              .map((d, n, arr) => (
+                <DealRow
+                  key={d.id}
+                  deal={d}
+                  store={storeOf(d)?.name ?? ''}
+                  last={n === arr.length - 1}
+                />
+              ))
+          )}
+          {shown.length > limit ? (
+            <ListRow onPress={() => setLimit((l) => l + PAGE)} last>
+              <ThemedText type="smallBold" style={[styles.more, { color: theme.textSecondary }]}>
+                {shown.length - limit}개 더 보기
+              </ThemedText>
+            </ListRow>
+          ) : null}
+          <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
+            출처: {source.replace(/\s*\(예시\)/, '') || '한국소비자원 참가격'} (매주 금요일 조사).
+            매장 가격은 그날그날 달라질 수 있으니 계산대에서 꼭 확인하세요.
           </ThemedText>
-        </ListRow>
-      ) : null}
-      <ThemedText type="small" themeColor="textSecondary" style={styles.note}>
-        출처: {source.replace(/\s*\(예시\)/, '') || '한국소비자원 참가격'} (매주 금요일 조사). 매장
-        가격은 그날그날 달라질 수 있으니 계산대에서 꼭 확인하세요.
-      </ThemedText>
 
-      <SectionGap />
+          <SectionGap />
+        </>
+      ) : null}
       <SectionTitle title="이번 주 전단 찾아보기" />
       {FLYER_LINKS.filter((f) => chain === ALL || f.chain === chain).map((f, n, arr) => (
         <ListRow

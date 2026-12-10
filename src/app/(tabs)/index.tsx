@@ -212,7 +212,7 @@ export default function HomeScreen() {
         </Fragment>
       ))}
       <SectionGap />
-      <ServiceGrid items={HOME_SERVICES} />
+      <ServiceGrid items={HOME_SERVICES} hideEmpty />
       {rest.map((key) => (
         <Fragment key={key}>
           <SectionGap />

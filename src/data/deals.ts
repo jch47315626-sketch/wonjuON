@@ -17,6 +17,25 @@ const DEAL_WORDS = [
   '세일',
 ];
 
+/**
+ * 낱말이 걸려도 할인·혜택이 아닌 글 (사업자 모집·면접, 검사 안내, 기부 소식 등).
+ * 2026-12-10 시민 눈 평가에서 'HIV 익명검사', '바우처택시 사업자 면접'이 할인에 섞여 나와서 넣었어요.
+ */
+const NOT_DEALS = [
+  '사업자',
+  '면접',
+  '응시',
+  '검사',
+  '기부',
+  '원 전달',
+  '모금',
+  '공모',
+  '강사',
+  '채용',
+];
+const isDeal = (title: string) =>
+  DEAL_WORDS.some((w) => title.includes(w)) && !NOT_DEALS.some((w) => title.includes(w));
+
 export type DealNews = {
   id: string;
   kind: '시청' | '뉴스';
@@ -36,7 +55,7 @@ export type DealNews = {
  */
 export function pickDeals(notices: Notice[], news: News[]): DealNews[] {
   const fromNotices: DealNews[] = notices
-    .filter((n) => DEAL_WORDS.some((w) => n.title.includes(w)))
+    .filter((n) => isDeal(n.title))
     .map((n) => ({
       id: `notice-${n.id}`,
       kind: '시청',
@@ -49,7 +68,7 @@ export function pickDeals(notices: Notice[], news: News[]): DealNews[] {
       date: n.date,
     }));
   const fromNews: DealNews[] = news
-    .filter((n) => DEAL_WORDS.some((w) => n.title.includes(w)))
+    .filter((n) => isDeal(n.title))
     .map((n) => ({
       id: `news-${n.id}`,
       kind: '뉴스',
