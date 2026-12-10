@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { TopNews } from '@/types';
+import { shortTitle } from '@/utils/short-title';
 
 /** 'n시간 전' / '12월 10일' */
 function ago(iso: string): string {
@@ -41,7 +42,7 @@ export function TopNewsCard({ item }: { item: TopNews }) {
         </ThemedText>
       </View>
       <ThemedText style={styles.title} numberOfLines={4}>
-        {item.title}
+        {shortTitle(item.title)}
       </ThemedText>
       {item.summary ? (
         <ThemedText type="small" style={styles.summary} numberOfLines={2}>

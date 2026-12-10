@@ -26,7 +26,7 @@ export function NoticeCard({ item, width }: { item: Notice; width?: DimensionVal
       tag={item.source === 'daangn' ? '당근' : item.topic}
       title={item.title}
       meta={meta}
-      titleLines={3}
+      titleLines={2}
       width={width}
       onPress={() => WebBrowser.openBrowserAsync(item.url)}
       accessibilityHint={
