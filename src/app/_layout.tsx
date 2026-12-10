@@ -36,6 +36,11 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="saved" options={{ title: '저장한 곳' }} />
         <Stack.Screen name="clinic-register" options={{ title: '병원 신청' }} />
+        {/* 관심사 고르기: 처음 열 때 한 번, 그 뒤엔 전체 탭에서 */}
+        <Stack.Screen
+          name="interests"
+          options={{ headerShown: false, animation: 'slide_from_bottom' }}
+        />
         {/* 전체 탭·홈 바로가기에서 여는 화면: 제목과 뒤로 버튼은 화면 안(Screen)에서 그려요 */}
         {['restaurants', 'events', 'deals', 'realestate', 'support', 'medical', 'trash', 'bus'].map((name) => (
           <Stack.Screen key={name} name={name} options={{ headerShown: false }} />

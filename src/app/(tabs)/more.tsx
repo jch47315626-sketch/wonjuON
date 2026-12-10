@@ -8,6 +8,7 @@ import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ServiceGrid } from '@/components/service-grid';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import { interestLabel, useInterests, validPicks } from '@/data/interests';
 import { rescheduleAllDeadlines } from '@/data/saved';
 import { settingsStore, useSettings } from '@/data/settings';
 import { syncTrashAlerts } from '@/lib/notify';
@@ -21,6 +22,7 @@ export default function MoreScreen() {
   const router = useRouter();
   const [showSources, setShowSources] = useState(false);
   const settings = useSettings();
+  const picks = validPicks(useInterests().picks);
   return (
     <Screen title="전체" subtitle="원주ON 서비스를 모두 모았어요">
       <SectionTitle title="원주 생활" />
@@ -60,6 +62,14 @@ export default function MoreScreen() {
       )}
       <SectionGap />
       <SectionTitle title="나의 원주ON" />
+      <Row
+        icon="sliders-horizontal"
+        label="관심사 바꾸기"
+        hint={
+          picks.length ? picks.map(interestLabel).join(', ') : '고르면 홈 위쪽에 먼저 보여 드려요'
+        }
+        onPress={() => router.push('/interests')}
+      />
       <Row icon="bookmark" label="저장한 곳" onPress={() => router.push('/saved')} />
       <Row
         icon="info"
@@ -120,11 +130,13 @@ function Toggle({
 function Row({
   icon,
   label,
+  hint,
   onPress,
   open,
 }: {
   icon: IconName;
   label: string;
+  hint?: string;
   onPress: () => void;
   open?: boolean;
 }) {
@@ -138,7 +150,14 @@ function Row({
         pressed && { backgroundColor: theme.backgroundElement },
       ]}>
       <Icon name={icon} size={22} color={theme.text} />
-      <ThemedText style={styles.rowText}>{label}</ThemedText>
+      <View style={styles.toggleText}>
+        <ThemedText style={styles.rowLabel}>{label}</ThemedText>
+        {hint ? (
+          <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+            {hint}
+          </ThemedText>
+        ) : null}
+      </View>
       <View style={open ? styles.rotated : undefined}>
         <Icon name="chevron-right" size={18} color={theme.textSecondary} />
       </View>
@@ -153,11 +172,6 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingHorizontal: Spacing.three + Spacing.one,
     paddingVertical: Spacing.three,
-  },
-  rowText: {
-    flex: 1,
-    fontSize: 16,
-    fontWeight: 600,
   },
   rowLabel: {
     fontSize: 16,
