@@ -15,7 +15,6 @@ import { Spacing } from '@/constants/theme';
 import { useEvents } from '@/data/events';
 import { pickIssues } from '@/data/issues';
 import { isCityJob } from '@/data/jobs';
-import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
@@ -35,8 +34,7 @@ export default function HomeScreen() {
   const restaurants = pickOfTheDay(all, 4);
   // 채용 글은 일자리 탭 '공공일자리'에서만 보여요
   const notices = useNotices().notices.filter((n) => !isCityJob(n));
-  const { news } = useNews();
-  const issues = pickIssues(news, notices);
+  const issues = pickIssues(notices);
   const [allNotices, setAllNotices] = useState(false);
   const shownNotices = allNotices ? notices : notices.slice(0, 4);
 
