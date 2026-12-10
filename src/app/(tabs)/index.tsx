@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { CardGrid, CardRail } from '@/components/card-grid';
 import { EventCard } from '@/components/event-card';
+import { MartHomeCard } from '@/components/mart-guide';
 import { Icon } from '@/components/icon';
 import { NoticeCard } from '@/components/notice-card';
 import { PhotoCard } from '@/components/photo-card';
@@ -21,6 +22,7 @@ import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
 import { HOME_SERVICES, ServiceGrid } from '@/components/service-grid';
 import { TodayCard } from '@/components/today-card';
+import { TopNewsCard } from '@/components/top-news-card';
 import { useTheme } from '@/hooks/use-theme';
 import { splitEvents, todayIso } from '@/utils/date';
 
@@ -35,8 +37,12 @@ export default function HomeScreen() {
   const restaurants = pickOfTheDay(all, 4);
   // 채용 글은 일자리 탭 '공공일자리'에서만 보여요
   const notices = useNotices().notices.filter((n) => !isCityJob(n));
-  const { news } = useNews();
-  const issues = pickIssues(news, notices);
+  const { news, top } = useNews();
+  // 맨 위 '오늘의 원주 뉴스'에 나온 기사는 이슈 목록에서 빼요
+  const issues = pickIssues(
+    news.filter((n) => n.id !== top?.id),
+    notices,
+  );
   const [allNotices, setAllNotices] = useState(false);
   const shownNotices = allNotices ? notices : notices.slice(0, 4);
 
@@ -66,9 +72,13 @@ export default function HomeScreen() {
           </View>
         </View>
       }>
+      {top ? <TopNewsCard item={top} /> : null}
       <TodayCard />
       <SearchBoxLink />
       <ServiceGrid items={HOME_SERVICES} />
+      <SectionGap />
+      <SectionTitle title="이번 주 마트" />
+      <MartHomeCard />
       <SectionGap />
       <SectionTitle title="지금 원주 이슈" />
       {issues.length === 0 ? (

@@ -1,4 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import { Badge } from '@/components/badge';
 import { ChipRow } from '@/components/chip-row';
 import { Icon } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
+import { MartGuideRail } from '@/components/mart-guide';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { SearchBox } from '@/components/search-box';
 import { ThemedText } from '@/components/themed-text';
@@ -36,7 +38,14 @@ export default function MartScreen() {
   const [chain, setChain] = useState<(typeof CHIPS)[number]>(ALL);
   const [kind, setKind] = useState<(typeof KINDS)[number]>('모두');
   const [limit, setLimit] = useState(PAGE);
-  const [query, setQuery] = useState('');
+  // 검색 화면에서 '마트별로 모두 보기'로 오면 ?q=검색어 로 들어와요
+  const params = useLocalSearchParams<{ q?: string }>();
+  const [query, setQuery] = useState(params.q ?? '');
+  const [lastParam, setLastParam] = useState(params.q);
+  if (params.q !== lastParam) {
+    setLastParam(params.q);
+    if (params.q != null) setQuery(params.q);
+  }
   const q = query.trim();
 
   const shown = deals
@@ -89,6 +98,19 @@ export default function MartScreen() {
           </View>
         ) : null}
       </View>
+      {!q ? (
+        <>
+          <SectionTitle title="원주 마트별 안내" />
+          <MartGuideRail
+            selected={chain === ALL ? undefined : chain}
+            onSelect={(c) => {
+              setChain((now) => (now === c ? ALL : c));
+              setLimit(PAGE);
+            }}
+          />
+          <SectionGap />
+        </>
+      ) : null}
       <ChipRow
         options={CHIPS}
         value={chain}

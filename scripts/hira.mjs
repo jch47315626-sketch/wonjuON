@@ -16,6 +16,8 @@ const DETAIL = 'https://apis.data.go.kr/B551182/MadmDtlInfoService2.8/getSpcSbjt
 const SIDO_GANGWON = '320000';
 /** 심평원 진료과목 코드: 피부과 */
 const DERM = '14';
+/** 상세 정보에 쓸 시간 (전체 수집이 Actions 시간 제한에 걸려 통째로 취소되지 않게) */
+const DETAIL_BUDGET_MS = 6 * 60_000;
 
 const digits = (s) => String(s ?? '').replace(/\D/g, '');
 const normName = (s) => String(s ?? '').replace(/\s|\(.*?\)|의료법인|재단법인/g, '');
@@ -36,13 +38,17 @@ export async function fetchWonjuDerm(key) {
   }
   const wonju = all.filter((i) => /원주시/.test(i.addr ?? ''));
   console.log(`hira: 강원 피부과 진료 ${all.length}곳 중 원주 ${wonju.length}곳`);
+  // 심평원이 가끔 빈 목록을 돌려줘요. 그대로 저장하면 피부과 정보가 다 사라지니 실패로 봐요
+  if (wonju.length === 0) throw new Error('심평원 목록이 비어 있어요 (잠깐 오류로 보고 지난번 값을 써요)');
 
   const out = [];
   let fails = 0;
+  // 상세는 병원마다 한 번씩 불러 오래 걸려요. 정해진 시간이 지나면 남은 곳은 지난번 값을 써요
+  const until = Date.now() + DETAIL_BUDGET_MS;
   for (const i of wonju) {
     let dermSpecialists = null;
     // 상세 서비스가 막혀 있으면(활용신청 전 등) 계속 부르지 않아요
-    if (fails < 3)
+    if (fails < 3 && Date.now() < until)
       try {
         const items = xmlItems(
           await fetchText(
@@ -63,6 +69,8 @@ export async function fetchWonjuDerm(key) {
       }
     out.push({ ykiho: i.ykiho, name: i.yadmNm, tel: i.telno, addr: i.addr, dermSpecialists });
   }
+  const missing = out.filter((d) => d.dermSpecialists == null).length;
+  if (missing) console.warn(`hira: ${missing}곳은 전문의 수를 못 읽어 지난번 값을 써요`);
   return out;
 }
 

@@ -7,16 +7,34 @@
  */
 import { writeFile } from 'node:fs/promises';
 
-import { fetchWonjuJobs } from './jobs.mjs';
+import { carryOverJobs, fetchWonjuJobs } from './jobs.mjs';
 
 /** 문서 크기(1MB) 안에 넉넉히 */
 const MAX_ITEMS = 1500;
 
 try {
-  const { items: all, sources } = await fetchWonjuJobs();
-  const items = all.slice(0, MAX_ITEMS);
+  const { items: fresh, sources } = await fetchWonjuJobs();
   for (const s of sources)
-    console.log(`- ${s.name}: ${s.count}건${s.error ? ` (실패: ${s.error})` : ''}`);
+    console.log(
+      `- ${s.name}: ${s.count}건${s.partial ? ' (중간에 멈춤)' : ''}${s.error ? ` (실패: ${s.error})` : ''}`,
+    );
+  const toFile = process.argv.includes('--file');
+  let db;
+  let prevItems = [];
+  if (!toFile) {
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT 가 없습니다.');
+    const { cert, initializeApp } = await import('firebase-admin/app');
+    const { getFirestore } = await import('firebase-admin/firestore');
+    initializeApp({ credential: cert(JSON.parse(raw)) });
+    db = getFirestore();
+    db.settings({ ignoreUndefinedProperties: true });
+    if (sources.some((s) => s.error || s.partial))
+      prevItems = (await db.doc('summaries/jobs').get()).data()?.items ?? [];
+  }
+  const { items: kept, carried } = carryOverJobs(fresh, sources, prevItems);
+  if (carried) console.log(`실패·중간에 멈춘 출처는 지난번 공고 ${carried}건을 그대로 남겨요`);
+  const items = kept.slice(0, MAX_ITEMS);
   if (items.length === 0) {
     // 모든 출처가 실패하면 예전 공고를 지우지 않고 빨간불로 알려요
     throw new Error('원주 일자리 공고를 하나도 못 가져왔어요. 위 실패 이유를 확인하세요.');
@@ -26,17 +44,10 @@ try {
     sources: sources.map(({ name, count }) => ({ name, count })),
     items,
   };
-  if (process.argv.includes('--file')) {
+  if (toFile) {
     await writeFile(new URL('../src/data/jobs.json', import.meta.url), JSON.stringify(out) + '\n');
     console.log(`jobs: ${items.length}건 → src/data/jobs.json`);
   } else {
-    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-    if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT 가 없습니다.');
-    const { cert, initializeApp } = await import('firebase-admin/app');
-    const { getFirestore } = await import('firebase-admin/firestore');
-    initializeApp({ credential: cert(JSON.parse(raw)) });
-    const db = getFirestore();
-    db.settings({ ignoreUndefinedProperties: true });
     await db.doc('summaries/jobs').set(out);
     console.log(`jobs: ${items.length}건 저장`);
   }

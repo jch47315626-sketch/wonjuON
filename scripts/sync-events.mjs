@@ -36,7 +36,11 @@ async function attempt(name, fn) {
   }
 }
 
-export async function collectEvents() {
+/**
+ * prevItems: 지난번 저장한 행사. 한 출처가 실패하면 그 출처 행사를 지난번 것으로 채워요
+ * (원주시청 홈페이지가 가끔 연결을 끊어서, 그날만 시청 행사가 통째로 사라지는 걸 막아요).
+ */
+export async function collectEvents({ prevItems = [] } = {}) {
   const key = process.env.TOURAPI_KEY;
   const from = kstDay(-KEEP_PAST_DAYS);
   const results = [
@@ -46,6 +50,13 @@ export async function collectEvents() {
     await attempt(CITY_SOURCE, () => fetchCityEvents({ from })),
     await attempt(WCF_SOURCE, () => fetchWcfEvents({ from })),
   ];
+  for (const r of results) {
+    if (!r.error) continue;
+    r.items = prevItems
+      .filter((e) => e.source === r.name)
+      .map((e) => ({ ...e, alsoFrom: undefined }));
+    if (r.items.length) console.log(`${r.name}: 실패해서 지난번 행사 ${r.items.length}건을 그대로 써요`);
+  }
   const { events, merged } = mergeEvents(...results.map((r) => r.items));
   // 문서 하나 크기(1MB)를 넘지 않게 설명은 앞부분만
   const kept = events
@@ -60,11 +71,24 @@ export async function collectEvents() {
   const byCat = {};
   for (const e of kept) byCat[e.category] = (byCat[e.category] ?? 0) + 1;
   console.log('분류별:', byCat);
-  return { events: kept, counts, failed: results.every((r) => r.error) };
+  return { events: kept, counts, failed: results.every((r) => r.error && !r.items.length) };
+}
+
+async function openDb() {
+  const { cert, initializeApp } = await import('firebase-admin/app');
+  const { getFirestore } = await import('firebase-admin/firestore');
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT 가 없습니다 (서비스 계정 키 JSON 전체).');
+  initializeApp({ credential: cert(JSON.parse(raw)) });
+  const db = getFirestore();
+  db.settings({ ignoreUndefinedProperties: true });
+  return db;
 }
 
 async function main() {
-  const { events, counts, failed } = await collectEvents();
+  const db = dry || toFile ? null : await openDb();
+  const prevItems = db ? ((await db.doc('summaries/events').get()).data()?.items ?? []) : [];
+  const { events, counts, failed } = await collectEvents({ prevItems });
   if (failed) throw new Error('모든 출처가 실패해서 저장하지 않았어요.');
   const fetchedAt = new Date().toISOString();
 
@@ -80,13 +104,6 @@ async function main() {
     return;
   }
 
-  const { cert, initializeApp } = await import('firebase-admin/app');
-  const { getFirestore } = await import('firebase-admin/firestore');
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT 가 없습니다 (서비스 계정 키 JSON 전체).');
-  initializeApp({ credential: cert(JSON.parse(raw)) });
-  const db = getFirestore();
-  db.settings({ ignoreUndefinedProperties: true });
   // 문서 하나(최대 1MB)에 담아 앱이 한 번에 읽게 함
   const size = Buffer.byteLength(JSON.stringify(events));
   console.log(`문서 크기 약 ${Math.round(size / 1024)}KB`);
