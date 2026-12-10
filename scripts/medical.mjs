@@ -115,6 +115,23 @@ async function addDepartments(clinics) {
   console.log(`진료과목: ${ok}/${DEPTS.length}개 과목 붙임`);
 }
 
+/**
+ * 이번에 전문의 수를 못 읽은 병원(dermSpecialists 없음)에 지난번 값을 붙여요. 붙인 곳 수를 돌려줘요.
+ * 심평원이 잠깐 안 될 때 앱에서 '피부과 전문의' 표시가 사라지지 않게 해요.
+ */
+export function carryOverDerm(clinics = [], prevClinics = []) {
+  const prev = new Map(prevClinics.filter((c) => c.dermSpecialists != null).map((c) => [c.id, c]));
+  let n = 0;
+  for (const c of clinics) {
+    const p = prev.get(c.id);
+    if (!p || c.dermSpecialists != null) continue;
+    c.dermSpecialists = p.dermSpecialists;
+    if (!c.depts?.includes('피부과')) (c.depts ??= []).push('피부과');
+    n++;
+  }
+  return n;
+}
+
 export async function fetchWonjuMedical() {
   const out = { pharmacies: [], clinics: [], ers: [] };
   const failed = [];

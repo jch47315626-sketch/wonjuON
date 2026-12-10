@@ -138,9 +138,16 @@ export function parseGojobs(xml) {
   };
 }
 
-async function fetchGojobsPage(key, page, rows) {
+async function fetchGojobsPage(key, page, rows, tries = 3) {
   const url = `${GOJOBS_API}?serviceKey=${key}&pageNo=${page}&numOfRows=${rows}`;
-  const res = await fetchRetry(url, 2, 120_000);
+  let res;
+  // 504(서버가 늦게 답함)는 잠깐 쉬었다 다시 하면 되는 때가 많아요
+  for (let i = 1; ; i++) {
+    res = await fetchRetry(url, 2, 120_000);
+    if (res.status < 500 || i >= tries) break;
+    await res.text();
+    await new Promise((r) => setTimeout(r, 15_000 * i));
+  }
   const xml = await res.text();
   const code = tag(xml, 'resultCode');
   if (!res.ok || (code && !['00', '0', '000', '0000'].includes(code))) {
@@ -164,7 +171,9 @@ export async function fetchGojobsJobs(key, now = new Date()) {
     let page = last;
     try {
       for (; page >= 1 && last - page <= Math.ceil((GOJOBS_DAYS * 200) / rows); page--) {
-        const { items } = await fetchGojobsPage(key, page, rows);
+        // 맨 뒤 쪽이 안 되면 바로 더 적게 읽어 보고, 중간 쪽은 몇 번 더 기다려 봐요
+        const tries = page === last && rows !== GOJOBS_ROWS.at(-1) ? 1 : 3;
+        const { items } = await fetchGojobsPage(key, page, rows, tries);
         let older = 0;
         for (const it of items) {
           if ((toIsoDate(tag(it, 'regdate')) ?? '') < since) older++;
@@ -179,6 +188,8 @@ export async function fetchGojobsJobs(key, now = new Date()) {
       // 맨 뒤 쪽부터 안 되면 더 적게 읽어 다시. 중간에 멈췄으면 모은 것만이라도 저장
       if (page !== last) {
         console.warn(`나라일터 ${page}쪽에서 멈춤: ${e.message}`);
+        // 다 못 읽었다는 표시. 저장할 때 지난번 공고로 빈 곳을 채워요
+        out.partial = true;
         return out;
       }
       if (rows === GOJOBS_ROWS.at(-1)) throw e;
@@ -247,6 +258,30 @@ export async function fetchSenuriJobs(key) {
 
 /* ───────────── 모으기 ───────────── */
 
+/** 출처 이름 → 공고 id 앞부분. 한 출처가 실패하면 지난번 그 출처 공고를 남길 때 써요 */
+export const SOURCE_PREFIX = { 나라일터: 'gojobs-', 노인일자리: 'senuri-' };
+
+/**
+ * 실패했거나 중간에 멈춘 출처는 지난번 저장한 공고 중 그 출처 것(마감 안 된 것)을 다시 넣어요.
+ * 서버가 잠깐 안 될 때마다 앱에서 공고가 우르르 사라졌다 돌아오는 걸 막아요.
+ */
+export function carryOverJobs(items, sources, prevItems = [], now = new Date()) {
+  const bad = sources.filter((s) => s.error || s.partial).map((s) => SOURCE_PREFIX[s.name]);
+  if (!bad.length || !prevItems.length) return { items, carried: 0 };
+  const today = new Date(now.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+  const have = new Set(items.map((j) => j.id));
+  const extra = prevItems.filter(
+    (j) =>
+      bad.some((p) => p && j.id?.startsWith(p)) &&
+      !have.has(j.id) &&
+      (!j.deadline || j.deadline >= today),
+  );
+  const merged = [...items, ...extra].sort((a, b) =>
+    (b.regDate ?? '').localeCompare(a.regDate ?? ''),
+  );
+  return { items: merged, carried: extra.length };
+}
+
 /**
  * 모든 출처에서 원주 공고를 모아, 마감 안 된 것만 최근 등록 순으로.
  * 반환: { items, sources: [{ name, count, error? }] }
@@ -254,6 +289,7 @@ export async function fetchSenuriJobs(key) {
 export async function fetchWonjuJobs(now = new Date()) {
   const dataKey = process.env.DATA_GO_KR_KEY || process.env.TOURAPI_KEY;
   const jobs = [
+    // 이름은 SOURCE_PREFIX 와 맞춰 주세요
     ['나라일터', () => (dataKey ? fetchGojobsJobs(dataKey, now) : noKey())],
     ['노인일자리', () => (dataKey ? fetchSenuriJobs(dataKey) : noKey())],
   ];
@@ -262,7 +298,7 @@ export async function fetchWonjuJobs(now = new Date()) {
   for (const [name, run] of jobs) {
     try {
       const got = await run();
-      sources.push({ name, count: got.length });
+      sources.push({ name, count: got.length, ...(got.partial ? { partial: true } : {}) });
       all.push(...got);
     } catch (e) {
       sources.push({ name, count: 0, error: e.message });

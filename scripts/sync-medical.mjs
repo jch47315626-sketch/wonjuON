@@ -7,7 +7,7 @@
  */
 import { writeFile } from 'node:fs/promises';
 
-import { fetchWonjuMedical, SOURCE } from './medical.mjs';
+import { carryOverDerm, fetchWonjuMedical, SOURCE } from './medical.mjs';
 import { requireDataKey } from './public-data.mjs';
 
 requireDataKey();
@@ -30,6 +30,10 @@ if (process.argv.includes('--file')) {
   initializeApp({ credential: cert(JSON.parse(raw)) });
   const db = getFirestore();
   db.settings({ ignoreUndefinedProperties: true });
+  // 피부과 전문의 수(심평원)를 이번에 못 읽은 병원은 지난번 값을 그대로 써요
+  const prev = (await db.doc('summaries/medical').get()).data();
+  const carried = carryOverDerm(doc.clinics, prev?.clinics);
+  if (carried) console.log(`피부과 전문의 수: ${carried}곳은 지난번 값 사용`);
   // 실패한 목록은 지난번 것을 그대로 둬요
   const keep = Object.fromEntries(Object.entries(doc).filter(([k]) => !failed.includes(k)));
   await db.doc('summaries/medical').set(keep, { merge: true });
