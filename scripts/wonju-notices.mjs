@@ -5,6 +5,8 @@
  * 사이트에 부담을 주지 않도록 요청 사이에 쉬고, 본문은 고른 글만 읽습니다.
  */
 
+import { errorText, RETRY_WAITS_MS, sleep } from './public-data.mjs';
+
 export const SOURCE = '원주시청';
 const BASE = 'https://www.wonju.go.kr/www/';
 
@@ -153,15 +155,18 @@ export function viewUrl(b, nttNo) {
   return `${BASE}selectBbsNttView.do?bbsNo=${b.bbsNo}&key=${b.key}&nttNo=${nttNo}`;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 사이트가 가끔 연결을 끊거나 '접속 차단' 화면을 줘서 몇 번 다시 시도합니다. */
-async function get(url, tries = 4) {
+async function get(url, tries = RETRY_WAITS_MS.length + 1) {
   let last;
   for (let i = 0; i < tries; i++) {
-    if (i) await sleep(2000 * i);
+    // 연결이 끊긴 거면 몇십 초 기다려야 돌아올 때가 많아요 (5초 → 20초 → 60초)
+    if (i) await sleep(RETRY_WAITS_MS[Math.min(i, RETRY_WAITS_MS.length) - 1]);
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'wonjuON-notice-bot/1.0' } });
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'wonjuON-notice-bot/1.0' },
+        signal: AbortSignal.timeout(30_000),
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const html = await res.text();
       if (!html.includes('selectBbsNttList') && !html.includes('ntt_cn_container')) {
@@ -170,9 +175,10 @@ async function get(url, tries = 4) {
       return html;
     } catch (e) {
       last = e;
+      if (i < tries - 1) console.warn(`다시 시도 ${i + 1}/${tries - 1}: ${errorText(e)}`);
     }
   }
-  throw new Error(`${url} 읽기 실패: ${last?.message}`);
+  throw new Error(`${url} 읽기 실패: ${errorText(last)}`);
 }
 
 /**

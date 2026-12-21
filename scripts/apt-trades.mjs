@@ -4,6 +4,8 @@
  *     '국토교통부_아파트 매매 실거래가 자료' 활용신청만 따로 하면 됩니다.
  * 환경변수: DATA_GO_KR_KEY (없으면 TOURAPI_KEY 를 씀)
  */
+import { fetchRetrying } from './public-data.mjs';
+
 const API = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade';
 /** 원주시 법정동 시군구 코드. 강원특별자치도 출범 뒤 51130, 그 전 42130 */
 const LAWD_CODES = ['51130', '42130'];
@@ -50,7 +52,7 @@ async function fetchMonth(key, lawd, ymd) {
   const out = [];
   for (let page = 1; page <= 10; page++) {
     const url = `${API}?serviceKey=${key}&LAWD_CD=${lawd}&DEAL_YMD=${ymd}&pageNo=${page}&numOfRows=1000`;
-    const res = await fetch(url);
+    const res = await fetchRetrying(url);
     const xml = await res.text();
     const code = tag(xml, 'resultCode');
     if (!res.ok || (code && !['00', '000', '0000'].includes(code))) {
