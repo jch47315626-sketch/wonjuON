@@ -8,8 +8,23 @@ export function requireDataKey() {
   return key;
 }
 
-/** 늦게 답하거나 끊기면 3번까지 다시 해 봐요 */
-export async function fetchText(url, tries = 3, timeoutMs = 30_000) {
+/**
+ * 공공데이터포털·시청 사이트는 가끔 몇십 초씩 연결을 안 받아요(fetch failed).
+ * 몇 초 만에 포기하지 않도록 5초 → 20초 → 60초 쉬면서 다시 해 봐요.
+ */
+export const RETRY_WAITS_MS = [5_000, 20_000, 60_000];
+
+/** 'fetch failed' 만으로는 이유를 알 수 없어서, 안쪽 원인(ECONNRESET, 시간 초과 등)을 붙여요 */
+export function errorText(e) {
+  const code = e?.cause?.code || e?.cause?.message;
+  if (e?.name === 'TimeoutError') return '응답 시간 초과';
+  return code ? `${e.message} (${code})` : String(e?.message ?? e);
+}
+
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** 늦게 답하거나 끊기면 다시 해 봐요 (기본 4번: 처음 + 3번) */
+export async function fetchText(url, tries = RETRY_WAITS_MS.length + 1, timeoutMs = 30_000) {
   for (let i = 1; ; i++) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
@@ -20,9 +35,32 @@ export async function fetchText(url, tries = 3, timeoutMs = 30_000) {
       if (err) throw new Error(`공공데이터포털 오류: ${err} (활용신청을 했는지 확인해 주세요)`);
       return text;
     } catch (e) {
-      if (i >= tries || /활용신청|HTTP 4/.test(e.message)) throw e;
-      await new Promise((r) => setTimeout(r, 2000 * i));
+      if (i >= tries || /활용신청|HTTP 4/.test(e.message)) throw new Error(errorText(e));
+      const wait = RETRY_WAITS_MS[Math.min(i, RETRY_WAITS_MS.length) - 1];
+      console.warn(`다시 시도 ${i}/${tries - 1} (${Math.round(wait / 1000)}초 뒤): ${errorText(e)}`);
+      await sleep(wait);
     }
+  }
+}
+
+/**
+ * fetch 와 같지만, 연결이 끊기거나(fetch failed) 서버가 5xx 로 답하면 쉬었다가 다시 해 봐요.
+ * 응답(Response)을 그대로 돌려줘서 본문 검사는 부르는 쪽에서 해요.
+ */
+export async function fetchRetrying(url, init = {}, timeoutMs = 60_000) {
+  const tries = RETRY_WAITS_MS.length + 1;
+  for (let i = 1; ; i++) {
+    let res;
+    try {
+      res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      if (res.status < 500 || i >= tries) return res;
+      await res.text();
+      console.warn(`다시 시도 ${i}/${tries - 1}: HTTP ${res.status}`);
+    } catch (e) {
+      if (i >= tries) throw new Error(errorText(e));
+      console.warn(`다시 시도 ${i}/${tries - 1}: ${errorText(e)}`);
+    }
+    await sleep(RETRY_WAITS_MS[i - 1]);
   }
 }
 

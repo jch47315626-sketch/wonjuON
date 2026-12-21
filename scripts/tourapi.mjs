@@ -2,6 +2,8 @@
  * 한국관광공사 TourAPI(KorService2)에서 원주시 행사·음식점을 받아 앱 형식(EventItem, Restaurant)으로 바꿉니다.
  * fetch-data.mjs(앱 기본 데이터 파일 저장)와 sync-data.mjs(Firestore 저장)가 함께 씁니다.
  */
+import { fetchRetrying } from './public-data.mjs';
+
 const BASE = 'https://apis.data.go.kr/B551011/KorService2';
 // 법정동 코드: 강원특별자치도(51) 원주시(130). 옛 areaCode=32/sigunguCode=9 는 결과가 0건이라 쓰지 않음.
 const REGION = { lDongRegnCd: '51', lDongSignguCd: '130' };
@@ -38,7 +40,7 @@ async function call(key, op, params) {
   });
   // serviceKey 는 이미 인코딩된 키일 수 있으므로 URLSearchParams 로 다시 인코딩하지 않음
   const url = `${BASE}/${op}?serviceKey=${key}&${qs}`;
-  const res = await fetch(url);
+  const res = await fetchRetrying(url);
   const text = await res.text();
   let json;
   try {

@@ -2,14 +2,15 @@ name: 원주 아파트 실거래가 매일 수집
 
 on:
   schedule:
-    # 매일 아침 6시 (한국 시간) = 21:00 UTC
-    - cron: '0 21 * * *'
+    # 정각(0분)은 GitHub 예약이 몰려 몇 시간씩 늦거나 아예 건너뛰어서, 정각이 아닌 분에 맞춰요.
+    # 매일 아침 6시 19분 (한국 시간) = 21:19 UTC
+    - cron: '19 21 * * *'
   workflow_dispatch: {}
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

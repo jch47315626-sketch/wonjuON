@@ -2,15 +2,16 @@ name: 원주시청 소식 하루 2번 수집
 
 on:
   schedule:
-    # 오전 8시, 오후 6시 (한국 시간) = 23:00, 09:00 UTC
-    - cron: '0 23 * * *'
-    - cron: '0 9 * * *'
+    # 정각(0분)은 GitHub 예약이 몰려 몇 시간씩 늦거나 아예 건너뛰어서, 정각이 아닌 분에 맞춰요.
+    # 오전 8시 41분, 오후 6시 41분 (한국 시간) = 23:41, 09:41 UTC
+    - cron: '41 23 * * *'
+    - cron: '41 9 * * *'
   workflow_dispatch: {}
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
