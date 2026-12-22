@@ -72,6 +72,12 @@ export default function MoreScreen() {
       />
       <Row icon="bookmark" label="저장한 곳" onPress={() => router.push('/saved')} />
       <Row
+        icon="shopping-cart"
+        label="마트 사장님: 전단 올리기"
+        hint="동네 마트 이번 주 전단을 무료로 올려요"
+        onPress={() => router.push('/mart-flyer/new')}
+      />
+      <Row
         icon="info"
         label="정보 출처"
         onPress={() => setShowSources((v) => !v)}

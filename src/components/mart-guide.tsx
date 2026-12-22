@@ -6,7 +6,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { CardRail } from '@/components/card-grid';
 import { Icon } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Thumb } from '@/components/thumb';
+import { Radius, Spacing } from '@/constants/theme';
+import { flyerPeriodShort, useMartFlyers, type MartFlyer } from '@/data/mart-flyers';
 import {
   FLYER_LINKS,
   matchesDeal,
@@ -104,6 +106,75 @@ export function MartGuideRail({
   );
 }
 
+/**
+ * 마트 탭 '동네 마트 전단': 사장님이 올린 전단(기간 지난 건 숨김) + 맨 끝에 '우리 마트 전단 올리기'.
+ * query 가 있으면 품목·마트 이름에 맞는 전단만 보여요.
+ */
+export function LocalFlyerRail({ query = '' }: { query?: string }) {
+  const theme = useTheme();
+  const router = useRouter();
+  const { flyers } = useMartFlyers();
+  const q = query.trim();
+  const shown = q ? flyers.filter((f) => flyerMatches(f, q)) : flyers;
+  if (q && shown.length === 0) return null;
+  return (
+    <CardRail>
+      {shown.map((f) => (
+        <Pressable
+          key={f.id}
+          onPress={() => router.push({ pathname: '/mart-flyer/[id]', params: { id: f.id } })}
+          accessibilityRole="link"
+          accessibilityLabel={`${f.store} 전단, ${flyerPeriodShort(f)}`}
+          style={({ pressed }) => [
+            styles.flyer,
+            { borderColor: theme.border, backgroundColor: theme.background },
+            pressed && { opacity: 0.85 },
+          ]}>
+          <Thumb uri={f.photos[0]} art="할인" label={f.store} size={136} />
+          <ThemedText type="smallBold" numberOfLines={1}>
+            {f.store}
+          </ThemedText>
+          <ThemedText type="small" style={{ color: theme.accent }} numberOfLines={1}>
+            {flyerPeriodShort(f)}
+          </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+            {[f.dong, ...f.items.slice(0, 2)].join(' · ')}
+          </ThemedText>
+        </Pressable>
+      ))}
+      {!q ? (
+        <Pressable
+          onPress={() => router.push('/mart-flyer/new')}
+          accessibilityRole="button"
+          accessibilityLabel="마트 사장님, 우리 마트 전단 올리기"
+          style={[
+            styles.flyer,
+            styles.flyerAdd,
+            { borderColor: theme.border, backgroundColor: theme.backgroundElement },
+          ]}>
+          <View style={[styles.plus, { backgroundColor: theme.background }]}>
+            <Icon name="plus" size={24} color={theme.accent} />
+          </View>
+          <ThemedText type="smallBold" style={styles.centerText}>
+            마트 사장님이세요?
+          </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+            이번 주 전단을{'\n'}무료로 올려 보세요
+          </ThemedText>
+        </Pressable>
+      ) : null}
+    </CardRail>
+  );
+}
+
+/** 마트 이름·동네·품목에 검색어가 들어 있나요 (띄어쓰기 무시) */
+export function flyerMatches(f: MartFlyer, q: string): boolean {
+  const n = (s: string) => s.replace(/\s+/g, '').toLowerCase();
+  const k = n(q);
+  if (!k) return true;
+  return [f.store, f.dong, ...f.items].some((s) => n(s).includes(k));
+}
+
 function SmallLink({ label, onPress }: { label: string; onPress: () => void }) {
   const theme = useTheme();
   return (
@@ -136,7 +207,12 @@ export function MartHomeCard() {
       : inDays <= 3
         ? `${inDays === 1 ? '내일' : dayLabel(next)} ${big} 쉬어요`
         : `대형마트 다음 휴무 ${dayLabel(next)}`;
-  const top = [...deals].sort((a, b) => (percentOff(b) ?? 0) - (percentOff(a) ?? 0)).slice(0, 3);
+  const { flyers } = useMartFlyers();
+  // 동네 마트 전단이 있으면 2곳까지 먼저, 남는 자리에 할인 상품
+  const flyerTop = flyers.slice(0, 2);
+  const top = [...deals]
+    .sort((a, b) => (percentOff(b) ?? 0) - (percentOff(a) ?? 0))
+    .slice(0, 3 - flyerTop.length);
 
   return (
     <Pressable
@@ -154,7 +230,18 @@ export function MartHomeCard() {
           {holidayText}
         </ThemedText>
       </View>
-      {top.length === 0 ? (
+      {flyerTop.map((f) => (
+        <View key={f.id} style={styles.homeLine}>
+          <Icon name="tag" size={20} color={theme.accent} />
+          <View style={styles.flex}>
+            <ThemedText numberOfLines={1}>{f.store} 전단</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+              {[f.dong, flyerPeriodShort(f), f.items[0]].filter(Boolean).join(' · ')}
+            </ThemedText>
+          </View>
+        </View>
+      ))}
+      {top.length === 0 && flyerTop.length === 0 ? (
         <View style={styles.homeLine}>
           <Icon name="shopping-cart" size={20} color={theme.text} />
           <ThemedText style={styles.flex}>마트별 전단·지도 보기</ThemedText>
@@ -180,7 +267,9 @@ export function MartHomeCard() {
       )}
       <View style={[styles.homeMore, { borderColor: theme.border }]}>
         <ThemedText type="smallBold" style={{ color: theme.accent }}>
-          {deals.length > 0 ? '마트별 할인·쉬는 날 보기' : '마트별 쉬는 날·전단 보기'}
+          {deals.length > 0 || flyerTop.length > 0
+            ? '마트별 할인·전단·쉬는 날 보기'
+            : '마트별 쉬는 날·전단 보기'}
         </ThemedText>
         <Icon name="chevron-right" size={16} color={theme.accent} />
       </View>
@@ -237,6 +326,30 @@ export function MartMatches({ query }: { query: string }) {
 }
 
 const styles = StyleSheet.create({
+  flyer: {
+    width: 162,
+    padding: Spacing.two + 2,
+    borderRadius: 14,
+    borderWidth: 1,
+    gap: 4,
+  },
+  flyerAdd: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderStyle: 'dashed',
+    gap: Spacing.one,
+  },
+  plus: {
+    width: 48,
+    height: 48,
+    borderRadius: Radius.thumb,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: Spacing.one,
+  },
+  centerText: {
+    textAlign: 'center',
+  },
   matches: {
     padding: Spacing.three,
     borderRadius: 14,

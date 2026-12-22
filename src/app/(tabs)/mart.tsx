@@ -7,7 +7,7 @@ import { Badge } from '@/components/badge';
 import { ChipRow } from '@/components/chip-row';
 import { Icon } from '@/components/icon';
 import { ListRow } from '@/components/list-row';
-import { MartGuideRail } from '@/components/mart-guide';
+import { flyerMatches, LocalFlyerRail, MartGuideRail } from '@/components/mart-guide';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { SearchBox } from '@/components/search-box';
 import { ThemedText } from '@/components/themed-text';
@@ -22,6 +22,7 @@ import {
   won,
   type MartDeal,
 } from '@/data/mart';
+import { useMartFlyers } from '@/data/mart-flyers';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDay } from '@/utils/date';
 
@@ -47,6 +48,8 @@ export default function MartScreen() {
     if (params.q != null) setQuery(params.q);
   }
   const q = query.trim();
+  const { flyers } = useMartFlyers();
+  const flyerHits = q ? flyers.filter((f) => flyerMatches(f, q)).length : flyers.length;
   // 할인 가격이 아직 하나도 없으면 빈 검색·목록 대신 쉬는 날·전단·지도만 보여 줘요
   const hasDeals = deals.length > 0;
 
@@ -114,6 +117,15 @@ export default function MartScreen() {
               setLimit(PAGE);
             }}
           />
+          <SectionGap />
+        </>
+      ) : null}
+      {!q || flyerHits > 0 ? (
+        <>
+          <SectionTitle
+            title={q ? `'${q}' 동네 마트 전단 ${flyerHits}곳` : '동네 마트 전단'}
+          />
+          <LocalFlyerRail query={q} />
           <SectionGap />
         </>
       ) : null}
