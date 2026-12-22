@@ -1,0 +1,63 @@
+name: 원주 투표 올리기
+
+# 앱의 '이번 주 원주 투표' 질문을 올려요. GitHub > Actions > 원주 투표 올리기 > Run workflow.
+#  - 할 일 '예약 목록 올리기': scripts/polls.json 에 적어 둔 투표 중 아직 없는 것만 올려요
+#  - 할 일 '새 질문': 아래 칸에 질문·선택지(/ 로 나눔)를 적어요. 시작을 비우면 오늘, 끝을 비우면 그 주 일요일까지
+#  - 할 일 '내리기': 투표 id 를 적으면 앱에서 내려요
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 할 일
+        type: choice
+        options: ['예약 목록 올리기', '새 질문', '내리기']
+        default: '예약 목록 올리기'
+      question:
+        description: 질문 (새 질문)
+        required: false
+      options:
+        description: 선택지 2~4개, / 로 나눠요 (예 계속해요/바꿔서 계속해요/그만해도 돼요)
+        required: false
+      note:
+        description: 질문 아래 짧은 설명 (선택)
+        required: false
+      starts:
+        description: 시작 날짜 YYYY-MM-DD (비우면 오늘)
+        required: false
+      ends:
+        description: 끝나는 날짜 YYYY-MM-DD (그날 밤 12시까지, 비우면 그 주 일요일)
+        required: false
+      close_id:
+        description: 내릴 투표 id (내리기)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 올리기
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          MODE: ${{ inputs.mode }}
+          Q: ${{ inputs.question }}
+          OPTS: ${{ inputs.options }}
+          NOTE: ${{ inputs.note }}
+          STARTS: ${{ inputs.starts }}
+          ENDS: ${{ inputs.ends }}
+          CLOSE_ID: ${{ inputs.close_id }}
+        run: |
+          case "$MODE" in
+            '예약 목록 올리기') node scripts/post-poll.mjs --seed ;;
+            '새 질문') node scripts/post-poll.mjs "--question=$Q" "--options=$OPTS" "--note=$NOTE" "--starts=$STARTS" "--ends=$ENDS" ;;
+            '내리기') node scripts/post-poll.mjs "--close=$CLOSE_ID" ;;
+          esac

@@ -212,7 +212,7 @@ export function pickTop(items, now = new Date()) {
 
 /* ───────────── 모으기 ───────────── */
 
-export async function fetchWonjuNews(now = new Date()) {
+export async function fetchWonjuNews(now = new Date(), keepHours = KEEP_HOURS) {
   const sources = [];
   const all = [];
   for (const feed of FEEDS) {
@@ -224,7 +224,7 @@ export async function fetchWonjuNews(now = new Date()) {
       sources.push({ name: feed.name, count: 0, error: e.message });
     }
   }
-  const since = now.getTime() - KEEP_HOURS * 3600_000;
+  const since = now.getTime() - keepHours * 3600_000;
   const seen = new Set();
   const items = all
     .filter((n) => new Date(n.publishedAt).getTime() >= since)

@@ -19,6 +19,7 @@ import { MartHomeCard } from '@/components/mart-guide';
 import { Icon } from '@/components/icon';
 import { NoticeCard } from '@/components/notice-card';
 import { PhotoCard } from '@/components/photo-card';
+import { PollHomeCard } from '@/components/poll';
 import { RestaurantCard } from '@/components/restaurant-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -203,6 +204,8 @@ export default function HomeScreen() {
       }>
       {top ? <TopNewsCard item={top} /> : null}
       <TodayCard />
+      {/* 이번 주 원주 투표: 누르기만 하면 되는 질문 하나 + 한줄 의견 */}
+      <PollHomeCard />
       <SearchBoxLink />
       <InterestsBar picks={picks} />
       {picks.map((id) => (
