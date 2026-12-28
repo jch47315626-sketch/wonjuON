@@ -19,6 +19,7 @@ import { MartHomeCard } from '@/components/mart-guide';
 import { Icon } from '@/components/icon';
 import { NoticeCard } from '@/components/notice-card';
 import { PhotoCard } from '@/components/photo-card';
+import { PinnedIssueCard } from '@/components/pinned-issue-card';
 import { RestaurantCard } from '@/components/restaurant-card';
 import { Screen, SectionGap, SectionTitle } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -29,6 +30,7 @@ import { pickIssues } from '@/data/issues';
 import { isCityJob } from '@/data/jobs';
 import { useNews } from '@/data/news';
 import { useNotices } from '@/data/notices';
+import { usePinnedIssue } from '@/data/pinned-issue';
 import { pickOfTheDay, useRestaurants } from '@/data/restaurants';
 import { SearchBoxLink } from '@/components/search-box-link';
 import { HOME_SERVICES, ServiceGrid } from '@/components/service-grid';
@@ -49,6 +51,7 @@ export default function HomeScreen() {
   // 채용 글은 일자리 탭 '공공일자리'에서만 보여요
   const notices = useNotices().notices.filter((n) => !isCityJob(n));
   const { news, top } = useNews();
+  const pinned = usePinnedIssue();
   // 맨 위 '오늘의 원주 뉴스'에 나온 기사는 이슈 목록에서 빼요
   const issues = pickIssues(
     news.filter((n) => n.id !== top?.id),
@@ -201,7 +204,8 @@ export default function HomeScreen() {
           </View>
         </View>
       }>
-      {top ? <TopNewsCard item={top} /> : null}
+      {pinned ? <PinnedIssueCard item={pinned} /> : null}
+      {top ? <TopNewsCard item={top} quiet={!!pinned} /> : null}
       <TodayCard />
       <SearchBoxLink />
       <InterestsBar picks={picks} />
