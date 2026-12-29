@@ -29,7 +29,6 @@ const PINNED: PinnedIssue | null = {
   date: '2026-12-28',
   length: '6분 23초',
   url: 'https://www.youtube.com/watch?v=8wOqkBCzTEI',
-  imageUrl: 'https://i.ytimg.com/vi/8wOqkBCzTEI/maxresdefault.jpg',
   from: '2026-12-28',
   until: '2027-01-28',
 };
