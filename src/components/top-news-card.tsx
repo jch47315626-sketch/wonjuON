@@ -20,9 +20,11 @@ function ago(iso: string): string {
 /**
  * 홈 첫 화면 맨 위 '오늘의 원주 뉴스': 그날 가장 알아야 할 뉴스 하나를 크게.
  * 고르는 기준은 scripts/news.mjs 의 pickTop (여러 언론사가 다룬 일, 생활·안전 관련이면 먼저).
+ * quiet: 위에 메인 이슈 카드가 있을 때 연한 바탕으로 한 발 물러나요.
  */
-export function TopNewsCard({ item }: { item: TopNews }) {
+export function TopNewsCard({ item, quiet }: { item: TopNews; quiet?: boolean }) {
   const theme = useTheme();
+  const ink = quiet ? theme.text : '#FFFFFF';
   const why = item.presses >= 2 ? `언론사 ${item.presses}곳이 다룬 소식` : '오늘 원주 소식';
   return (
     <Pressable
@@ -32,28 +34,28 @@ export function TopNewsCard({ item }: { item: TopNews }) {
       accessibilityHint="기사 원문을 엽니다"
       style={({ pressed }) => [
         styles.card,
-        { backgroundColor: theme.accent },
+        { backgroundColor: quiet ? theme.accentSoft : theme.accent },
         pressed && { opacity: 0.85 },
       ]}>
       <View style={styles.labelRow}>
-        <Icon name="newspaper" size={16} color="#FFFFFF" strokeWidth={2.2} />
-        <ThemedText type="smallBold" style={styles.label}>
+        <Icon name="newspaper" size={16} color={ink} strokeWidth={2.2} />
+        <ThemedText type="smallBold" style={[styles.label, { color: ink }]}>
           오늘의 원주 뉴스
         </ThemedText>
       </View>
-      <ThemedText style={styles.title} numberOfLines={4}>
+      <ThemedText style={[styles.title, { color: ink }]} numberOfLines={4}>
         {shortTitle(item.title)}
       </ThemedText>
       {item.summary ? (
-        <ThemedText type="small" style={styles.summary} numberOfLines={2}>
+        <ThemedText type="small" style={[styles.summary, { color: ink }]} numberOfLines={2}>
           {item.summary}
         </ThemedText>
       ) : null}
       <View style={styles.metaRow}>
-        <ThemedText type="small" style={styles.meta} numberOfLines={1}>
+        <ThemedText type="small" style={[styles.meta, { color: ink }]} numberOfLines={1}>
           {item.press} · {ago(item.publishedAt)} · {why}
         </ThemedText>
-        <Icon name="chevron-right" size={18} color="#FFFFFF" />
+        <Icon name="chevron-right" size={18} color={ink} />
       </View>
     </Pressable>
   );
@@ -73,17 +75,14 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    color: '#FFFFFF',
     opacity: 0.9,
   },
   title: {
-    color: '#FFFFFF',
     fontSize: 21,
     lineHeight: 29,
     fontWeight: '700',
   },
   summary: {
-    color: '#FFFFFF',
     opacity: 0.85,
   },
   metaRow: {
@@ -93,7 +92,6 @@ const styles = StyleSheet.create({
   },
   meta: {
     flex: 1,
-    color: '#FFFFFF',
     opacity: 0.85,
   },
 });
