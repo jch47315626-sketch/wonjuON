@@ -1,13 +1,21 @@
 rules_version = '2';
 
 // 원주ON 사진 저장소 규칙.
-// 사장님이 올린 맛집 사진(restaurant_uploads)만 받아요. 2MB 이하 JPEG 사진만, 새로 올리기만 돼요.
+// 사장님이 올린 맛집 사진(restaurant_uploads)과 동네 마트 전단 사진(mart_flyers)만 받아요. 2MB 이하 JPEG 사진만, 새로 올리기만 돼요.
 // 고치거나 지우는 건 운영자가 Firebase 콘솔에서만 해요. 그 밖의 경로는 모두 막아요.
 service firebase.storage {
   match /b/{bucket}/o {
     match /restaurant_uploads/{restaurantId}/{fileName} {
       allow read: if true;
       allow create: if restaurantId.matches('^[A-Za-z0-9_-]{1,64}$')
+                    && fileName.matches('^[0-9]+-[a-z0-9]{1,12}\\.jpg$')
+                    && request.resource.size < 2 * 1024 * 1024
+                    && request.resource.contentType == 'image/jpeg';
+      allow update, delete: if false;
+    }
+    match /mart_flyers/{flyerId}/{fileName} {
+      allow read: if true;
+      allow create: if flyerId.matches('^[A-Za-z0-9]{10,40}$')
                     && fileName.matches('^[0-9]+-[a-z0-9]{1,12}\\.jpg$')
                     && request.resource.size < 2 * 1024 * 1024
                     && request.resource.contentType == 'image/jpeg';
